@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.kemi.dualwallpaper.service"
+    android:sharedUserId="android.uid.system">
+
+    <permission
+        android:name="com.kemi.dualwallpaper.permission.CHANGE_THEME"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+
+    <uses-feature
+        android:name="android.software.live_wallpaper"
+        android:required="true" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="双屏壁纸服务">
+        <service
+            android:name="com.kemi.dualwallpaper.DualWallpaperService"
+            android:exported="true"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/wallpaper" />
+        </service>
+        <receiver
+            android:name="com.kemi.dualwallpaper.ThemeChangeReceiver"
+            android:exported="true"
+            android:permission="com.kemi.dualwallpaper.permission.CHANGE_THEME">
+            <intent-filter>
+                <action android:name="com.kemi.dualwallpaper.THEME_CHANGED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

@@ -3,12 +3,8 @@
     package="com.kemi.dualwallpaper"
     android:sharedUserId="android.uid.system">
 
-    <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.SET_WALLPAPER_COMPONENT" />
-
-    <uses-feature
-        android:name="android.software.live_wallpaper"
-        android:required="true" />
+    <uses-permission android:name="com.kemi.dualwallpaper.permission.CHANGE_THEME" />
 
     <application
         android:allowBackup="false"
@@ -19,32 +15,11 @@
         <activity
             android:name=".SettingsActivity"
             android:exported="true"
-            android:excludeFromRecents="true"
             android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <service
-            android:name=".DualWallpaperService"
-            android:exported="true"
-            android:process=":wallpaper"
-            android:permission="android.permission.BIND_WALLPAPER">
-            <intent-filter>
-                <action android:name="android.service.wallpaper.WallpaperService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.service.wallpaper"
-                android:resource="@xml/wallpaper" />
-        </service>
-        <receiver
-            android:name=".ThemeChangeReceiver"
-            android:exported="false"
-            android:process=":wallpaper">
-            <intent-filter>
-                <action android:name="com.kemi.dualwallpaper.THEME_CHANGED" />
-            </intent-filter>
-        </receiver>
     </application>
 </manifest>

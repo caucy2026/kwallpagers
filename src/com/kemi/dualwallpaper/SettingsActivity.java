@@ -29,6 +29,11 @@ import java.util.List;
 public final class SettingsActivity extends Activity {
     static final String ACTION_THEME_CHANGED = "com.kemi.dualwallpaper.THEME_CHANGED";
     static final String EXTRA_THEME = "theme";
+    private static final String SERVICE_PACKAGE = "com.kemi.dualwallpaper.service";
+    private static final String SERVICE_CLASS =
+            "com.kemi.dualwallpaper.DualWallpaperService";
+    private static final String SERVICE_RECEIVER_CLASS =
+            "com.kemi.dualwallpaper.ThemeChangeReceiver";
     private static final int THEME_COUNT = 11;
     private static final int DEFAULT_THEME = 3;
     private static final String PRODUCT_DEFAULT_KEY = "product_default_v120_final";
@@ -169,11 +174,11 @@ public final class SettingsActivity extends Activity {
                 .putInt("selected_set", theme).putBoolean(PRODUCT_DEFAULT_KEY, true).commit();
         updateSelectionUi(theme);
         sendBroadcast(new Intent(ACTION_THEME_CHANGED)
-                .setPackage(getPackageName())
+                .setComponent(new ComponentName(SERVICE_PACKAGE, SERVICE_RECEIVER_CLASS))
                 .putExtra(EXTRA_THEME, theme));
 
         WallpaperManager manager = WallpaperManager.getInstance(this);
-        ComponentName component = new ComponentName(this, DualWallpaperService.class);
+        ComponentName component = new ComponentName(SERVICE_PACKAGE, SERVICE_CLASS);
         WallpaperInfo current = manager.getWallpaperInfo();
         if (current != null && component.equals(current.getComponent())) {
             return;
