@@ -19,6 +19,7 @@
         <activity
             android:name=".SettingsActivity"
             android:exported="true"
+            android:excludeFromRecents="true"
             android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -28,6 +29,7 @@
         <service
             android:name=".DualWallpaperService"
             android:exported="true"
+            android:process=":wallpaper"
             android:permission="android.permission.BIND_WALLPAPER">
             <intent-filter>
                 <action android:name="android.service.wallpaper.WallpaperService" />
@@ -36,5 +38,13 @@
                 android:name="android.service.wallpaper"
                 android:resource="@xml/wallpaper" />
         </service>
+        <receiver
+            android:name=".ThemeChangeReceiver"
+            android:exported="false"
+            android:process=":wallpaper">
+            <intent-filter>
+                <action android:name="com.kemi.dualwallpaper.THEME_CHANGED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

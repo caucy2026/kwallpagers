@@ -8,9 +8,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -29,6 +27,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class SettingsActivity extends Activity {
+    static final String ACTION_THEME_CHANGED = "com.kemi.dualwallpaper.THEME_CHANGED";
+    static final String EXTRA_THEME = "theme";
     private static final int THEME_COUNT = 11;
     private static final int DEFAULT_THEME = 3;
     private static final String PRODUCT_DEFAULT_KEY = "product_default_v120_final";
@@ -166,8 +166,11 @@ public final class SettingsActivity extends Activity {
     private void applyThemeImmediately(int theme) {
         selectedSet = theme;
         getSharedPreferences("wallpaper", MODE_PRIVATE).edit()
-                .putInt("selected_set", theme).putBoolean(PRODUCT_DEFAULT_KEY, true).apply();
+                .putInt("selected_set", theme).putBoolean(PRODUCT_DEFAULT_KEY, true).commit();
         updateSelectionUi(theme);
+        sendBroadcast(new Intent(ACTION_THEME_CHANGED)
+                .setPackage(getPackageName())
+                .putExtra(EXTRA_THEME, theme));
 
         WallpaperManager manager = WallpaperManager.getInstance(this);
         ComponentName component = new ComponentName(this, DualWallpaperService.class);
@@ -196,24 +199,12 @@ public final class SettingsActivity extends Activity {
 
     private Bitmap loadPreview(int set) {
         BitmapFactory.Options options = new BitmapFactory.Options();
-        options.inSampleSize = 4;
         options.inPreferredConfig = Bitmap.Config.RGB_565;
         options.inDither = true;
-        try (InputStream upperInput = getAssets().open("set" + set + "_d2.png");
-             InputStream lowerInput = getAssets().open("set" + set + "_d0.png")) {
-            Bitmap upper = BitmapFactory.decodeStream(upperInput, null, options);
-            Bitmap lower = BitmapFactory.decodeStream(lowerInput, null, options);
-            if (upper == null || lower == null) return null;
-            Bitmap combined = Bitmap.createBitmap(360, 480, Bitmap.Config.RGB_565);
-            Canvas canvas = new Canvas(combined);
-            canvas.drawBitmap(upper, new Rect(0, 0, upper.getWidth(), upper.getHeight()),
-                    new Rect(0, 0, 360, 240), null);
-            canvas.drawBitmap(lower, new Rect(0, 0, lower.getWidth(), lower.getHeight()),
-                    new Rect(0, 240, 360, 480), null);
-            upper.recycle();
-            lower.recycle();
-            previewBitmaps.add(combined);
-            return combined;
+        try (InputStream input = getAssets().open("preview_set" + set + ".jpg")) {
+            Bitmap preview = BitmapFactory.decodeStream(input, null, options);
+            if (preview != null) previewBitmaps.add(preview);
+            return preview;
         } catch (IOException ignored) { return null; }
     }
 

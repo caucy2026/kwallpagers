@@ -13,12 +13,27 @@ import android.view.SurfaceHolder;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
 
 /**
  * Draws a different pixel-addressed 1920x1280 asset on each physical display.
  * Display 2 is the upper panel; Display 0 is the lower panel.
  */
 public final class DualWallpaperService extends WallpaperService {
+    private static final Set<DualEngine> ACTIVE_ENGINES = Collections.synchronizedSet(
+            Collections.newSetFromMap(new WeakHashMap<DualEngine, Boolean>()));
+
+    static void applyTheme(int theme) {
+        int safeTheme = theme < 1 || theme > 11 ? 3 : theme;
+        synchronized (ACTIVE_ENGINES) {
+            for (DualEngine engine : ACTIVE_ENGINES) {
+                engine.applyTheme(safeTheme);
+            }
+        }
+    }
+
     @Override
     public Engine onCreateEngine() {
         return new DualEngine();
@@ -38,6 +53,7 @@ public final class DualWallpaperService extends WallpaperService {
             preferences = getSharedPreferences("wallpaper", MODE_PRIVATE);
             preferences.registerOnSharedPreferenceChangeListener(this);
             updateAssetForDisplay();
+            ACTIVE_ENGINES.add(this);
         }
 
         @Override
@@ -62,6 +78,7 @@ public final class DualWallpaperService extends WallpaperService {
             if (preferences != null) {
                 preferences.unregisterOnSharedPreferenceChangeListener(this);
             }
+            ACTIVE_ENGINES.remove(this);
             super.onDestroy();
         }
 
@@ -77,6 +94,13 @@ public final class DualWallpaperService extends WallpaperService {
                 selectedSet = 3;
             }
             assetName = "set" + selectedSet + (displayId == 2 ? "_d2.png" : "_d0.png");
+        }
+
+        private void applyTheme(int theme) {
+            Display display = getDisplayContext().getDisplay();
+            int displayId = display == null ? Display.DEFAULT_DISPLAY : display.getDisplayId();
+            assetName = "set" + theme + (displayId == 2 ? "_d2.png" : "_d0.png");
+            drawFrame(getSurfaceHolder());
         }
 
         @Override

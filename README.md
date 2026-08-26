@@ -10,6 +10,8 @@
 - 静态渲染，无动画、定时器、网络权限和后台轮询。
 - PNG 素材以 RGB_565 临时解码，提交到静态壁纸 Surface 后立即释放，避免两张全尺寸 Bitmap 常驻。
 - 壁纸设置页采用浅色产品化设计，以横向滑动卡片查看 11 套真实双屏预览。
+- 选择页只解码 11 张 360×480 专用预览图，不再在首启主线程解码、合成 22 张全尺寸 PNG。
+- 设置界面与壁纸渲染运行在独立进程；设置页不进入最近任务，设备执行“一键清理”不会误停壁纸服务。
 - Android 系统动态壁纸列表显示专属双屏缩略图，并通过系统“设置…”入口进入主题选择页。
 - 使用系统签名与系统 UID；首次轻点即可直接绑定壁纸服务，之后每次轻点都即时同步到两块屏幕，全程无需确认页。
 - 使用与 KEMI 应用生态协调的蓝底自适应图标，应用名称统一为“**双屏壁纸**”。
@@ -21,10 +23,12 @@
 ```text
 AndroidManifest.xml
 assets/                         # 11 套 D2/D0 壁纸素材
+assets/preview_setN.jpg         # 首启专用轻量双屏预览
 res/xml/wallpaper.xml           # 多显示与设置页声明
 src/com/kemi/dualwallpaper/
   DualWallpaperService.java     # 按 Display ID 加载不同素材
   SettingsActivity.java         # 11 套主题及双屏预览选择页
+  ThemeChangeReceiver.java      # 跨进程即时通知壁纸引擎
 build-release.sh                # 无 Gradle 的可复现构建脚本
 ```
 
@@ -41,19 +45,18 @@ export KEMI_WALLPAPER_KEY_PASSWORD='***'
 ./build-release.sh
 ```
 
-产物位于 `release/双屏壁纸-v1.2.0-release.apk`。
+产物位于 `release/双屏壁纸-v1.0.0-release.apk`。
 
 ## 安装与打开
 
 ```bash
-adb install -r release/双屏壁纸-v1.2.0-release.apk
+adb install -r release/双屏壁纸-v1.0.0-release.apk
 ```
 
 安装完成后，在系统应用列表中找到并打开“**双屏壁纸**”：
 
 1. 左右滑动选择一套主题（默认第 3 套“两种智慧”）。
-2. 点击“应用到双屏”。
-3. 在 Android 系统壁纸确认页完成设置。
+2. 轻点任意主题，立即同步到两块屏幕，无需按钮或二次确认。
 
 也可以从命令行直接打开选择页：
 
