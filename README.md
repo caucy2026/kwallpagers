@@ -24,6 +24,7 @@ export ANDROID_SDK_ROOT=/path/to/android-sdk
 - 内置 11 套双屏主题，保留全部原有素材，默认使用第 3 套“两种智慧”。
 - D2 使用 `setN_d2.png`，D0 使用 `setN_d0.png`，保留无损画质。
 - 每张素材均为 1920×1280，点对点居中绘制。
+- 横屏按原始方向等比完整显示；竖屏自动按系统旋转方向转为 1280×1920 并等比适配，不拉伸、不裁切主体。
 - 静态渲染，无动画、定时器、网络权限和后台轮询。
 - PNG 素材以 RGB_565 临时解码，提交到静态壁纸 Surface 后立即释放，避免两张全尺寸 Bitmap 常驻。
 - 壁纸设置页采用浅色产品化设计，以横向滑动卡片查看 11 套真实双屏预览。
@@ -51,6 +52,7 @@ src/com/kemi/dualwallpaper/
 build-release.sh                # 无 Gradle 的可复现构建脚本
 build-local.sh                  # 自动生成调试签名并一键编译
 install-device.sh               # 按正确顺序安装两个 APK
+version.properties              # 两个 APK 唯一版本来源
 .env.example                    # 正式构建环境变量模板（不含密钥）
 docs/                           # 构建、架构、测试和发布文档
 ```
@@ -75,18 +77,18 @@ export KEMI_WALLPAPER_KEY_PASSWORD='***'
 ./build-release.sh
 ```
 
-两个 APK 共用 `APP_VERSION_NAME` 和 `APP_VERSION_CODE`，构建脚本不会分别维护版本号。当前正式版本统一为 `1.0.0 (10000)`。
+两个 APK 从 `version.properties` 读取同一版本，构建脚本不会分别维护版本号。任何代码、资源或文档对应的发布内容更新，都必须先升级该文件。当前正式版本统一为 `1.0.1 (10001)`。
 
 产物位于：
 
-- `release/双屏壁纸-v1.0.0-release.apk`：主题选择 APP。
-- `release/双屏壁纸服务-v1.0.0-release.apk`：独立壁纸服务。
+- `release/双屏壁纸-v1.0.1-release.apk`：主题选择 APP。
+- `release/双屏壁纸服务-v1.0.1-release.apk`：独立壁纸服务。
 
 ## 安装与打开
 
 ```bash
-adb install -r release/双屏壁纸服务-v1.0.0-release.apk
-adb install -r release/双屏壁纸-v1.0.0-release.apk
+adb install -r release/双屏壁纸服务-v1.0.1-release.apk
+adb install -r release/双屏壁纸-v1.0.1-release.apk
 ```
 
 也可以使用：

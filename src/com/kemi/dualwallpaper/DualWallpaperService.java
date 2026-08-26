@@ -5,10 +5,11 @@ import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Rect;
+import android.graphics.RectF;
 import android.content.SharedPreferences;
 import android.service.wallpaper.WallpaperService;
 import android.view.Display;
+import android.view.Surface;
 import android.view.SurfaceHolder;
 
 import java.io.IOException;
@@ -134,16 +135,7 @@ public final class DualWallpaperService extends WallpaperService {
                 }
                 canvas.drawColor(Color.BLACK);
 
-                int canvasWidth = canvas.getWidth();
-                int canvasHeight = canvas.getHeight();
-                int targetWidth = Math.min(canvasWidth, bitmap.getWidth());
-                int targetHeight = Math.min(canvasHeight, bitmap.getHeight());
-                int left = (canvasWidth - targetWidth) / 2;
-                int top = (canvasHeight - targetHeight) / 2;
-
-                Rect source = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
-                Rect destination = new Rect(left, top, left + targetWidth, top + targetHeight);
-                canvas.drawBitmap(bitmap, source, destination, paint);
+                drawResponsive(canvas, bitmap);
             } catch (IOException error) {
                 throw new IllegalStateException("Unable to load " + assetName, error);
             } finally {
@@ -154,6 +146,43 @@ public final class DualWallpaperService extends WallpaperService {
                     bitmap.recycle();
                 }
             }
+        }
+
+        private void drawResponsive(Canvas canvas, Bitmap bitmap) {
+            int canvasWidth = canvas.getWidth();
+            int canvasHeight = canvas.getHeight();
+            boolean canvasPortrait = canvasHeight > canvasWidth;
+            boolean bitmapPortrait = bitmap.getHeight() > bitmap.getWidth();
+
+            if (canvasPortrait != bitmapPortrait) {
+                Display display = getDisplayContext().getDisplay();
+                int rotation = display == null ? Surface.ROTATION_90 : display.getRotation();
+                float degrees = rotation == Surface.ROTATION_270 ? -90f : 90f;
+                float scale = Math.min(
+                        (float) canvasHeight / bitmap.getWidth(),
+                        (float) canvasWidth / bitmap.getHeight());
+                float width = bitmap.getWidth() * scale;
+                float height = bitmap.getHeight() * scale;
+
+                int saveCount = canvas.save();
+                canvas.translate(canvasWidth / 2f, canvasHeight / 2f);
+                canvas.rotate(degrees);
+                canvas.drawBitmap(bitmap, null,
+                        new RectF(-width / 2f, -height / 2f, width / 2f, height / 2f),
+                        paint);
+                canvas.restoreToCount(saveCount);
+                return;
+            }
+
+            float scale = Math.min(
+                    (float) canvasWidth / bitmap.getWidth(),
+                    (float) canvasHeight / bitmap.getHeight());
+            float width = bitmap.getWidth() * scale;
+            float height = bitmap.getHeight() * scale;
+            float left = (canvasWidth - width) / 2f;
+            float top = (canvasHeight - height) / 2f;
+            canvas.drawBitmap(bitmap, null,
+                    new RectF(left, top, left + width, top + height), paint);
         }
     }
 }

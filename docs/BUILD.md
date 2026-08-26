@@ -30,8 +30,8 @@ export ANDROID_SDK_ROOT=/path/to/android-sdk
 首次运行会在忽略提交的 `build/local-signing/` 下生成调试密钥。输出：
 
 ```text
-release/双屏壁纸-v1.0.0-local.apk
-release/双屏壁纸服务-v1.0.0-local.apk
+release/双屏壁纸-v1.0.1-local.apk
+release/双屏壁纸服务-v1.0.1-local.apk
 ```
 
 本地 APK 用于编译和静态检查。KEMI 真机要求平台证书，因为两个包都声明了 `android.uid.system`；调试签名 APK 不能覆盖或安装到正式设备。
@@ -60,19 +60,22 @@ KEMI_WALLPAPER_KEY_PASSWORD
 正式输出：
 
 ```text
-release/双屏壁纸-v1.0.0-release.apk
-release/双屏壁纸服务-v1.0.0-release.apk
+release/双屏壁纸-v1.0.1-release.apk
+release/双屏壁纸服务-v1.0.1-release.apk
 ```
 
 构建结束会分别执行 `apksigner verify`。任何一个 APK 编译、对齐、签名或验签失败，脚本都会立即退出。
 
 ## 4. 统一版本号
 
-界面 APP 与服务 APK 必须始终同版本，通过一次构建统一传入：
+界面 APP 与服务 APK 必须始终同版本。发布前只修改仓库根目录的唯一版本文件：
 
-```bash
-APP_VERSION_NAME=1.0.0 APP_VERSION_CODE=10000 ./build-release.sh
+```text
+KEMI_VERSION_NAME=1.0.1
+KEMI_VERSION_CODE=10001
 ```
+
+然后运行 `./build-release.sh`。CI 如需临时覆盖，可传入 `APP_VERSION_NAME` 和 `APP_VERSION_CODE`，但正式提交必须同步更新 `version.properties`。
 
 版本规则建议：
 
@@ -81,7 +84,9 @@ APP_VERSION_NAME=1.0.0 APP_VERSION_CODE=10000 ./build-release.sh
 - `1.1.0` → `10100`
 - `2.0.0` → `20000`
 
-不要分别修改两个 Manifest；版本仅由构建脚本注入。
+不要分别修改两个 Manifest；版本仅由 `version.properties` 经构建脚本注入。
+
+每次发布内容发生变化——包括代码、壁纸资源、图标、配置或交付文档变化——都必须递增版本号和版本代码，并重新生成两个 APK，禁止用同一版本覆盖不同内容。
 
 ## 5. 常见问题
 

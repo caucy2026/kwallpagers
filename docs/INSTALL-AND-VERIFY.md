@@ -6,8 +6,8 @@
 
 ```bash
 adb connect 192.168.3.63:5555
-adb -s 192.168.3.63:5555 install -r --no-streaming release/双屏壁纸服务-v1.0.0-release.apk
-adb -s 192.168.3.63:5555 install -r --no-streaming release/双屏壁纸-v1.0.0-release.apk
+adb -s 192.168.3.63:5555 install -r --no-streaming release/双屏壁纸服务-v1.0.1-release.apk
+adb -s 192.168.3.63:5555 install -r --no-streaming release/双屏壁纸-v1.0.1-release.apk
 ```
 
 或使用：
@@ -65,6 +65,7 @@ Wallpaper uninstalled, removing: ComponentInfo{com.kemi.dualwallpaper.service/..
 - [ ] 两个 APK 的 `versionName`、`versionCode` 完全一致。
 - [ ] 两个 APK 的平台证书 SHA-256 一致并与目标系统一致。
 - [ ] 默认 Set 03，D2/D0 显示不同且方向正确。
+- [ ] D2、D0 分别切换横屏和竖屏，画面完整、比例正确且无拉伸。
 - [ ] 点击主题无需二次确认，也没有成功 Toast。
 - [ ] 界面 APP 冷启动目标小于 600ms。
 - [ ] 清理界面 APP 后壁纸服务与画面保持。
