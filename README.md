@@ -2,6 +2,23 @@
 
 面向 KEMI S1 双屏设备的静态多显示壁纸服务。系统会为 D2、D0 分别创建壁纸引擎，两块 1920×1280 屏幕显示同一主题的不同画面。
 
+## 同事快速开始
+
+```bash
+git clone https://github.com/caucy2026/kwallpagers.git
+cd kwallpagers
+export ANDROID_SDK_ROOT=/path/to/android-sdk
+./build-local.sh
+```
+
+本地构建会自动生成仅供编译验证的调试密钥，一次输出两个同版本 APK。KEMI 真机使用 `android.uid.system`，安装到真机必须改用内部平台签名执行 `build-release.sh`，不能使用本地调试签名。
+
+详细说明：
+
+- [构建指南](docs/BUILD.md)
+- [双 APK 架构](docs/ARCHITECTURE.md)
+- [安装、验证与发布检查](docs/INSTALL-AND-VERIFY.md)
+
 ## 功能
 
 - 内置 11 套双屏主题，保留全部原有素材，默认使用第 3 套“两种智慧”。
@@ -32,11 +49,22 @@ src/com/kemi/dualwallpaper/
   SettingsActivity.java         # 11 套主题及双屏预览选择页
   ThemeChangeReceiver.java      # 跨进程即时通知壁纸引擎
 build-release.sh                # 无 Gradle 的可复现构建脚本
+build-local.sh                  # 自动生成调试签名并一键编译
+install-device.sh               # 按正确顺序安装两个 APK
+.env.example                    # 正式构建环境变量模板（不含密钥）
+docs/                           # 构建、架构、测试和发布文档
 ```
 
 ## 构建
 
-需要 Android SDK 31+、JDK、`zip`，并通过环境变量提供正式签名信息：
+需要 JDK、Android SDK Platform 31+、Android Build Tools 和 `zip`。仅验证编译可直接运行：
+
+```bash
+export ANDROID_SDK_ROOT=/path/to/android-sdk
+./build-local.sh
+```
+
+正式构建通过环境变量提供 KEMI 平台签名信息：
 
 ```bash
 export ANDROID_SDK_ROOT=/path/to/android-sdk
@@ -46,6 +74,8 @@ export KEMI_WALLPAPER_KEY_ALIAS=androiddebugkey
 export KEMI_WALLPAPER_KEY_PASSWORD='***'
 ./build-release.sh
 ```
+
+两个 APK 共用 `APP_VERSION_NAME` 和 `APP_VERSION_CODE`，构建脚本不会分别维护版本号。当前正式版本统一为 `1.0.0 (10000)`。
 
 产物位于：
 
@@ -57,6 +87,12 @@ export KEMI_WALLPAPER_KEY_PASSWORD='***'
 ```bash
 adb install -r release/双屏壁纸服务-v1.0.0-release.apk
 adb install -r release/双屏壁纸-v1.0.0-release.apk
+```
+
+也可以使用：
+
+```bash
+./install-device.sh 192.168.3.63:5555 release
 ```
 
 安装完成后，在系统应用列表中找到并打开“**双屏壁纸**”：

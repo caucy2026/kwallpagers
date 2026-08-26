@@ -1,21 +1,35 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-: "${ANDROID_SDK_ROOT:?Set ANDROID_SDK_ROOT}"
+if [[ -z "${ANDROID_SDK_ROOT:-}" ]]; then
+  ANDROID_SDK_ROOT="${ANDROID_HOME:-}"
+fi
+: "${ANDROID_SDK_ROOT:?Set ANDROID_SDK_ROOT or ANDROID_HOME}"
 : "${KEMI_WALLPAPER_KEYSTORE:?Set KEMI_WALLPAPER_KEYSTORE}"
 : "${KEMI_WALLPAPER_STORE_PASSWORD:?Set KEMI_WALLPAPER_STORE_PASSWORD}"
 : "${KEMI_WALLPAPER_KEY_ALIAS:?Set KEMI_WALLPAPER_KEY_ALIAS}"
 : "${KEMI_WALLPAPER_KEY_PASSWORD:?Set KEMI_WALLPAPER_KEY_PASSWORD}"
 
 APP_DIR="$(cd "$(dirname "$0")" && pwd)"
-BUILD_TOOLS_VERSION="${BUILD_TOOLS_VERSION:-35.0.0}"
-PLATFORM_VERSION="${PLATFORM_VERSION:-31}"
+BUILD_TOOLS_VERSION="${BUILD_TOOLS_VERSION:-$(find "$ANDROID_SDK_ROOT/build-tools" -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sort | tail -1)}"
+PLATFORM_VERSION="${PLATFORM_VERSION:-$(find "$ANDROID_SDK_ROOT/platforms" -mindepth 1 -maxdepth 1 -type d -name 'android-*' -exec basename {} \; | sed 's/android-//' | sort -n | tail -1)}"
 BUILD_TOOLS="$ANDROID_SDK_ROOT/build-tools/$BUILD_TOOLS_VERSION"
 ANDROID_JAR="$ANDROID_SDK_ROOT/platforms/android-$PLATFORM_VERSION/android.jar"
 BUILD_DIR="$APP_DIR/build/release"
 OUTPUT_DIR="$APP_DIR/release"
-UI_APK="$OUTPUT_DIR/双屏壁纸-v1.0.0-release.apk"
-SERVICE_APK="$OUTPUT_DIR/双屏壁纸服务-v1.0.0-release.apk"
+APP_VERSION_NAME="${APP_VERSION_NAME:-1.0.0}"
+APP_VERSION_CODE="${APP_VERSION_CODE:-10000}"
+OUTPUT_SUFFIX="${OUTPUT_SUFFIX:-release}"
+UI_APK="$OUTPUT_DIR/双屏壁纸-v${APP_VERSION_NAME}-${OUTPUT_SUFFIX}.apk"
+SERVICE_APK="$OUTPUT_DIR/双屏壁纸服务-v${APP_VERSION_NAME}-${OUTPUT_SUFFIX}.apk"
+
+for tool in javac zip; do
+  command -v "$tool" >/dev/null || { echo "Missing command: $tool" >&2; exit 1; }
+done
+for file in "$ANDROID_JAR" "$BUILD_TOOLS/aapt2" "$BUILD_TOOLS/d8" \
+  "$BUILD_TOOLS/zipalign" "$BUILD_TOOLS/apksigner" "$KEMI_WALLPAPER_KEYSTORE"; do
+  [[ -e "$file" ]] || { echo "Missing build dependency: $file" >&2; exit 1; }
+done
 
 rm -rf "$BUILD_DIR"
 mkdir -p \
@@ -56,8 +70,8 @@ javac -source 8 -target 8 \
   --manifest "$APP_DIR/AndroidManifest.xml" \
   --min-sdk-version 26 \
   --target-sdk-version 31 \
-  --version-code 10000 \
-  --version-name 1.0.0 \
+  --version-code "$APP_VERSION_CODE" \
+  --version-name "$APP_VERSION_NAME" \
   -A "$BUILD_DIR/ui/assets" \
   "$BUILD_DIR/resources.zip"
 
@@ -67,8 +81,8 @@ javac -source 8 -target 8 \
   --manifest "$APP_DIR/AndroidManifest-service.xml" \
   --min-sdk-version 26 \
   --target-sdk-version 31 \
-  --version-code 10000 \
-  --version-name 1.0.0 \
+  --version-code "$APP_VERSION_CODE" \
+  --version-name "$APP_VERSION_NAME" \
   -A "$APP_DIR/assets" \
   "$BUILD_DIR/resources.zip"
 

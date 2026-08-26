@@ -1,0 +1,49 @@
+# 双 APK 架构
+
+## 为什么必须拆分
+
+KEMI S1 的 Launcher 在后台任务列表清理应用时，会对任务所属包执行 `force-stop`。Android 对动态壁纸包执行强停后，会注销当前 `WallpaperService` 并回退到系统静态壁纸。
+
+因此“界面与服务只分进程”仍然不够：同一包的所有进程都会被强停。正式方案将两部分拆为两个 Android 包。
+
+## 包职责
+
+```text
+com.kemi.dualwallpaper
+  SettingsActivity
+  11 张 360×480 轻量预览
+  可显示在最近任务，可被用户正常清理
+          │
+          │ 平台签名权限 + 显式广播
+          ▼
+com.kemi.dualwallpaper.service
+  ThemeChangeReceiver
+  DualWallpaperService
+  22 张 1920×1280 高清 D2/D0 素材
+  无 Launcher 入口，由 Android WallpaperManager 托管
+```
+
+界面包点击主题时完成三件事：
+
+1. 更新界面选中状态。
+2. 向服务包发送带签名权限的显式主题广播。
+3. 首次使用时直接绑定独立服务包中的 `DualWallpaperService`。
+
+服务包收到主题后先持久化选择，再通知当前两个 Wallpaper Engine 重绘。即使服务进程后续被系统正常回收，WallpaperManager 会重新绑定，并从服务包自己的偏好文件恢复主题。
+
+## 双屏映射
+
+- Display 2：上屏，读取 `setN_d2.png`
+- Display 0：下屏，读取 `setN_d0.png`
+- 每张正式素材：1920×1280
+- 默认主题：Set 03“两种智慧”
+
+静态壁纸绘制后立即释放解码 Bitmap；没有动画、轮询、网络访问或定时任务。
+
+## 安全边界
+
+- 两个 APK 都使用 KEMI 平台签名和 `android.uid.system`。
+- `CHANGE_THEME` 是 `signature` 级权限。
+- 广播显式指向服务包 Receiver。
+- 服务 APK 没有 Launcher Activity，不会在后台任务列表出现。
+- 不上传平台密钥、密码、设备数据或构建缓存。
