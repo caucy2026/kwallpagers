@@ -1,0 +1,14 @@
+[
+  {
+    "id": 20,
+    "prompt": "Edit only the LOWER HALF of this Xuanyuan Sword stacked two-screen wallpaper to a warm color palette. Preserve TOP HALF exactly. Preserve all people faces poses costumes geometry composition props and lower scene layout. Change the lower nighttime blue ambience to rich amber/copper sunset and warm golden lantern light over the same lotus lake and jade altar. Warm cream/silver-white hair and ivory-light-lilac robe on the foreground woman, warm elegant red on background woman. Replace cool blue glowing lotus lights with warm golden lotus lights; sky and distant mountains become amber dusk and deep warm charcoal shadows, moon a warm ivory dusk moon. Retain strong contrast and fine textures, no clipping or crushed detail. Beautiful nostalgic Chinese RPG art. No new subjects, no text or frame. Preserve the exact horizontal halfway division and 3:4 master aspect ratio, each half landscape 3:2. Only lighting/color changes.",
+    "source": "artwork/masters/set20-warm-generated.png",
+    "finalMaster": "artwork/masters/set20.png"
+  },
+  {
+    "id": 21,
+    "prompt": "Edit only the LOWER HALF of this Sword and Fairy stacked two-screen wallpaper to a warm color palette. Preserve TOP HALF exactly. Keep Zhao Ling'er's identity face pose hair and costume cut, pavilion, lotus lake, flowers and entire layout unchanged. Change midnight blue ambience to rich amber evening light: brilliant warm ivory/peach highlights on her flowing dress, delicate muted pale jade accents allowed but dominant atmosphere golden apricot, copper and warm dusk rose. Water should reflect warm gold sky, fireflies and lanterns shine golden orange, foliage in deep olive and warm brown, lotus flower vivid warm coral pink. Ivory dusk moon. Strong attractive contrast, clear foreground face and folds, preserve details and graceful atmosphere; no gray veil, no oversaturation or crushed blacks. Refined nostalgic Chinese RPG illustration. Exact equal-half horizontal cut in portrait 3:4 master, independent 3:2 landscape panels. No new subjects, text, border, watermark. Only change color and lighting of bottom half.",
+    "source": "artwork/masters/set21-warm-generated.png",
+    "finalMaster": "artwork/masters/set21.png"
+  }
+]

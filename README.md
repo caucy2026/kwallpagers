@@ -16,7 +16,7 @@ export ANDROID_SDK_ROOT=/path/to/android-sdk
 详细说明：
 
 - [本机接手基线](docs/START-HERE-20260906.md)
-- [1.0.3 新增壁纸与验证](docs/RELEASE-1.0.3.md)
+- [1.0.4 新增壁纸与验证](docs/RELEASE-1.0.4.md)
 - [构建指南](docs/BUILD.md)
 - [双 APK 架构](docs/ARCHITECTURE.md)
 - [安装、验证与发布检查](docs/INSTALL-AND-VERIFY.md)
@@ -80,18 +80,18 @@ export KEMI_WALLPAPER_KEY_PASSWORD='***'
 ./build-release.sh
 ```
 
-两个 APK 从 `version.properties` 读取同一版本，构建脚本不会分别维护版本号。任何代码、资源或文档对应的发布内容更新，都必须先升级该文件。当前正式版本统一为 `1.0.3 (10003)`。
+两个 APK 从 `version.properties` 读取同一版本，构建脚本不会分别维护版本号。任何代码、资源或文档对应的发布内容更新，都必须先升级该文件。当前正式版本统一为 `1.0.4 (10004)`。
 
 产物位于：
 
-- `release/双屏壁纸-v1.0.3-release.apk`：主题选择 APP。
-- `release/双屏壁纸服务-v1.0.3-release.apk`：独立壁纸服务。
+- `release/双屏壁纸-v1.0.4-release.apk`：主题选择 APP。
+- `release/双屏壁纸服务-v1.0.4-release.apk`：独立壁纸服务。
 
 ## 安装与打开
 
 ```bash
-adb install -r release/双屏壁纸服务-v1.0.3-release.apk
-adb install -r release/双屏壁纸-v1.0.3-release.apk
+adb install -r release/双屏壁纸服务-v1.0.4-release.apk
+adb install -r release/双屏壁纸-v1.0.4-release.apk
 ```
 
 也可以使用：

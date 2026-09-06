@@ -1,0 +1,37 @@
+{
+  "version": "1.0.4",
+  "date": "2026-09-07",
+  "themeCount": 21,
+  "changedAssets": [
+    "set20_d0.png",
+    "set21_d0.png",
+    "preview_set20.jpg",
+    "preview_set21.jpg"
+  ],
+  "otherAssetsPreserved": 59,
+  "deviceTests": "not run",
+  "artifacts": [
+    {
+      "file": "双屏壁纸-v1.0.4-official.apk",
+      "bytes": 1681645,
+      "sha256": "f7d1c7e9ebeb267979634545d4c61121a565449d97f1a1ee271364666a716adb",
+      "certificateSha256": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8",
+      "v2": true,
+      "v3": true,
+      "zipalign": true,
+      "runtimeDexUnchanged": true,
+      "assetsEqualSource": true
+    },
+    {
+      "file": "双屏壁纸服务-v1.0.4-official.apk",
+      "bytes": 131519365,
+      "sha256": "e28647a998767594a1ba08a2f04c9e586169d745abef00ade8d39bc738158617",
+      "certificateSha256": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8",
+      "v2": true,
+      "v3": true,
+      "zipalign": true,
+      "runtimeDexUnchanged": true,
+      "assetsEqualSource": true
+    }
+  ]
+}

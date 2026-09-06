@@ -30,8 +30,8 @@ export ANDROID_SDK_ROOT=/path/to/android-sdk
 首次运行会在忽略提交的 `build/local-signing/` 下生成调试密钥。输出：
 
 ```text
-release/双屏壁纸-v1.0.3-local.apk
-release/双屏壁纸服务-v1.0.3-local.apk
+release/双屏壁纸-v1.0.4-local.apk
+release/双屏壁纸服务-v1.0.4-local.apk
 ```
 
 本地 APK 用于编译和静态检查。KEMI 真机要求平台证书，因为两个包都声明了 `android.uid.system`；调试签名 APK 不能覆盖或安装到正式设备。
@@ -60,8 +60,8 @@ KEMI_WALLPAPER_KEY_PASSWORD
 正式输出：
 
 ```text
-release/双屏壁纸-v1.0.3-release.apk
-release/双屏壁纸服务-v1.0.3-release.apk
+release/双屏壁纸-v1.0.4-release.apk
+release/双屏壁纸服务-v1.0.4-release.apk
 ```
 
 构建结束会分别执行 `apksigner verify`。任何一个 APK 编译、对齐、签名或验签失败，脚本都会立即退出。
@@ -71,8 +71,8 @@ release/双屏壁纸服务-v1.0.3-release.apk
 界面 APP 与服务 APK 必须始终同版本。发布前只修改仓库根目录的唯一版本文件：
 
 ```text
-KEMI_VERSION_NAME=1.0.3
-KEMI_VERSION_CODE=10003
+KEMI_VERSION_NAME=1.0.4
+KEMI_VERSION_CODE=10004
 ```
 
 然后运行 `./build-release.sh`。CI 如需临时覆盖，可传入 `APP_VERSION_NAME` 和 `APP_VERSION_CODE`，但正式提交必须同步更新 `version.properties`。
@@ -81,7 +81,7 @@ KEMI_VERSION_CODE=10003
 
 - `1.0.0` → `10000`
 - `1.0.1` → `10001`
-- `1.0.3` → `10003`
+- `1.0.4` → `10004`
 - `1.1.0` → `10100`
 - `2.0.0` → `20000`
 
@@ -95,4 +95,4 @@ KEMI_VERSION_CODE=10003
 
 `INSTALL_FAILED_SHARED_USER_INCOMPATIBLE`：APK 没有使用设备平台证书，改用正式签名重新构建。
 
-界面 APK 只有约 1.59 MiB、服务 APK 约 124.91 MiB 属于正常现象：高清壁纸仅存放在独立服务 APK，界面 APK 只包含轻量预览。
+界面 APK 只有约 1.60 MiB、服务 APK 约 125.43 MiB 属于正常现象：高清壁纸仅存放在独立服务 APK，界面 APK 只包含轻量预览。
