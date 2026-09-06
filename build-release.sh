@@ -43,7 +43,8 @@ cp "$APP_DIR"/assets/preview_set*.jpg "$BUILD_DIR/ui/assets/"
 javac -source 8 -target 8 \
   -classpath "$ANDROID_JAR" \
   -d "$BUILD_DIR/ui/classes" \
-  "$APP_DIR/src/com/kemi/dualwallpaper/SettingsActivity.java"
+  "$APP_DIR/src/com/kemi/dualwallpaper/SettingsActivity.java" \
+  "$APP_DIR/src/com/kemi/dualwallpaper/ThemeCatalog.java"
 
 "$BUILD_TOOLS/d8" \
   --min-api 26 \
@@ -54,7 +55,8 @@ javac -source 8 -target 8 \
   -classpath "$ANDROID_JAR" \
   -d "$BUILD_DIR/service/classes" \
   "$APP_DIR/src/com/kemi/dualwallpaper/DualWallpaperService.java" \
-  "$APP_DIR/src/com/kemi/dualwallpaper/ThemeChangeReceiver.java"
+  "$APP_DIR/src/com/kemi/dualwallpaper/ThemeChangeReceiver.java" \
+  "$APP_DIR/src/com/kemi/dualwallpaper/ThemeCatalog.java"
 
 "$BUILD_TOOLS/d8" \
   --min-api 26 \

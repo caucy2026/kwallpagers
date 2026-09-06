@@ -27,7 +27,7 @@ public final class DualWallpaperService extends WallpaperService {
             Collections.newSetFromMap(new WeakHashMap<DualEngine, Boolean>()));
 
     static void applyTheme(int theme) {
-        int safeTheme = theme < 1 || theme > 11 ? 3 : theme;
+        int safeTheme = ThemeCatalog.normalize(theme);
         synchronized (ACTIVE_ENGINES) {
             for (DualEngine engine : ACTIVE_ENGINES) {
                 engine.applyTheme(safeTheme);
@@ -86,12 +86,12 @@ public final class DualWallpaperService extends WallpaperService {
         private void updateAssetForDisplay() {
             Display display = getDisplayContext().getDisplay();
             int displayId = display == null ? Display.DEFAULT_DISPLAY : display.getDisplayId();
-            if (preferences != null && !preferences.getBoolean("product_default_v120_final", false)) {
+            if (preferences != null && !preferences.contains("selected_set")) {
                 preferences.edit().putInt("selected_set", 3)
                         .putBoolean("product_default_v120_final", true).apply();
             }
             int selectedSet = preferences == null ? 3 : preferences.getInt("selected_set", 3);
-            if (selectedSet < 1 || selectedSet > 11) {
+            if (selectedSet < 1 || selectedSet > ThemeCatalog.THEME_COUNT) {
                 selectedSet = 3;
             }
             assetName = "set" + selectedSet + (displayId == 2 ? "_d2.png" : "_d0.png");

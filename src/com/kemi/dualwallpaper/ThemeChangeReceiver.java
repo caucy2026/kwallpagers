@@ -15,7 +15,7 @@ public final class ThemeChangeReceiver extends BroadcastReceiver {
             return;
         }
         int theme = intent.getIntExtra(EXTRA_THEME, 3);
-        if (theme < 1 || theme > 11) theme = 3;
+        theme = ThemeCatalog.normalize(theme);
         context.getSharedPreferences("wallpaper", Context.MODE_PRIVATE).edit()
                 .putInt("selected_set", theme)
                 .putBoolean("product_default_v120_final", true)

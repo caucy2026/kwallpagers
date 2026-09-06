@@ -1,0 +1,31 @@
+package com.kemi.dualwallpaper;
+
+/** Shared, stable theme IDs for the UI and the separately packaged renderer. */
+public final class ThemeCatalog {
+    private ThemeCatalog() {}
+    public static final int DEFAULT_THEME = 3;
+    public static final String[] TITLES = {
+        "芯片地平线", "神经流动", "两种智慧", "NPU 地球", "云山金阙",
+        "城市晨光", "量子脉冲", "黑金星河", "机械核心", "留白秩序", "深海生境",
+        "海贼王 · 逐梦航路", "火影忍者 · 羁绊", "鬼灭之刃 · 花与水",
+        "黑神话 · 云起齐天", "魔兽世界 · 双阵营", "英雄联盟 · 风与火",
+        "我的世界 · 方块奇境", "原神 · 雷与风"
+    };
+    public static final String[] STORIES = {
+        "从硅基秩序，走向智能远方", "让人与 AI 的灵感彼此抵达",
+        "理性与创造，共享同一个世界", "本地智能，连接全球视野",
+        "东方意境，在双屏之间舒展", "把城市的光，带进每一次开启",
+        "速度、能量与未来感同时发生", "克制的黑，点亮从容的金",
+        "精密结构，回应工匠精神", "少即是多，让内容成为主角",
+        "科技与自然，在深海重新相遇",
+        "路飞与索隆，奔赴各自的远方", "鸣人与佐助，日光与月色相望",
+        "炭治郎与祢豆子，水光映紫藤", "齐天踏云，神龙听松",
+        "联盟与部落，共望艾泽拉斯", "亚索御风，金克丝点亮霓虹",
+        "地表晨光，地下水晶星河", "稻妻雷光，蒙德长风"
+    };
+    public static final int THEME_COUNT = TITLES.length;
+
+    public static int normalize(int theme) {
+        return theme >= 1 && theme <= THEME_COUNT ? theme : DEFAULT_THEME;
+    }
+}

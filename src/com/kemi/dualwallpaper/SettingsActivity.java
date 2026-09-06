@@ -34,22 +34,11 @@ public final class SettingsActivity extends Activity {
             "com.kemi.dualwallpaper.DualWallpaperService";
     private static final String SERVICE_RECEIVER_CLASS =
             "com.kemi.dualwallpaper.ThemeChangeReceiver";
-    private static final int THEME_COUNT = 11;
-    private static final int DEFAULT_THEME = 3;
+    private static final int THEME_COUNT = ThemeCatalog.THEME_COUNT;
+    private static final int DEFAULT_THEME = ThemeCatalog.DEFAULT_THEME;
     private static final String PRODUCT_DEFAULT_KEY = "product_default_v120_final";
-
-    private static final String[] TITLES = {
-            "芯片地平线", "神经流动", "两种智慧", "NPU 地球", "云山金阙",
-            "城市晨光", "量子脉冲", "黑金星河", "机械核心", "留白秩序", "深海生境"
-    };
-    private static final String[] STORIES = {
-            "从硅基秩序，走向智能远方", "让人与 AI 的灵感彼此抵达",
-            "理性与创造，共享同一个世界", "本地智能，连接全球视野",
-            "东方意境，在双屏之间舒展", "把城市的光，带进每一次开启",
-            "速度、能量与未来感同时发生", "克制的黑，点亮从容的金",
-            "精密结构，回应工匠精神", "少即是多，让内容成为主角",
-            "科技与自然，在深海重新相遇"
-    };
+    private static final String[] TITLES = ThemeCatalog.TITLES;
+    private static final String[] STORIES = ThemeCatalog.STORIES;
 
     private final List<Bitmap> previewBitmaps = new ArrayList<>();
     private final LinearLayout[] cards = new LinearLayout[THEME_COUNT];
@@ -59,7 +48,7 @@ public final class SettingsActivity extends Activity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         SharedPreferences preferences = getSharedPreferences("wallpaper", MODE_PRIVATE);
-        if (!preferences.getBoolean(PRODUCT_DEFAULT_KEY, false)) {
+        if (!preferences.contains("selected_set")) {
             preferences.edit().putInt("selected_set", DEFAULT_THEME)
                     .putBoolean(PRODUCT_DEFAULT_KEY, true).apply();
         }
@@ -88,7 +77,7 @@ public final class SettingsActivity extends Activity {
         LinearLayout sectionHeader = new LinearLayout(this);
         sectionHeader.setGravity(Gravity.CENTER_VERTICAL);
         sectionHeader.setPadding(0, dp(22), 0, dp(11));
-        sectionHeader.addView(text("精选主题", 19, Color.rgb(29, 29, 31), true),
+        sectionHeader.addView(text("精选主题 · " + THEME_COUNT + " 套", 19, Color.rgb(29, 29, 31), true),
                 new LinearLayout.LayoutParams(0, -2, 1));
         currentTheme = text("", 16, Color.rgb(0, 113, 227), true);
         sectionHeader.addView(currentTheme);
@@ -152,7 +141,7 @@ public final class SettingsActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(6), dp(10), dp(6), 0);
-        row.addView(text(TITLES[theme - 1], 15, Color.rgb(29, 29, 31), true),
+        row.addView(text(TITLES[theme - 1], theme > 11 ? 13 : 15, Color.rgb(29, 29, 31), true),
                 new LinearLayout.LayoutParams(0, -2, 1));
         if (theme == DEFAULT_THEME) {
             TextView badge = text("默认", 10, Color.rgb(0, 113, 227), true);

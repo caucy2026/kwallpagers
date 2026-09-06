@@ -1,0 +1,48 @@
+{
+  "version": "1.0.2",
+  "versionCode": 10002,
+  "baseCommit": "cd9b4bb3369bc094957cfd1d9ea49416042a01a4",
+  "themeCount": 19,
+  "device": "192.168.3.63:5555",
+  "deviceTest": "not run: connection timed out after 20 seconds",
+  "artifacts": [
+    {
+      "file": "双屏壁纸-v1.0.2-official.apk",
+      "bytes": 1456225,
+      "sha256": "896fe114e2f8f369a02003790d05ddab19ee01888c1bc41e4aa015501be9d46b",
+      "package": "com.kemi.dualwallpaper",
+      "signerSha256": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8",
+      "v2": true,
+      "v3": true,
+      "zipalign": true,
+      "wallpapers": 0,
+      "previews": 19,
+      "packagedAssetsEqualSource": true
+    },
+    {
+      "file": "双屏壁纸服务-v1.0.2-official.apk",
+      "bytes": 115950069,
+      "sha256": "351bb292712eb1d1835477d17c79862ea3a98fd3e71cc2bba0dbd5fe80b37f8b",
+      "package": "com.kemi.dualwallpaper.service",
+      "signerSha256": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8",
+      "v2": true,
+      "v3": true,
+      "zipalign": true,
+      "wallpapers": 38,
+      "previews": 19,
+      "packagedAssetsEqualSource": true
+    }
+  ],
+  "originalAssetsPreserved": 33,
+  "uniqueWallpapers": 38,
+  "wallpaperSize": [
+    1920,
+    1280
+  ],
+  "previewSize": [
+    360,
+    480
+  ],
+  "catalogBoundaryTest": "PASS: 1..19 accepted; MIN_VALUE/-1/0/20/MAX_VALUE map to 3",
+  "visualInspection": "all 8 generated masters and imported Warcraft preview inspected"
+}
