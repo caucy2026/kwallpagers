@@ -1,0 +1,66 @@
+{
+  "version": "1.0.3",
+  "versionCode": 10003,
+  "baseCommit": "8df00f6ac95486e88d0fc4391e60e8e44051ab6b",
+  "themeCount": 21,
+  "originalAssetsPreserved": 57,
+  "wallpaperSize": [
+    1920,
+    1280
+  ],
+  "previewSize": [
+    360,
+    480
+  ],
+  "layoutTests": {
+    "rotations": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "scale": 1,
+    "crop": false,
+    "nonstandardRatio": "full image fits",
+    "bitmapDensityScaling": false,
+    "filterAtScaleOne": false
+  },
+  "catalogTests": "all 21 IDs accepted; invalid IDs fall back to 3",
+  "deviceTests": "not run; device unavailable on previous connection attempt",
+  "artifacts": [
+    {
+      "file": "双屏壁纸-v1.0.3-official.apk",
+      "bytes": 1665261,
+      "sha256": "27fdaa06e0364a83e0a7d49422c556c0e06fc61cc0a83e7d78badf0076d4c291",
+      "signerSha256": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8",
+      "v2": true,
+      "v3": true,
+      "zipalign": true,
+      "wallpapers": 0,
+      "previews": 21,
+      "packagedAssetsEqualSource": true
+    },
+    {
+      "file": "双屏壁纸服务-v1.0.3-official.apk",
+      "bytes": 130982789,
+      "sha256": "8b7cc2bba05c4f347f46353112d4ab6bf7e28b208ec8ec8a144441b9994b4e0f",
+      "signerSha256": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8",
+      "v2": true,
+      "v3": true,
+      "zipalign": true,
+      "wallpapers": 42,
+      "previews": 21,
+      "packagedAssetsEqualSource": true
+    }
+  ],
+  "generatedMasters": {
+    "20": [
+      1086,
+      1448
+    ],
+    "21": [
+      1086,
+      1448
+    ]
+  }
+}

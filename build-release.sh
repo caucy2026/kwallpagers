@@ -55,6 +55,7 @@ javac -source 8 -target 8 \
   -classpath "$ANDROID_JAR" \
   -d "$BUILD_DIR/service/classes" \
   "$APP_DIR/src/com/kemi/dualwallpaper/DualWallpaperService.java" \
+  "$APP_DIR/src/com/kemi/dualwallpaper/WallpaperLayout.java" \
   "$APP_DIR/src/com/kemi/dualwallpaper/ThemeChangeReceiver.java" \
   "$APP_DIR/src/com/kemi/dualwallpaper/ThemeCatalog.java"
 

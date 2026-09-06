@@ -125,6 +125,7 @@ public final class DualWallpaperService extends WallpaperService {
                 // its pixels are posted to the static wallpaper surface.
                 options.inPreferredConfig = Bitmap.Config.RGB_565;
                 options.inDither = true;
+                options.inScaled = false; // Preserve source pixel dimensions regardless of device density.
                 bitmap = BitmapFactory.decodeStream(input, null, options);
                 if (bitmap == null) {
                     return;
@@ -149,40 +150,23 @@ public final class DualWallpaperService extends WallpaperService {
         }
 
         private void drawResponsive(Canvas canvas, Bitmap bitmap) {
-            int canvasWidth = canvas.getWidth();
-            int canvasHeight = canvas.getHeight();
-            boolean canvasPortrait = canvasHeight > canvasWidth;
-            boolean bitmapPortrait = bitmap.getHeight() > bitmap.getWidth();
-
-            if (canvasPortrait != bitmapPortrait) {
-                Display display = getDisplayContext().getDisplay();
-                int rotation = display == null ? Surface.ROTATION_90 : display.getRotation();
-                float degrees = rotation == Surface.ROTATION_270 ? -90f : 90f;
-                float scale = Math.min(
-                        (float) canvasHeight / bitmap.getWidth(),
-                        (float) canvasWidth / bitmap.getHeight());
-                float width = bitmap.getWidth() * scale;
-                float height = bitmap.getHeight() * scale;
-
-                int saveCount = canvas.save();
-                canvas.translate(canvasWidth / 2f, canvasHeight / 2f);
-                canvas.rotate(degrees);
+            if (canvas.getWidth() <= 0 || canvas.getHeight() <= 0) return;
+            Display display = getDisplayContext().getDisplay();
+            int rotation = display == null ? Surface.ROTATION_90 : display.getRotation();
+            WallpaperLayout layout = WallpaperLayout.fit(canvas.getWidth(), canvas.getHeight(),
+                    bitmap.getWidth(), bitmap.getHeight(), rotation);
+            // Exact 1920x1280 / 1280x1920 surfaces use 1:1 pixels, with no interpolation.
+            paint.setFilterBitmap(layout.scale != 1f);
+            int saved = canvas.save();
+            try {
+                canvas.translate(canvas.getWidth() / 2f, canvas.getHeight() / 2f);
+                canvas.rotate(layout.degrees);
                 canvas.drawBitmap(bitmap, null,
-                        new RectF(-width / 2f, -height / 2f, width / 2f, height / 2f),
-                        paint);
-                canvas.restoreToCount(saveCount);
-                return;
+                        new RectF(-layout.drawWidth / 2f, -layout.drawHeight / 2f,
+                                layout.drawWidth / 2f, layout.drawHeight / 2f), paint);
+            } finally {
+                canvas.restoreToCount(saved);
             }
-
-            float scale = Math.min(
-                    (float) canvasWidth / bitmap.getWidth(),
-                    (float) canvasHeight / bitmap.getHeight());
-            float width = bitmap.getWidth() * scale;
-            float height = bitmap.getHeight() * scale;
-            float left = (canvasWidth - width) / 2f;
-            float top = (canvasHeight - height) / 2f;
-            canvas.drawBitmap(bitmap, null,
-                    new RectF(left, top, left + width, top + height), paint);
         }
     }
 }

@@ -16,21 +16,21 @@ export ANDROID_SDK_ROOT=/path/to/android-sdk
 详细说明：
 
 - [本机接手基线](docs/START-HERE-20260906.md)
-- [1.0.2 新增壁纸与验证](docs/RELEASE-1.0.2.md)
+- [1.0.3 新增壁纸与验证](docs/RELEASE-1.0.3.md)
 - [构建指南](docs/BUILD.md)
 - [双 APK 架构](docs/ARCHITECTURE.md)
 - [安装、验证与发布检查](docs/INSTALL-AND-VERIFY.md)
 
 ## 功能
 
-- 内置 19 套双屏主题，保留全部原有素材，默认使用第 3 套“两种智慧”。
+- 内置 21 套双屏主题，保留全部原有素材，默认使用第 3 套“两种智慧”。
 - D2 使用 `setN_d2.png`，D0 使用 `setN_d0.png`，保留无损画质。
 - 每张素材均为 1920×1280，点对点居中绘制。
 - 横屏按原始方向等比完整显示；竖屏自动按系统旋转方向转为 1280×1920 并等比适配，不拉伸、不裁切主体。
 - 静态渲染，无动画、定时器、网络权限和后台轮询。
 - PNG 素材以 RGB_565 临时解码，提交到静态壁纸 Surface 后立即释放，避免两张全尺寸 Bitmap 常驻。
-- 壁纸设置页采用浅色产品化设计，以横向滑动卡片查看 19 套真实双屏预览。
-- 选择页只解码 19 张 360×480 专用预览图，不再在首启主线程解码、合成 38 张全尺寸 PNG。
+- 壁纸设置页采用浅色产品化设计，以横向滑动卡片查看 21 套真实双屏预览。
+- 选择页只解码 21 张 360×480 专用预览图，不再在首启主线程解码、合成 42 张全尺寸 PNG。
 - 设置界面与壁纸渲染拆分为两个独立 APK 包：界面 APP 可正常出现在后台列表并被清理，隐藏的壁纸服务包继续由 Android 壁纸系统托管。
 - 两个 APK 使用系统签名权限传递主题，不开放普通应用调用，也不需要写入 `/system`。
 - Android 系统动态壁纸列表显示专属双屏缩略图，并通过系统“设置…”入口进入主题选择页。
@@ -44,13 +44,13 @@ export ANDROID_SDK_ROOT=/path/to/android-sdk
 ```text
 AndroidManifest.xml              # 可清理的主题选择 APP
 AndroidManifest-service.xml      # 独立、无桌面入口的壁纸服务
-assets/                         # 19 套 D2/D0 壁纸素材
+assets/                         # 21 套 D2/D0 壁纸素材
 assets/preview_setN.jpg         # 首启专用轻量双屏预览
 res/xml/wallpaper.xml           # 多显示与设置页声明
 src/com/kemi/dualwallpaper/
   DualWallpaperService.java     # 按 Display ID 加载不同素材
-  SettingsActivity.java         # 19 套主题及双屏预览选择页
-  ThemeCatalog.java            # UI/服务共用的19套主题目录及编号范围
+  SettingsActivity.java         # 21 套主题及双屏预览选择页
+  ThemeCatalog.java            # UI/服务共用的21套主题目录及编号范围
   ThemeChangeReceiver.java      # 跨进程即时通知壁纸引擎
 build-release.sh                # 无 Gradle 的可复现构建脚本
 build-local.sh                  # 自动生成调试签名并一键编译
@@ -80,18 +80,18 @@ export KEMI_WALLPAPER_KEY_PASSWORD='***'
 ./build-release.sh
 ```
 
-两个 APK 从 `version.properties` 读取同一版本，构建脚本不会分别维护版本号。任何代码、资源或文档对应的发布内容更新，都必须先升级该文件。当前正式版本统一为 `1.0.2 (10002)`。
+两个 APK 从 `version.properties` 读取同一版本，构建脚本不会分别维护版本号。任何代码、资源或文档对应的发布内容更新，都必须先升级该文件。当前正式版本统一为 `1.0.3 (10003)`。
 
 产物位于：
 
-- `release/双屏壁纸-v1.0.2-release.apk`：主题选择 APP。
-- `release/双屏壁纸服务-v1.0.2-release.apk`：独立壁纸服务。
+- `release/双屏壁纸-v1.0.3-release.apk`：主题选择 APP。
+- `release/双屏壁纸服务-v1.0.3-release.apk`：独立壁纸服务。
 
 ## 安装与打开
 
 ```bash
-adb install -r release/双屏壁纸服务-v1.0.2-release.apk
-adb install -r release/双屏壁纸-v1.0.2-release.apk
+adb install -r release/双屏壁纸服务-v1.0.3-release.apk
+adb install -r release/双屏壁纸-v1.0.3-release.apk
 ```
 
 也可以使用：
