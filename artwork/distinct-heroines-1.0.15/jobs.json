@@ -1,0 +1,283 @@
+[
+  {
+    "id": 22,
+    "detail": "Nangong Wan from IMAGE1 only. Quiet mature poise, her original elongated face and almond eyes, NOT round doll eyes. TOP wide full-body composition: she walks diagonally across the stone steps toward the square-pillared Blood Forbidden Trial shrine from IMAGE2, looking ahead, blue-white long sleeves and skirt trail in a gentle curve, figure in right third only 55% of panel height; shrine pillars and luminous cyan chest dominate left background under clean golden shaft light. BOTTOM intimate SIDE PROFILE bust at left, her eyes calmly lowered toward one small red-gold magical seal hovering above open palm at chest level; ancient engraved stone wall fills right with hard grazing warm light. Different scale: long shot above, profile closeup below. No blossom garden.",
+    "prompt": "Create a NEW composition, not an edit of a previous wallpaper. Use supplied original character references to preserve exact individual facial proportions, eye shape, age impression, hairstyle and costume. Do not homogenize into the same cute doll face. High quality donghua illustration faithful to the reference's own rendering style. 3:4 portrait canvas with TWO equal 3:2 landscape compositions stacked at exact halfway, ideally 1920x2560. No border, no text. Different camera distance and action in the two halves. Faces graceful and expressive but not uniformly smiling. NO chin-resting, NO hand touching cheek, NO seated leaning over railing, NO repetitive portrait photoshoot, NO generic garden. Make the actual scene architecture readable, colors vivid, warm flattering skin, natural depth not plastic bloom. Keep faces away from outer edges and horizontal center seam. Scene-inspired fan art, not a literal episode frame. Nangong Wan from IMAGE1 only. Quiet mature poise, her original elongated face and almond eyes, NOT round doll eyes. TOP wide full-body composition: she walks diagonally across the stone steps toward the square-pillared Blood Forbidden Trial shrine from IMAGE2, looking ahead, blue-white long sleeves and skirt trail in a gentle curve, figure in right third only 55% of panel height; shrine pillars and luminous cyan chest dominate left background under clean golden shaft light. BOTTOM intimate SIDE PROFILE bust at left, her eyes calmly lowered toward one small red-gold magical seal hovering above open palm at chest level; ancient engraved stone wall fills right with hard grazing warm light. Different scale: long shot above, profile closeup below. No blossom garden.",
+    "generated": "22/generated.png",
+    "source_seam_y": 724,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "generation_method": "New composition from original character references; built-in ImageGen",
+    "character_and_scene_references": [
+      "references/22-official-reference.jpg",
+      "references/blood-4.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set22_d2.png": "bdc5463886fe92d6720f8ad305c7e79678fd21b2f4b315d2a029d4f3c0891f19",
+      "set22_d0.png": "fe384454bde673756976dc7edec04ed5468a729124c4fb2db690504c6d94502e",
+      "preview_set22.jpg": "3318005e0e26103775bf18a216029cde112fb28bbe72b85e606d036bba62e10c"
+    }
+  },
+  {
+    "id": 23,
+    "detail": "Exactly four women, two per panel, distinct canonical faces. TOP Zi Ling ref1 veiled violet robe stands at LEFT three-quarter back, quietly examining a small jade pendant held at chest level; Wen Siyue ref2 short wavy hair and gold circlet stands farther RIGHT, smiling conversationally with open hand gesturing toward the carved dragon round arch of Tianxing market ref5. Medium-long diagonal staging, NOT symmetrical pair closeups. Live warm market amber flags and layered wooden houses, pale late-morning sun. BOTTOM Fan Jingmei ref3 tall updo heavy gold necklace at RIGHT foreground in stern elegant profile with folded arms, Zhu Ruting ref4 green outfit long hair gold leaves LEFT deeper on descending stairs glancing back gently. Huge successive stone arch skybridges ref5 and vertical stone street dominate center. Entire upper bodies and flowing skirts visible, no tables or railings across foreground, different distances and emotions.",
+    "prompt": "Create a NEW anime wallpaper from original character references, NOT previous AI images. TWO equal 3:2 landscape compositions stacked in 3:4 portrait ideally 1920x2560. No words logos borders. Preserve each character's distinct face, eyes, hair, original costume. Graceful feminine natural motion and vivid color, warm flattering light with clear environment. NO chin rest, cheek touch, repeated leaning on railing, generic doll face, universal sunset garden, no identical pose in both halves. Faces stay within half and away from edges. Story composition, not model photoshoot. Scene-themed fan art.Exactly four women, two per panel, distinct canonical faces. TOP Zi Ling ref1 veiled violet robe stands at LEFT three-quarter back, quietly examining a small jade pendant held at chest level; Wen Siyue ref2 short wavy hair and gold circlet stands farther RIGHT, smiling conversationally with open hand gesturing toward the carved dragon round arch of Tianxing market ref5. Medium-long diagonal staging, NOT symmetrical pair closeups. Live warm market amber flags and layered wooden houses, pale late-morning sun. BOTTOM Fan Jingmei ref3 tall updo heavy gold necklace at RIGHT foreground in stern elegant profile with folded arms, Zhu Ruting ref4 green outfit long hair gold leaves LEFT deeper on descending stairs glancing back gently. Huge successive stone arch skybridges ref5 and vertical stone street dominate center. Entire upper bodies and flowing skirts visible, no tables or railings across foreground, different distances and emotions.",
+    "generated": "23/generated.png",
+    "source_seam_y": 724,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "generation_method": "New composition from original character references; built-in ImageGen",
+    "character_and_scene_references": [
+      "references/ziling.jpg",
+      "references/wensiyue.jpg",
+      "references/fanjingmei.jpg",
+      "references/zhuoruting.jpg",
+      "references/fanren-scene-2.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set23_d2.png": "0f0da4e126c8bce1432c9276508d58f66bf2212dca5ec96335a74888cb4a4cce",
+      "set23_d0.png": "b13edd36086b3ef8738f789b4c24d92f33e47968b8b63d7190d4da09b982812d",
+      "preview_set23.jpg": "12b85e3b50e0adab3892e9f8df3bb1519d3484714ac3e5ba47ce160128739067"
+    }
+  },
+  {
+    "id": 24,
+    "detail": "Li Muwan ONLY woman from ref1, preserve long narrow face, subtle low eyelids, thin arched brows, delicate straight nose, lilac embroidered outfit. TOP high-angle scene: she sits upright beside a low dark wooden writing table in Cloud Heaven Sect wedding colonnade from ref2, holding an open bamboo medical manuscript with both hands, gaze absorbed in reading, table on LEFT and a long red silk ribbon crossing open stone courtyard on RIGHT, overhead warm beam illuminates paper; no touching face. BOTTOM expansive full-body view: she stands at center of giant vermilion ring colonnade and turns slowly toward viewer, hands gently clasped at waist, long hair and sheer lilac sleeves sweep sideways in breeze, red swags and golden rocky peaks clearly visible. Restrained wistful expression, soft lavender versus scarlet. No men.",
+    "prompt": "New original composition from the ORIGINAL anime character references supplied, not from previous AI wallpapers. Preserve character-specific facial proportions, eye shapes, hair and costume, no identical sweet doll faces. Two different landscape 3:2 panels stacked equally in one 3:4 portrait canvas, ideally 1920x2560. Precise halfway split, no text, logos or border. Graceful natural expressions, bright vivid color and warm skin, each anime's own visual treatment. No chin resting, cheek touching, leaning over railing, generic garden or photoshoot smile. Clear complete faces within each half. Characters interact with their authentic scene, not pasted in front. Scene-themed fan composition.Li Muwan ONLY woman from ref1, preserve long narrow face, subtle low eyelids, thin arched brows, delicate straight nose, lilac embroidered outfit. TOP high-angle scene: she sits upright beside a low dark wooden writing table in Cloud Heaven Sect wedding colonnade from ref2, holding an open bamboo medical manuscript with both hands, gaze absorbed in reading, table on LEFT and a long red silk ribbon crossing open stone courtyard on RIGHT, overhead warm beam illuminates paper; no touching face. BOTTOM expansive full-body view: she stands at center of giant vermilion ring colonnade and turns slowly toward viewer, hands gently clasped at waist, long hair and sheer lilac sleeves sweep sideways in breeze, red swags and golden rocky peaks clearly visible. Restrained wistful expression, soft lavender versus scarlet. No men.",
+    "generated": "24/generated.png",
+    "source_seam_y": 724,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "generation_method": "New composition from original character references; built-in ImageGen",
+    "character_and_scene_references": [
+      "references/xian-ni.png",
+      "references/xian-3.jpg",
+      "references/xian-2.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set24_d2.png": "c61e9e9295dff160c6cdbb6d3174b69164a87a6334adefa55c4cc50285f6d0ba",
+      "set24_d0.png": "82fc73d005cd6747c1925a3d6ec7e1bdf0480e403df3c83c8f83673e8980c214",
+      "preview_set24.jpg": "287ebbe309065df732f3c975b4049cb759fd388d3711810a8022131ec9cbb03b"
+    }
+  },
+  {
+    "id": 25,
+    "detail": "TOP Medusa only from ref1: mature sharply tapered face, narrow regal eyes and severe confident gaze, NOT cute smiling. Low camera frontal medium-long composition, she stands upright in right third at snake-carved palace wall ref3, one hand extends palm outward commanding a slender red-gold ribbon of magic, other arm lowered, crown and pointed ears crisp. Deep scarlet and gold against cobalt night with warm torch illumination, exact serpent wall dominates left. BOTTOM Xun'er ref2: softer youthful oval face and calm focused expression, full-body floating just above stone causeway crossing the Tianfen lava crater ref4, teal-silver dress flowing and long black hair swept horizontally, tiny golden flame balanced above raised index finger well below face, squat vajra tower in distant LEFT, lava orange geometry under pale amber sky. Different posture scale and mood between women. No men.",
+    "prompt": "New original composition from the ORIGINAL anime character references supplied, not from previous AI wallpapers. Preserve character-specific facial proportions, eye shapes, hair and costume, no identical sweet doll faces. Two different landscape 3:2 panels stacked equally in one 3:4 portrait canvas, ideally 1920x2560. Precise halfway split, no text, logos or border. Graceful natural expressions, bright vivid color and warm skin, each anime's own visual treatment. No chin resting, cheek touching, leaning over railing, generic garden or photoshoot smile. Clear complete faces within each half. Characters interact with their authentic scene, not pasted in front. Scene-themed fan composition.TOP Medusa only from ref1: mature sharply tapered face, narrow regal eyes and severe confident gaze, NOT cute smiling. Low camera frontal medium-long composition, she stands upright in right third at snake-carved palace wall ref3, one hand extends palm outward commanding a slender red-gold ribbon of magic, other arm lowered, crown and pointed ears crisp. Deep scarlet and gold against cobalt night with warm torch illumination, exact serpent wall dominates left. BOTTOM Xun'er ref2: softer youthful oval face and calm focused expression, full-body floating just above stone causeway crossing the Tianfen lava crater ref4, teal-silver dress flowing and long black hair swept horizontally, tiny golden flame balanced above raised index finger well below face, squat vajra tower in distant LEFT, lava orange geometry under pale amber sky. Different posture scale and mood between women. No men.",
+    "generated": "25/generated.png",
+    "source_seam_y": 716,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "generation_method": "New composition from original character references; built-in ImageGen",
+    "character_and_scene_references": [
+      "references/medusa.jpg",
+      "references/xuner.jpg",
+      "references/doupo-palace.jpg",
+      "references/doupo-tower.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set25_d2.png": "c37d6f759322f1aee5ab47bc51bbce3f8a692532cd480c0f209b89017c2b0d52",
+      "set25_d0.png": "30f3a981cdb061c28166062d1c365137334b6ed41e8cc9a5ce63447466231f5c",
+      "preview_set25.jpg": "a39efcaa22c3805fcb7e352bde41cb345f5eb86c106381a919131b69f5c463d8"
+    }
+  },
+  {
+    "id": 26,
+    "detail": "Ling Yuxiu ref1, keep her red-gold costume and royal crown, rounded but not doll-like cheeks, direct confident eyes. TOP very wide establishing shot: entire woman stands small at lower LEFT, occupies 50% panel height, wind pulls crimson-pink cloak outward, both arms open as if balancing on monumental bronze palm, Sun Ship giant bronze god FACE and massive fingers ref2 fill RIGHT and cloudy depth. Strong bronze texture gold fissures, clear radiant amber, not generic temple. BOTTOM high camera diagonal medium-long shot: she steps down a curved bronze finger stair toward viewer, one hand gathers long skirt at knee while other holds flowing sleeve clear, animated cheerful determination, face angled up, great ribbed bronze planes and shafts of sunlight form bold abstract geometry. No seated portrait or chin resting; no humanoid extras.",
+    "prompt": "New original composition from the ORIGINAL anime character references supplied, not from previous AI wallpapers. Preserve character-specific facial proportions, eye shapes, hair and costume, no identical sweet doll faces. Two different landscape 3:2 panels stacked equally in one 3:4 portrait canvas, ideally 1920x2560. Precise halfway split, no text, logos or border. Graceful natural expressions, bright vivid color and warm skin, each anime's own visual treatment. No chin resting, cheek touching, leaning over railing, generic garden or photoshoot smile. Clear complete faces within each half. Characters interact with their authentic scene, not pasted in front. Scene-themed fan composition.Ling Yuxiu ref1, keep her red-gold costume and royal crown, rounded but not doll-like cheeks, direct confident eyes. TOP very wide establishing shot: entire woman stands small at lower LEFT, occupies 50% panel height, wind pulls crimson-pink cloak outward, both arms open as if balancing on monumental bronze palm, Sun Ship giant bronze god FACE and massive fingers ref2 fill RIGHT and cloudy depth. Strong bronze texture gold fissures, clear radiant amber, not generic temple. BOTTOM high camera diagonal medium-long shot: she steps down a curved bronze finger stair toward viewer, one hand gathers long skirt at knee while other holds flowing sleeve clear, animated cheerful determination, face angled up, great ribbed bronze planes and shafts of sunlight form bold abstract geometry. No seated portrait or chin resting; no humanoid extras.",
+    "generated": "26/generated.png",
+    "source_seam_y": 676,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "generation_method": "New composition from original character references; built-in ImageGen",
+    "character_and_scene_references": [
+      "references/lingyuxiu.jpg",
+      "references/mushen-sunship.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set26_d2.png": "9e0fc45fdbd0185ae4d68cbdf8136dabba7b744c93be7953e4a4c116531e622b",
+      "set26_d0.png": "7c0edb7d4bb21c8d0a6faf3607d8590f38a3b279a231333e9c82f68e82911ada",
+      "preview_set26.jpg": "c586c14283c791307a75220780156211c48f5a60f1cac43d47e03be7feb23d32"
+    }
+  },
+  {
+    "id": 27,
+    "detail": "Hong Ying from IMAGE1. Preserve athletic adult face, angular brows, confident lively eyes and auburn ponytail, white burgundy cropped sporty jacket and shorts. TOP cinematic low camera dynamic full-body stride across the actual Cangnan old street from IMAGE2, one leg forward, body on LEFT third and walking toward right, head turned alertly down the street, no smile at viewer; pink weathered walls, blue shopframes, electrical wires, orange awnings. Warm afternoon sunlight, crisp urban shadows. BOTTOM candid medium frontal shot at small old street shop doorway: she laughs with genuine open happy expression while tossing a small orange fruit upward, hands in motion below shoulders, short hair strands and ponytail caught midmotion. Peach walls fill left and blue doorway right. No fish tank, coffee, terrace or skyline. Lively street narrative distinct from solemn cultivation art.",
+    "prompt": "Create a NEW composition, not an edit of a previous wallpaper. Use supplied original character references to preserve exact individual facial proportions, eye shape, age impression, hairstyle and costume. Do not homogenize into the same cute doll face. High quality donghua illustration faithful to the reference's own rendering style. 3:4 portrait canvas with TWO equal 3:2 landscape compositions stacked at exact halfway, ideally 1920x2560. No border, no text. Different camera distance and action in the two halves. Faces graceful and expressive but not uniformly smiling. NO chin-resting, NO hand touching cheek, NO seated leaning over railing, NO repetitive portrait photoshoot, NO generic garden. Make the actual scene architecture readable, colors vivid, warm flattering skin, natural depth not plastic bloom. Keep faces away from outer edges and horizontal center seam. Scene-inspired fan art, not a literal episode frame. Hong Ying from IMAGE1. Preserve athletic adult face, angular brows, confident lively eyes and auburn ponytail, white burgundy cropped sporty jacket and shorts. TOP cinematic low camera dynamic full-body stride across the actual Cangnan old street from IMAGE2, one leg forward, body on LEFT third and walking toward right, head turned alertly down the street, no smile at viewer; pink weathered walls, blue shopframes, electrical wires, orange awnings. Warm afternoon sunlight, crisp urban shadows. BOTTOM candid medium frontal shot at small old street shop doorway: she laughs with genuine open happy expression while tossing a small orange fruit upward, hands in motion below shoulders, short hair strands and ponytail caught midmotion. Peach walls fill left and blue doorway right. No fish tank, coffee, terrace or skyline. Lively street narrative distinct from solemn cultivation art.",
+    "generated": "27/generated.png",
+    "source_seam_y": 724,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "generation_method": "New composition from original character references; built-in ImageGen",
+    "character_and_scene_references": [
+      "references/hongying.jpg",
+      "references/zhanshen-street.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set27_d2.png": "91d788be42c8c9a988383bfc108385a959ac82d37662d64a40f91cb9a05ed9da",
+      "set27_d0.png": "e1668bebe9a96f80dee25bdd70e02c556748cdc96d28b6add81dae045d881b96",
+      "preview_set27.jpg": "ef912eb15ec29c5ca7a7ffae0e9397cd89f613f33963ce6f9e8cb958f6d57860"
+    }
+  },
+  {
+    "id": 28,
+    "detail": "Liu Qiyue ONLY female archer upper left in IMAGE1. Preserve her long oval face, restrained determined eyes, red-orange warrior clothing and forehead red jewel. TOP wide energetic archery composition: she draws the distinctive phoenix bow fully, body in right third facing left, bow and arrow strong diagonal across open left sky; colossal paired stone guardians of Yuanchu Mountain IMAGE2 anchor background, warm vermilion light on stone, dynamic ponytail. BOTTOM long rear three-quarter full-body shot walking away through rectangular Yuyang portal IMAGE3, she glances back over shoulder with soft small smile, face readable but not closeup; bow carried lowered, burnt-orange skirt and boots visible, golden maple leaves on stone path. Martial grace, NO chin-resting, NO seated balcony, no giant close portrait.",
+    "prompt": "Create a NEW composition, not an edit of a previous wallpaper. Use supplied original character references to preserve exact individual facial proportions, eye shape, age impression, hairstyle and costume. Do not homogenize into the same cute doll face. High quality donghua illustration faithful to the reference's own rendering style. 3:4 portrait canvas with TWO equal 3:2 landscape compositions stacked at exact halfway, ideally 1920x2560. No border, no text. Different camera distance and action in the two halves. Faces graceful and expressive but not uniformly smiling. NO chin-resting, NO hand touching cheek, NO seated leaning over railing, NO repetitive portrait photoshoot, NO generic garden. Make the actual scene architecture readable, colors vivid, warm flattering skin, natural depth not plastic bloom. Keep faces away from outer edges and horizontal center seam. Scene-inspired fan art, not a literal episode frame. Liu Qiyue ONLY female archer upper left in IMAGE1. Preserve her long oval face, restrained determined eyes, red-orange warrior clothing and forehead red jewel. TOP wide energetic archery composition: she draws the distinctive phoenix bow fully, body in right third facing left, bow and arrow strong diagonal across open left sky; colossal paired stone guardians of Yuanchu Mountain IMAGE2 anchor background, warm vermilion light on stone, dynamic ponytail. BOTTOM long rear three-quarter full-body shot walking away through rectangular Yuyang portal IMAGE3, she glances back over shoulder with soft small smile, face readable but not closeup; bow carried lowered, burnt-orange skirt and boots visible, golden maple leaves on stone path. Martial grace, NO chin-resting, NO seated balcony, no giant close portrait.",
+    "generated": "28/generated.png",
+    "source_seam_y": 724,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "generation_method": "New composition from original character references; built-in ImageGen",
+    "character_and_scene_references": [
+      "references/cangyuan.jpg",
+      "references/cangyuan-yuanchu.jpg",
+      "references/cangyuan-yuyang.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set28_d2.png": "89fdf2f49741c119ea6c742dcf261b4ded45a9bcb257f379000d1c02d1ec3ad4",
+      "set28_d0.png": "e44a9e865c416b83bd1642744a75ac4aace868b6301a842f2678359cad1b8c23",
+      "preview_set28.jpg": "43c7d437ba251d476e43b75a0ac995fd40f883f629966c1d5eb37974b193dad6"
+    }
+  },
+  {
+    "id": 29,
+    "detail": "Xu Xin's exact face ref1: softly elongated oval face, small mouth, amber-brown eyes, shoulder-length dark violet-brown hair with side bangs, blue star earrings, dark structured sci-fi jacket. TOP panoramic long shot of Jiangnan Base City ref2: Xu Xin on RIGHT in full figure, in a quiet confident upright stance, arms folded below chest, face seen three-quarter, city angular fortress walls and vast dense skyline take LEFT 65% frame. Clear warm sunlight, immense sense of scale, no artificial garden. BOTTOM cinematic medium profile shot at HR Mall ref3, Xu Xin walking left-to-right while reading a slim translucent handheld business tablet, focused expression, hands BELOW chest, silver-gold twisting double-shell tower and elevated transit behind. Golden facade reflections and vivid blue sky, cool silver materials, no old-world palace, no chin resting or cute posing. No massive face filling screen.",
+    "prompt": "Create a NEW anime wallpaper from original character references, NOT previous AI images. TWO equal 3:2 landscape compositions stacked in 3:4 portrait ideally 1920x2560. No words logos borders. Preserve each character's distinct face, eyes, hair, original costume. Graceful feminine natural motion and vivid color, warm flattering light with clear environment. NO chin rest, cheek touch, repeated leaning on railing, generic doll face, universal sunset garden, no identical pose in both halves. Faces stay within half and away from edges. Story composition, not model photoshoot. Scene-themed fan art.Xu Xin's exact face ref1: softly elongated oval face, small mouth, amber-brown eyes, shoulder-length dark violet-brown hair with side bangs, blue star earrings, dark structured sci-fi jacket. TOP panoramic long shot of Jiangnan Base City ref2: Xu Xin on RIGHT in full figure, in a quiet confident upright stance, arms folded below chest, face seen three-quarter, city angular fortress walls and vast dense skyline take LEFT 65% frame. Clear warm sunlight, immense sense of scale, no artificial garden. BOTTOM cinematic medium profile shot at HR Mall ref3, Xu Xin walking left-to-right while reading a slim translucent handheld business tablet, focused expression, hands BELOW chest, silver-gold twisting double-shell tower and elevated transit behind. Golden facade reflections and vivid blue sky, cool silver materials, no old-world palace, no chin resting or cute posing. No massive face filling screen.",
+    "generated": "29/generated.png",
+    "source_seam_y": 724,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "generation_method": "New composition from original character references; built-in ImageGen",
+    "character_and_scene_references": [
+      "references/xuxin.jpg",
+      "references/tunshi-city.jpg",
+      "references/tunshi-hr.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set29_d2.png": "8442ecf4add941376c210975ad26a56e85a58915e41efe846f2e2db34ce39a83",
+      "set29_d0.png": "852b476a2dd43d2136dc72a7ab467e3875f9691dd81329b370a0a23e710c6ffa",
+      "preview_set29.jpg": "c4a2bb0728c7c54217f1e2a3e6390be4b8f924197d85ba5a7c668244bd0f8726"
+    }
+  },
+  {
+    "id": 30,
+    "detail": "Four women exactly. TOP Nangong Wan ref1 blue-white robe and Zi Ling ref2 purple veil cross the rope suspension bridge of Ningcui Island market ref4, FULL BODY wide panorama; Nangong leads at left with composed serene expression looking toward destination, Zi Ling behind right holds a rope lightly and looks out at perforated sea-rock columns, rough wood huts and ropes visibly layered. Not symmetric posing. Bright windswept island daylight, warm wooden textures. BOTTOM Yuan Yao LEFT in ref3 blue-gold tall headdress and Yan Li RIGHT in ref3 coral-red blunt bangs in Xiaohuan medicinal garden ref5. Yuan Yao kneels sideways examining medicinal leaves between fingertips with focused mature eyes; Yan Li stands beside her carrying a shallow bamboo tray, cheerful conversational expression looking down toward her companion. Ancient massive gnarled tree and blue mineral-flecked rock hollow define scene. Asymmetric medium-long, different heights, faces and actions; not two seated models looking at viewer. Natural vivid color, no generic flowers framing portraits.",
+    "prompt": "Create a NEW anime wallpaper from original character references, NOT previous AI images. TWO equal 3:2 landscape compositions stacked in 3:4 portrait ideally 1920x2560. No words logos borders. Preserve each character's distinct face, eyes, hair, original costume. Graceful feminine natural motion and vivid color, warm flattering light with clear environment. NO chin rest, cheek touch, repeated leaning on railing, generic doll face, universal sunset garden, no identical pose in both halves. Faces stay within half and away from edges. Story composition, not model photoshoot. Scene-themed fan art.Four women exactly. TOP Nangong Wan ref1 blue-white robe and Zi Ling ref2 purple veil cross the rope suspension bridge of Ningcui Island market ref4, FULL BODY wide panorama; Nangong leads at left with composed serene expression looking toward destination, Zi Ling behind right holds a rope lightly and looks out at perforated sea-rock columns, rough wood huts and ropes visibly layered. Not symmetric posing. Bright windswept island daylight, warm wooden textures. BOTTOM Yuan Yao LEFT in ref3 blue-gold tall headdress and Yan Li RIGHT in ref3 coral-red blunt bangs in Xiaohuan medicinal garden ref5. Yuan Yao kneels sideways examining medicinal leaves between fingertips with focused mature eyes; Yan Li stands beside her carrying a shallow bamboo tray, cheerful conversational expression looking down toward her companion. Ancient massive gnarled tree and blue mineral-flecked rock hollow define scene. Asymmetric medium-long, different heights, faces and actions; not two seated models looking at viewer. Natural vivid color, no generic flowers framing portraits.",
+    "generated": "30/generated.png",
+    "source_seam_y": 722,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "generation_method": "New composition from original character references; built-in ImageGen",
+    "character_and_scene_references": [
+      "references/22-official-reference.jpg",
+      "references/ziling.jpg",
+      "references/fanren-yuanyao.jpg",
+      "references/fanren-scene-0.jpg",
+      "references/fanren-scene-5.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set30_d2.png": "c0c58035c262c084e0ff2b89f977c75a875803d10949abacadb92660694cbd4b",
+      "set30_d0.png": "1be23ca0cc9bcbaf76734c901f362dd00c2f22883d83a351fa143295eef1cce3",
+      "preview_set30.jpg": "1fe671b1e826fa2a95b7eb295b95d1cd10966d94350d47e9c58df1d3cf08a301"
+    }
+  }
+]

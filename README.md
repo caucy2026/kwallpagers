@@ -13,11 +13,13 @@ export ANDROID_SDK_ROOT=/path/to/android-sdk
 
 本地构建会自动生成仅供编译验证的调试密钥，一次输出两个同版本 APK。KEMI 真机使用 `android.uid.system`，安装到真机必须改用内部平台签名执行 `build-release.sh`，不能使用本地调试签名。
 
-当前交付版本：**1.0.14 (10014)**。主题 22–30 使用各动画经典场景背景，保留柔和女主角形象。
+当前交付版本：**1.0.15 (10015)**。主题 22–30 按原始角色参考重新设计动作、远近景和人物关系，修正模板式重复。
 
 详细说明：
 
 - [改动记录](CHANGELOG.md)
+- [1.0.15 人物与构图修订](docs/RELEASE-1.0.15.md)
+- [角色动作重构预览](artwork/distinct-heroines-1.0.15/index.html)
 - [1.0.14 经典场景与验证](docs/RELEASE-1.0.14.md)
 - [经典场景壁纸预览](artwork/classic-scenes-1.0.14/index.html)
 - [1.0.13 壁纸修订与验证](docs/RELEASE-1.0.13.md)
@@ -97,18 +99,18 @@ export KEMI_WALLPAPER_KEY_PASSWORD='***'
 ./build-release.sh
 ```
 
-两个 APK 从 `version.properties` 读取同一版本，构建脚本不会分别维护版本号。任何代码、资源或文档对应的发布内容更新，都必须先升级该文件。当前正式版本统一为 `1.0.12 (10012)`。
+两个 APK 从 `version.properties` 读取同一版本，构建脚本不会分别维护版本号。任何代码、资源或文档对应的发布内容更新，都必须先升级该文件。当前正式版本统一为 `1.0.15 (10015)`。
 
 产物位于：
 
-- `release/双屏壁纸-v1.0.12-release.apk`：主题选择 APP。
-- `release/双屏壁纸服务-v1.0.12-release.apk`：独立壁纸服务。
+- `release/双屏壁纸-v1.0.15-release.apk`：主题选择 APP。
+- `release/双屏壁纸服务-v1.0.15-release.apk`：独立壁纸服务。
 
 ## 安装与打开
 
 ```bash
-adb install -r --no-streaming release/双屏壁纸服务-v1.0.12-release.apk
-adb install -r --no-streaming release/双屏壁纸-v1.0.12-release.apk
+adb install -r --no-streaming release/双屏壁纸服务-v1.0.15-release.apk
+adb install -r --no-streaming release/双屏壁纸-v1.0.15-release.apk
 ```
 
 也可以使用：

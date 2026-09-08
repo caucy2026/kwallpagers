@@ -1,0 +1,169 @@
+{
+  "version": "1.0.15",
+  "changed_assets": 27,
+  "unchanged": [
+    "themes 1-21",
+    "theme 31 and video",
+    "all Java rendering and UI sources",
+    "all 54 locale resources"
+  ],
+  "layout_check": "0/90/180/270 native geometry passed; physical rotation not performed",
+  "packages": [
+    {
+      "kind": "ui",
+      "name": "双屏壁纸-v1.0.15-official.apk",
+      "bytes": 2796457,
+      "sha256": "768edc3cff8dd44dc55bfd480c00f610928482f1f9b42d9c6718eccb05767156",
+      "verified_assets": 31
+    },
+    {
+      "kind": "service",
+      "name": "双屏壁纸服务-v1.0.15-official.apk",
+      "bytes": 216632217,
+      "sha256": "00472b89e91f90b2f52401eabf9a9f51ab52cff26747624c5a35d2effe76aadc",
+      "verified_assets": 94
+    }
+  ],
+  "generation": "built-in ImageGen; native sizes and exact source seams in artwork manifest",
+  "cloud_backup": "Not pushed: prior automatic approval rejected the destination/payload; local commit and bundle only.",
+  "installation": {
+    "device": "192.168.3.63:5555",
+    "version": "1.0.15",
+    "packages": [
+      {
+        "package": "service",
+        "file": "双屏壁纸服务-v1.0.15-official.apk",
+        "bytes": 216632217,
+        "sha256": "00472b89e91f90b2f52401eabf9a9f51ab52cff26747624c5a35d2effe76aadc",
+        "install": "Success"
+      },
+      {
+        "package": "ui",
+        "file": "双屏壁纸-v1.0.15-official.apk",
+        "bytes": 2796457,
+        "sha256": "768edc3cff8dd44dc55bfd480c00f610928482f1f9b42d9c6718eccb05767156",
+        "install": "Success"
+      }
+    ]
+  },
+  "device_review": [
+    {
+      "theme": 22,
+      "title": "南宫婉",
+      "screens": {
+        "0": {
+          "sha256": "328aaa94695ef36a4776963a40da9b51295fcbc10c7be0046165cf95f106bf79",
+          "matching_visible_pixel_fraction": 0.944
+        }
+      },
+      "upper_display": "Blocked by foreground Harness UI; no visual pass claimed"
+    },
+    {
+      "theme": 23,
+      "title": "紫灵、文思月、范静梅、卓如婷",
+      "screens": {
+        "0": {
+          "sha256": "f38623ef381e48db02718f2a6f1a2f9d1c83fdc7d55f63626b8807104b86b9ea",
+          "matching_visible_pixel_fraction": 0.939
+        }
+      },
+      "upper_display": "Blocked by foreground Harness UI; no visual pass claimed"
+    },
+    {
+      "theme": 24,
+      "title": "仙逆·李慕婉",
+      "screens": {
+        "0": {
+          "sha256": "fb9ab0d1a75e9b15e12faf176150f3f4d7128db55bd9074510bb96f4c8dc9c39",
+          "matching_visible_pixel_fraction": 0.925
+        }
+      },
+      "upper_display": "Blocked by foreground Harness UI; no visual pass claimed"
+    },
+    {
+      "theme": 25,
+      "title": "斗破苍穹·美杜莎与萧薰儿",
+      "screens": {
+        "0": {
+          "sha256": "db2de65c135b3ed217f3f136560aad9674f5bd3e239c97bcd1b5ec70c58be469",
+          "matching_visible_pixel_fraction": 0.932
+        }
+      },
+      "upper_display": "Blocked by foreground Harness UI; no visual pass claimed"
+    },
+    {
+      "theme": 26,
+      "title": "牧神记·灵毓秀",
+      "screens": {
+        "0": {
+          "sha256": "5bed6de39a065f87a56c12ce725b59c997dbe7edabacff5d7c2837b9fe50ebd8",
+          "matching_visible_pixel_fraction": 0.929
+        }
+      },
+      "upper_display": "Blocked by foreground Harness UI; no visual pass claimed"
+    },
+    {
+      "theme": 27,
+      "title": "斩神·红缨",
+      "screens": {
+        "0": {
+          "sha256": "f4f064b0deffd5e81cec0aaab907038ab10b2649d015146369e3a2b984861177",
+          "matching_visible_pixel_fraction": 0.94
+        }
+      },
+      "upper_display": "Blocked by foreground Harness UI; no visual pass claimed"
+    },
+    {
+      "theme": 28,
+      "title": "沧元图·柳七月",
+      "screens": {
+        "0": {
+          "sha256": "363bdc7a7d6cc4d96d85b3fcfda360805b31b50d4e812f6fbfbaff80af6b0dc5",
+          "matching_visible_pixel_fraction": 0.946
+        }
+      },
+      "upper_display": "Blocked by foreground Harness UI; no visual pass claimed"
+    },
+    {
+      "theme": 29,
+      "title": "吞噬星空·徐欣",
+      "screens": {
+        "0": {
+          "sha256": "f2472c29a37917aabb7f947e92ec01f114f860d8cc8bfcb3ca209b1fe3ea5a17",
+          "matching_visible_pixel_fraction": 0.924
+        }
+      },
+      "upper_display": "Blocked by foreground Harness UI; no visual pass claimed"
+    },
+    {
+      "theme": 30,
+      "title": "南宫婉、紫灵、元瑶、妍丽",
+      "screens": {
+        "0": {
+          "sha256": "5cab6fc20287a7c42344e6451d620d728d1cb7b4c108e458e5f4d09841ab8935",
+          "matching_visible_pixel_fraction": 0.948
+        }
+      },
+      "upper_display": "Blocked by foreground Harness UI; no visual pass claimed"
+    }
+  ],
+  "rotation": "D0 software rotation 0/1 captured at 1920x1280 and 1280x1920. Existing whole-image 90-degree rotation preserves pixels; figures are sideways relative to portrait launcher icons. Not portrait recomposition. D2 blocked by Harness foreground UI. Both free/default settings restored.",
+  "restored_theme": 29,
+  "memory_pss_kb": {
+    "before": {
+      "com.kemi.dualwallpaper": 34604,
+      "com.kemi.dualwallpaper.service": 15994
+    },
+    "after": {
+      "com.kemi.dualwallpaper": 42327,
+      "com.kemi.dualwallpaper.service": 25352
+    }
+  },
+  "memory_note": "Single snapshots, not a leak or long-duration stability test.",
+  "renderer_error_log": "No KemiWallpaperVideo error entries returned in the final scoped 500-line query.",
+  "unverified": [
+    "D2 visual checks for all revised themes (foreground Harness page obscures wallpaper)",
+    "D2 software rotation and physical device flip",
+    "Long-duration resource soak and cold-start timing"
+  ]
+}
