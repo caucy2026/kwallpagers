@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="app_name">Обои для двух экранов</string>
+  <string name="wallpaper_description">Обои для двух экранов</string>
+  <string name="page_title">Выберите обои</string>
+  <string name="page_subtitle">Нажмите на тему, чтобы применить её к обоим экранам</string>
+  <string name="theme_count">Обои · %1$d</string>
+  <string name="browse_hint">Нажмите на тему, чтобы применить её к обоим экранам</string>
+  <string name="footer">Работает без интернета · Без рекламы</string>
+  <string name="default_badge">По умолчанию</string>
+  <string-array name="theme_titles">
+    <item>Silicon Horizon</item>
+    <item>Neural Flow</item>
+    <item>Two Intelligences</item>
+    <item>NPU Earth</item>
+    <item>Clouds and Golden Peaks</item>
+    <item>City Morning</item>
+    <item>Quantum Pulse</item>
+    <item>Black and Gold Galaxy</item>
+    <item>Mechanical Core</item>
+    <item>Quiet Order</item>
+    <item>Deep Sea Life</item>
+    <item>One Piece · Dream Voyage</item>
+    <item>Naruto · Bonds</item>
+    <item>Demon Slayer · Flowers and Water</item>
+    <item>Black Myth: Wukong</item>
+    <item>World of Warcraft · Two Factions</item>
+    <item>League of Legends · Wind and Fire</item>
+    <item>Minecraft · Block Worlds</item>
+    <item>Genshin Impact · Thunder and Wind</item>
+    <item>Xuan-Yuan Sword · The Scar of Sky</item>
+    <item>Chinese Paladin · First Meeting</item>
+    <item>Nangong Wan</item>
+    <item>Zi Ling, Wen Siyue, Fan Jingmei, Zhu Ruting</item>
+    <item>Renegade Immortal · Li Muwan</item>
+    <item>Battle Through the Heavens · Medusa and Xiao Xun’er</item>
+    <item>Tales of Herding Gods · Ling Yuxiu</item>
+    <item>Slay the Gods · Hong Ying</item>
+    <item>The Demon Hunter · Liu Qiyue</item>
+    <item>Swallowed Star · Xu Xin</item>
+    <item>Nangong Wan, Zi Ling, Yuan Yao, Yan Li</item>
+  </string-array>
+  <string-array name="theme_stories">
+    <item>Silicon Horizon</item>
+    <item>Neural Flow</item>
+    <item>Two Intelligences</item>
+    <item>NPU Earth</item>
+    <item>Clouds and Golden Peaks</item>
+    <item>City Morning</item>
+    <item>Quantum Pulse</item>
+    <item>Black and Gold Galaxy</item>
+    <item>Mechanical Core</item>
+    <item>Quiet Order</item>
+    <item>Deep Sea Life</item>
+    <item>One Piece · Dream Voyage</item>
+    <item>Naruto · Bonds</item>
+    <item>Demon Slayer · Flowers and Water</item>
+    <item>Black Myth: Wukong</item>
+    <item>World of Warcraft · Two Factions</item>
+    <item>League of Legends · Wind and Fire</item>
+    <item>Minecraft · Block Worlds</item>
+    <item>Genshin Impact · Thunder and Wind</item>
+    <item>Xuan-Yuan Sword · The Scar of Sky</item>
+    <item>Chinese Paladin · First Meeting</item>
+    <item>Nangong Wan</item>
+    <item>Zi Ling, Wen Siyue, Fan Jingmei, Zhu Ruting</item>
+    <item>Renegade Immortal · Li Muwan</item>
+    <item>Battle Through the Heavens · Medusa and Xiao Xun’er</item>
+    <item>Tales of Herding Gods · Ling Yuxiu</item>
+    <item>Slay the Gods · Hong Ying</item>
+    <item>The Demon Hunter · Liu Qiyue</item>
+    <item>Swallowed Star · Xu Xin</item>
+    <item>Nangong Wan, Zi Ling, Yuan Yao, Yan Li</item>
+  </string-array>
+</resources>

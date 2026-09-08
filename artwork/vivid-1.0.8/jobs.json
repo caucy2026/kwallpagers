@@ -1,0 +1,50 @@
+{
+  "jobs": [
+    {
+      "id": 22,
+      "title": "南宫婉",
+      "path": "22/input.png"
+    },
+    {
+      "id": 23,
+      "title": "紫灵、文思月、范静梅、卓如婷",
+      "path": "23/input.png"
+    },
+    {
+      "id": 24,
+      "title": "xian-ni",
+      "path": "24/input.png"
+    },
+    {
+      "id": 25,
+      "title": "doupo",
+      "path": "25/input.png"
+    },
+    {
+      "id": 26,
+      "title": "mushen",
+      "path": "26/input.png"
+    },
+    {
+      "id": 27,
+      "title": "zhanshen",
+      "path": "27/input.png"
+    },
+    {
+      "id": 28,
+      "title": "cangyuan",
+      "path": "28/input.png"
+    },
+    {
+      "id": 29,
+      "title": "swallowed",
+      "path": "29/input.png"
+    },
+    {
+      "id": 30,
+      "title": "fanren-v3",
+      "path": "30/input.png"
+    }
+  ],
+  "prompt": "Edit the supplied dual-screen wallpaper: apply a decisive BRIGHT, VIVID, BEAUTIFUL premium animated-film color grade and relight BOTH panels. User finds current image too dark, dull, muddy, overly brown. Increase face/subject illumination and shadow midtones noticeably (roughly +0.8 to +1 stop), dramatically improve rich clean costume colors and colorful environment separation, luminous jewel-like blue/purple/red/emerald according to existing garment hues. Make daylight sunny clear and inviting, warm healthy skin, bright gold details, crisp clean creamy highlights; use clear blues and greens in sky/water/plants instead of gray-brown. Neutralize brown/sepia haze and dim interior murk. Retain strong contrast through precise local modeling with open readable shadows, NOT crushed black, NOT pale washed-out low contrast, NOT orange filter, NOT oversaturated skin, no clipping. Preserve ALL exact recognizable character faces, hairstyles, costume designs and hues, scene-specific backgrounds, poses, anatomy and number of people, composition and safe headroom. Do not add flowers, fantasy ornaments, effects, objects, text or watermarks. Change LIGHT AND COLOR only. EXACT tall portrait 3:4 image with TWO equal landscape 3:2 panels meeting at precisely halfway, no stripe or gap or frame. Keep entire top of heads and hair ornaments inside each panel. This must look immediately visibly fresher, brighter and more colorful than reference, not a barely changed muted image."
+}

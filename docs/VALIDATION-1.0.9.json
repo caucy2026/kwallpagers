@@ -1,0 +1,16 @@
+[
+  {
+    "file": "双屏壁纸-v1.0.9-official.apk",
+    "bytes": 2730851,
+    "sha256": "d1dee53a64bc3273bac9cecb6e83edcdc8a77a46a959dc7a567649347a465ccf",
+    "metadata": "package: name='com.kemi.dualwallpaper' versionCode='10009' versionName='1.0.9' platformBuildVersionName='12' platformBuildVersionCode='31' compileSdkVersion='31' compileSdkVersionCodename='12'",
+    "asset_count": 30
+  },
+  {
+    "file": "双屏壁纸服务-v1.0.9-official.apk",
+    "bytes": 196078221,
+    "sha256": "1b147567d9dfc4c5980dfe283a788b2465dc553ae93449f1d7d78a8603433405",
+    "metadata": "package: name='com.kemi.dualwallpaper.service' versionCode='10009' versionName='1.0.9' platformBuildVersionName='12' platformBuildVersionCode='31' compileSdkVersion='31' compileSdkVersionCodename='12'",
+    "asset_count": 90
+  }
+]

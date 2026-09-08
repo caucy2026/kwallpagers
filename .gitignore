@@ -5,3 +5,7 @@
 build/
 release/
 test-output/
+
+# Local device readbacks and installation screenshots; publish summaries only.
+docs/INSTALL-63-*.json
+docs/UI-63-*.png

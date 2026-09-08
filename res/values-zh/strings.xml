@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="app_name">双屏壁纸</string>
+  <string name="wallpaper_description">双屏壁纸</string>
+  <string name="page_title">选择双屏壁纸</string>
+  <string name="page_subtitle">轻点主题，立即应用到两块屏幕。</string>
+  <string name="theme_count">精选主题 · %1$d 套</string>
+  <string name="browse_hint">左右滑动浏览 · 轻点主题立即同步到两块屏幕</string>
+  <string name="footer">离线使用 · 无广告</string>
+  <string name="default_badge">默认</string>
+  <string-array name="theme_titles">
+    <item>芯片地平线</item>
+    <item>神经流动</item>
+    <item>两种智慧</item>
+    <item>NPU 地球</item>
+    <item>云山金阙</item>
+    <item>城市晨光</item>
+    <item>量子脉冲</item>
+    <item>黑金星河</item>
+    <item>机械核心</item>
+    <item>留白秩序</item>
+    <item>深海生境</item>
+    <item>海贼王 · 逐梦航路</item>
+    <item>火影忍者 · 羁绊</item>
+    <item>鬼灭之刃 · 花与水</item>
+    <item>黑神话 · 云起齐天</item>
+    <item>魔兽世界 · 双阵营</item>
+    <item>英雄联盟 · 风与火</item>
+    <item>我的世界 · 方块奇境</item>
+    <item>原神 · 雷与风</item>
+    <item>轩辕剑 · 天之痕</item>
+    <item>仙剑奇侠传 · 初缘</item>
+    <item>南宫婉</item>
+    <item>紫灵、文思月、范静梅、卓如婷</item>
+    <item>仙逆·李慕婉</item>
+    <item>斗破苍穹·美杜莎与萧薰儿</item>
+    <item>牧神记·灵毓秀</item>
+    <item>斩神·红缨</item>
+    <item>沧元图·柳七月</item>
+    <item>吞噬星空·徐欣</item>
+    <item>南宫婉、紫灵、元瑶、妍丽</item>
+  </string-array>
+  <string-array name="theme_stories">
+    <item>从硅基秩序，走向智能远方</item>
+    <item>让人与 AI 的灵感彼此抵达</item>
+    <item>理性与创造，共享同一个世界</item>
+    <item>本地智能，连接全球视野</item>
+    <item>东方意境，在双屏之间舒展</item>
+    <item>把城市的光，带进每一次开启</item>
+    <item>速度、能量与未来感同时发生</item>
+    <item>克制的黑，点亮从容的金</item>
+    <item>精密结构，回应工匠精神</item>
+    <item>少即是多，让内容成为主角</item>
+    <item>科技与自然，在深海重新相遇</item>
+    <item>路飞与索隆，奔赴各自的远方</item>
+    <item>鸣人与佐助，日光与月色相望</item>
+    <item>炭治郎与祢豆子，水光映紫藤</item>
+    <item>齐天踏云，神龙听松</item>
+    <item>联盟与部落，共望艾泽拉斯</item>
+    <item>亚索御风，金克丝点亮霓虹</item>
+    <item>地表晨光，地下水晶星河</item>
+    <item>稻妻雷光，蒙德长风</item>
+    <item>天之痕三人行，水墨与上古神器</item>
+    <item>余杭少年行，仙灵岛春日初逢</item>
+    <item>南宫婉独映晴阶，窗前一缕暖光</item>
+    <item>紫灵、文思月、范静梅、卓如婷，星海相逢</item>
+    <item>李慕婉，药圃晨光与案前丹书</item>
+    <item>美杜莎与萧薰儿，蛇族王庭与学院</item>
+    <item>灵毓秀，工坊与延康街巷</item>
+    <item>红缨，城市日常与守夜人风景</item>
+    <item>柳七月，学院练习与人间烟火</item>
+    <item>徐欣，平海公司与星际旅途</item>
+    <item>上屏南宫婉与紫灵，下屏元瑶与妍丽</item>
+  </string-array>
+</resources>

@@ -14,6 +14,7 @@
         android:required="true" />
 
     <application
+        android:supportsRtl="true"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="双屏壁纸服务">

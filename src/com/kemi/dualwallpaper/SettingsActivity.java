@@ -37,8 +37,7 @@ public final class SettingsActivity extends Activity {
     private static final int THEME_COUNT = ThemeCatalog.THEME_COUNT;
     private static final int DEFAULT_THEME = ThemeCatalog.DEFAULT_THEME;
     private static final String PRODUCT_DEFAULT_KEY = "product_default_v120_final";
-    private static final String[] TITLES = ThemeCatalog.TITLES;
-    private static final String[] STORIES = ThemeCatalog.STORIES;
+    private String[] titles;
 
     private final List<Bitmap> previewBitmaps = new ArrayList<>();
     private final LinearLayout[] cards = new LinearLayout[THEME_COUNT];
@@ -47,6 +46,7 @@ public final class SettingsActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        titles = getResources().getStringArray(resourceId("theme_titles", "array"));
         SharedPreferences preferences = getSharedPreferences("wallpaper", MODE_PRIVATE);
         if (!preferences.contains("selected_set")) {
             preferences.edit().putInt("selected_set", DEFAULT_THEME)
@@ -65,25 +65,28 @@ public final class SettingsActivity extends Activity {
         root.setPadding(dp(42), dp(26), dp(42), dp(24));
         page.addView(root, new ScrollView.LayoutParams(-1, -2));
 
-        TextView brand = text("KEMI S1  ·  WALLPAPER", 11, Color.rgb(110, 110, 115), true);
+        TextView brand = text("KEMI S1", 11, Color.rgb(110, 110, 115), true);
         brand.setLetterSpacing(0.14f);
         root.addView(brand);
-        TextView title = text("两块屏幕，两种风景。", 34, Color.rgb(29, 29, 31), true);
+        TextView title = text(localized("page_title"), 34, Color.rgb(29, 29, 31), true);
         title.setPadding(0, dp(8), 0, dp(5));
         root.addView(title);
-        root.addView(text("轻点即刻呈现。每套主题，都为 KEMI S1 双屏独立构图。", 15,
+        root.addView(text(localized("page_subtitle"), 15,
                 Color.rgb(110, 110, 115), false));
 
         LinearLayout sectionHeader = new LinearLayout(this);
-        sectionHeader.setGravity(Gravity.CENTER_VERTICAL);
+        sectionHeader.setOrientation(LinearLayout.VERTICAL);
+        sectionHeader.setGravity(Gravity.START);
         sectionHeader.setPadding(0, dp(22), 0, dp(11));
-        sectionHeader.addView(text("精选主题 · " + THEME_COUNT + " 套", 19, Color.rgb(29, 29, 31), true),
-                new LinearLayout.LayoutParams(0, -2, 1));
+        sectionHeader.addView(text(getString(resourceId("theme_count", "string"), THEME_COUNT), 19, Color.rgb(29, 29, 31), true),
+                new LinearLayout.LayoutParams(-1, -2));
         currentTheme = text("", 16, Color.rgb(0, 113, 227), true);
         sectionHeader.addView(currentTheme);
         root.addView(sectionHeader);
 
         HorizontalScrollView carousel = new HorizontalScrollView(this);
+        // Keep theme IDs in the same order while localizing text direction.
+        carousel.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         carousel.setHorizontalScrollBarEnabled(false);
         carousel.setClipToPadding(false);
         carousel.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -95,7 +98,7 @@ public final class SettingsActivity extends Activity {
             final int theme = i;
             LinearLayout card = buildCard(theme);
             cards[i - 1] = card;
-            card.setContentDescription(TITLES[theme - 1]);
+            card.setContentDescription(titles[theme - 1]);
             card.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View view) { applyThemeImmediately(theme); }
             });
@@ -105,14 +108,10 @@ public final class SettingsActivity extends Activity {
         }
         root.addView(carousel, new LinearLayout.LayoutParams(-1, -2));
 
-        TextView hint = text("左右滑动浏览 · 轻点主题立即同步到两块屏幕", 13,
-                Color.rgb(110, 110, 115), false);
-        hint.setPadding(0, dp(12), 0, dp(15));
-        root.addView(hint);
         LinearLayout divider = new LinearLayout(this);
         divider.setBackgroundColor(Color.rgb(218, 218, 222));
         root.addView(divider, new LinearLayout.LayoutParams(-1, dp(1)));
-        TextView footer = text("静态渲染  ·  无广告  ·  无网络权限  ·  低资源占用", 12,
+        TextView footer = text(localized("footer"), 12,
                 Color.rgb(134, 134, 139), false);
         footer.setGravity(Gravity.CENTER);
         footer.setPadding(0, dp(14), 0, 0);
@@ -141,19 +140,15 @@ public final class SettingsActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(6), dp(10), dp(6), 0);
-        row.addView(text(TITLES[theme - 1], theme > 11 ? 13 : 15, Color.rgb(29, 29, 31), true),
+        row.addView(text(titles[theme - 1], theme > 11 ? 13 : 15, Color.rgb(29, 29, 31), true),
                 new LinearLayout.LayoutParams(0, -2, 1));
         if (theme == DEFAULT_THEME) {
-            TextView badge = text("默认", 10, Color.rgb(0, 113, 227), true);
+            TextView badge = text(localized("default_badge"), 10, Color.rgb(0, 113, 227), true);
             badge.setPadding(dp(7), dp(3), dp(7), dp(3));
             badge.setBackground(roundRect(Color.rgb(232, 243, 255), 10, 0, Color.TRANSPARENT));
             row.addView(badge);
         }
         card.addView(row);
-        TextView story = text(STORIES[theme - 1], 12, Color.rgb(110, 110, 115), false);
-        story.setPadding(dp(6), dp(4), dp(6), 0);
-        story.setMaxLines(1);
-        card.addView(story);
         return card;
     }
 
@@ -188,7 +183,7 @@ public final class SettingsActivity extends Activity {
         for (int i = 0; i < cards.length; i++) {
             if (cards[i] != null) cards[i].setBackground(cardBackground(i + 1 == theme));
         }
-        currentTheme.setText(TITLES[theme - 1]);
+        currentTheme.setText(titles[theme - 1]);
     }
 
     private Bitmap loadPreview(int set) {
@@ -204,6 +199,9 @@ public final class SettingsActivity extends Activity {
 
     private TextView text(String value, float size, int color, boolean medium) {
         TextView view = new TextView(this);
+        view.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+        view.setTextDirection(View.TEXT_DIRECTION_LOCALE);
+        view.setGravity(Gravity.START);
         view.setText(value);
         view.setTextSize(size);
         view.setTextColor(color);
@@ -230,6 +228,16 @@ public final class SettingsActivity extends Activity {
         }
         previewBitmaps.clear();
         super.onDestroy();
+    }
+
+    private int resourceId(String name, String type) {
+        int id = getResources().getIdentifier(name, type, getPackageName());
+        if (id == 0) throw new IllegalStateException("Missing resource: " + name);
+        return id;
+    }
+
+    private String localized(String name) {
+        return getString(resourceId(name, "string"));
     }
 
     private int dp(int value) {

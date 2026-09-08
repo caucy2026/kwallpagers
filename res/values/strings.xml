@@ -1,5 +1,75 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">双屏壁纸</string>
-    <string name="wallpaper_description">双屏壁纸 · 一套主题，两种表达</string>
+  <string name="app_name">Dual Wallpapers</string>
+  <string name="wallpaper_description">Dual Wallpapers</string>
+  <string name="page_title">Choose a dual-screen wallpaper</string>
+  <string name="page_subtitle">Tap a theme to apply it to both screens.</string>
+  <string name="theme_count">Featured themes · %1$d</string>
+  <string name="browse_hint">Swipe to browse · Tap a theme to update both screens</string>
+  <string name="footer">Works offline · No ads</string>
+  <string name="default_badge">Default</string>
+  <string-array name="theme_titles">
+    <item>Silicon Horizon</item>
+    <item>Neural Flow</item>
+    <item>Two Intelligences</item>
+    <item>NPU Earth</item>
+    <item>Clouds and Golden Peaks</item>
+    <item>City Morning</item>
+    <item>Quantum Pulse</item>
+    <item>Black and Gold Galaxy</item>
+    <item>Mechanical Core</item>
+    <item>Quiet Order</item>
+    <item>Deep Sea Life</item>
+    <item>One Piece · Dream Voyage</item>
+    <item>Naruto · Bonds</item>
+    <item>Demon Slayer · Flowers and Water</item>
+    <item>Black Myth: Wukong</item>
+    <item>World of Warcraft · Two Factions</item>
+    <item>League of Legends · Wind and Fire</item>
+    <item>Minecraft · Block Worlds</item>
+    <item>Genshin Impact · Thunder and Wind</item>
+    <item>Xuan-Yuan Sword · The Scar of Sky</item>
+    <item>Chinese Paladin · First Meeting</item>
+    <item>Nangong Wan</item>
+    <item>Zi Ling, Wen Siyue, Fan Jingmei, Zhu Ruting</item>
+    <item>Renegade Immortal · Li Muwan</item>
+    <item>Battle Through the Heavens · Medusa and Xiao Xun’er</item>
+    <item>Tales of Herding Gods · Ling Yuxiu</item>
+    <item>Slay the Gods · Hong Ying</item>
+    <item>The Demon Hunter · Liu Qiyue</item>
+    <item>Swallowed Star · Xu Xin</item>
+    <item>Nangong Wan, Zi Ling, Yuan Yao, Yan Li</item>
+  </string-array>
+  <string-array name="theme_stories">
+    <item>From silicon order to new horizons</item>
+    <item>Where human and AI inspiration meet</item>
+    <item>Reason and creativity in one world</item>
+    <item>Local intelligence with a global view</item>
+    <item>Eastern landscapes across two screens</item>
+    <item>Bring the morning city light home</item>
+    <item>Speed, energy and possibility</item>
+    <item>Quiet black with a touch of gold</item>
+    <item>Precision shaped by craftsmanship</item>
+    <item>Space for what matters</item>
+    <item>Technology meets nature beneath the sea</item>
+    <item>Luffy and Zoro follow their dreams</item>
+    <item>Naruto and Sasuke, sunlight and moonlight</item>
+    <item>Tanjiro and Nezuko, water and wisteria</item>
+    <item>Wukong among clouds and pines</item>
+    <item>Alliance and Horde in Azeroth</item>
+    <item>Yasuo’s wind and Jinx’s neon light</item>
+    <item>Morning above, crystal caverns below</item>
+    <item>Inazuma’s thunder and Mondstadt’s wind</item>
+    <item>Three travelers and ancient artifacts</item>
+    <item>Yuhang and a spring on Fairy Island</item>
+    <item>Nangong Wan on sunny steps and by a window</item>
+    <item>Zi Ling, Wen Siyue, Fan Jingmei and Zhu Ruting</item>
+    <item>Li Muwan in the herb nursery and study</item>
+    <item>Medusa’s palace and Xiao Xun’er’s academy</item>
+    <item>Ling Yuxiu in the workshop and Yankang</item>
+    <item>Hong Ying and the city’s night watch</item>
+    <item>Liu Qiyue, training and everyday life</item>
+    <item>Xu Xin at Pinghai and among the stars</item>
+    <item>Upper: Nangong Wan and Zi Ling. Lower: Yuan Yao and Yan Li.</item>
+  </string-array>
 </resources>

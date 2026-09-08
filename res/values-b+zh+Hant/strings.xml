@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="app_name">雙螢幕桌布</string>
+  <string name="wallpaper_description">雙螢幕桌布</string>
+  <string name="page_title">選擇雙螢幕桌布</string>
+  <string name="page_subtitle">輕點主題，立即套用至兩塊螢幕。</string>
+  <string name="theme_count">精選主題 · %1$d 套</string>
+  <string name="browse_hint">左右滑動瀏覽 · 輕點主題立即同步至兩塊螢幕</string>
+  <string name="footer">離線使用 · 無廣告</string>
+  <string name="default_badge">預設</string>
+  <string-array name="theme_titles">
+    <item>晶片地平線</item>
+    <item>神經流動</item>
+    <item>兩種智慧</item>
+    <item>NPU 地球</item>
+    <item>雲山金闕</item>
+    <item>城市晨光</item>
+    <item>量子脈衝</item>
+    <item>黑金星河</item>
+    <item>機械核心</item>
+    <item>留白秩序</item>
+    <item>深海生境</item>
+    <item>航海王 · 逐夢航路</item>
+    <item>火影忍者 · 羈絆</item>
+    <item>鬼滅之刃 · 花與水</item>
+    <item>黑神話 · 雲起齊天</item>
+    <item>魔獸世界 · 雙陣營</item>
+    <item>英雄聯盟 · 風與火</item>
+    <item>Minecraft · 方塊奇境</item>
+    <item>原神 · 雷與風</item>
+    <item>軒轅劍 · 天之痕</item>
+    <item>仙劍奇俠傳 · 初緣</item>
+    <item>南宮婉</item>
+    <item>紫靈、文思月、范靜梅、卓如婷</item>
+    <item>仙逆·李慕婉</item>
+    <item>鬥破蒼穹·美杜莎與蕭薰兒</item>
+    <item>牧神記·靈毓秀</item>
+    <item>斬神·紅纓</item>
+    <item>滄元圖·柳七月</item>
+    <item>吞噬星空·徐欣</item>
+    <item>南宮婉、紫靈、元瑤、妍麗</item>
+  </string-array>
+  <string-array name="theme_stories">
+    <item>從矽基秩序，走向智慧遠方</item>
+    <item>讓人與 AI 的靈感彼此抵達</item>
+    <item>理性與創造，共享同一個世界</item>
+    <item>本地智慧，連接全球視野</item>
+    <item>東方意境，在雙螢幕之間舒展</item>
+    <item>把城市的光，帶進每一次開啟</item>
+    <item>速度、能量與未來感同時發生</item>
+    <item>克制的黑，點亮從容的金</item>
+    <item>精密結構，回應工匠精神</item>
+    <item>少即是多，讓內容成為主角</item>
+    <item>科技與自然，在深海重新相遇</item>
+    <item>魯夫與索隆，奔赴各自的遠方</item>
+    <item>鳴人與佐助，日光與月色相望</item>
+    <item>炭治郎與禰豆子，水光映紫藤</item>
+    <item>齊天踏雲，神龍聽松</item>
+    <item>聯盟與部落，共望艾澤拉斯</item>
+    <item>犽宿御風，吉茵珂絲點亮霓虹</item>
+    <item>地表晨光，地下水晶星河</item>
+    <item>稻妻雷光，蒙德長風</item>
+    <item>天之痕三人行，水墨與上古神器</item>
+    <item>餘杭少年行，仙靈島春日初逢</item>
+    <item>南宮婉獨映晴階，窗前一縷暖光</item>
+    <item>紫靈、文思月、范靜梅、卓如婷，星海相逢</item>
+    <item>李慕婉，藥圃晨光與案前丹書</item>
+    <item>美杜莎與蕭薰兒，蛇族王庭與學院</item>
+    <item>靈毓秀，工坊與延康街巷</item>
+    <item>紅纓，城市日常與守夜人風景</item>
+    <item>柳七月，學院練習與人間煙火</item>
+    <item>徐欣，平海公司與星際旅途</item>
+    <item>上螢幕南宮婉與紫靈，下螢幕元瑤與妍麗</item>
+  </string-array>
+</resources>

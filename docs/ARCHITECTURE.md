@@ -11,7 +11,7 @@ KEMI S1 的 Launcher 在后台任务列表清理应用时，会对任务所属�
 ```text
 com.kemi.dualwallpaper
   SettingsActivity
-  21 张 360×480 轻量预览
+  30 张 360×480 轻量预览
   可显示在最近任务，可被用户正常清理
           │
           │ 平台签名权限 + 显式广播
@@ -19,7 +19,7 @@ com.kemi.dualwallpaper
 com.kemi.dualwallpaper.service
   ThemeChangeReceiver
   DualWallpaperService
-  42 张 1920×1280 高清 D2/D0 素材
+  60 张 1920×1280 高清 D2/D0 素材
   无 Launcher 入口，由 Android WallpaperManager 托管
 ```
 

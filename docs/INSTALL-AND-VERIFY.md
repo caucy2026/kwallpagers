@@ -6,8 +6,8 @@
 
 ```bash
 adb connect 192.168.3.63:5555
-adb -s 192.168.3.63:5555 install -r --no-streaming release/双屏壁纸服务-v1.0.5-release.apk
-adb -s 192.168.3.63:5555 install -r --no-streaming release/双屏壁纸-v1.0.5-release.apk
+adb -s 192.168.3.63:5555 install -r --no-streaming release/双屏壁纸服务-v1.0.9-release.apk
+adb -s 192.168.3.63:5555 install -r --no-streaming release/双屏壁纸-v1.0.9-release.apk
 ```
 
 或使用：
