@@ -13,9 +13,13 @@ export ANDROID_SDK_ROOT=/path/to/android-sdk
 
 本地构建会自动生成仅供编译验证的调试密钥，一次输出两个同版本 APK。KEMI 真机使用 `android.uid.system`，安装到真机必须改用内部平台签名执行 `build-release.sh`，不能使用本地调试签名。
 
+当前交付版本：**1.0.13 (10013)**。已重制主题 22–30 女主角壁纸并安装到 63。
+
 详细说明：
 
 - [改动记录](CHANGELOG.md)
+- [1.0.13 壁纸修订与验证](docs/RELEASE-1.0.13.md)
+- [新版女主角壁纸预览](artwork/soft-heroines-1.0.13/index.html)
 - [1.0.9 交付与验证汇总](docs/DELIVERY-1.0.9.md)
 - [鲜亮版壁纸对比](artwork/vivid-1.0.8/gallery.html)
 - [本机接手基线](docs/START-HERE-20260906.md)

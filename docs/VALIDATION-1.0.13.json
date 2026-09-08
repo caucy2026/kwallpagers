@@ -1,0 +1,51 @@
+{
+  "device": "192.168.3.63:5555",
+  "version": "1.0.13",
+  "packages": [
+    {
+      "package": "service",
+      "file": "双屏壁纸服务-v1.0.13-official.apk",
+      "bytes": 214961049,
+      "sha256": "d2ea0dff3de3be08601d34a2b0499bff469f9452b597b0f78ed1a059c00cf57f",
+      "install": "Success"
+    },
+    {
+      "package": "ui",
+      "file": "双屏壁纸-v1.0.13-official.apk",
+      "bytes": 2743209,
+      "sha256": "460159a807cda1d36bfef3abed35a6aead49a28c1ae7aa46c9702b1fee96e057",
+      "install": "Success"
+    }
+  ],
+  "checks": {
+    "assets": "31 themes, 62 unique PNGs 1920x1280; 31 previews 360x480",
+    "locales": 54,
+    "rotation_calculation_degrees": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "unchanged_themes": "1-21,31",
+    "video": "byte-identical to 1.0.12",
+    "renderer": "unchanged",
+    "apk_assets": "byte-identical to prepared assets",
+    "physical_rotation": "not performed in this asset-only revision",
+    "source_dimensions": [
+      1086,
+      1448
+    ],
+    "delivery_dimensions": [
+      1920,
+      2560
+    ]
+  },
+  "device_observations": {
+    "settings": "31 themes visible, new 28–30 previews and exit button render correctly",
+    "selected_theme": 29,
+    "service_displays": [
+      2,
+      0
+    ]
+  }
+}

@@ -1,0 +1,240 @@
+[
+  {
+    "id": 22,
+    "generated": "22/generated.png",
+    "prompt": "Approved Nangong Wan lake proof; exact edit prompt in 22-nangong-wan-lake-prompt.txt",
+    "native_size": [
+      1086,
+      1448
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; not native 1920x2560 generation",
+    "asset_sha256": {
+      "set22_d2.png": "5716842ae492e87f8eadb07605a5d5c2c44759484c0afcc97c28fc87f04b9564",
+      "set22_d0.png": "66cb682da773144bada3f22e435b92114a721c934a9f3542b59d146b85a34399",
+      "preview_set22.jpg": "12e3938fcd42e2ad48b3820961388c4605098f54bbe592320bdda60da9f9e2ec"
+    },
+    "refs": []
+  },
+  {
+    "id": 23,
+    "refs": [
+      "references/ziling.jpg",
+      "references/wensiyue.jpg",
+      "references/fanjingmei.jpg",
+      "references/zhuoruting.jpg"
+    ],
+    "prompt": "Create a polished Chinese donghua heroine dual-screen wallpaper, stylized-concept. Portrait canvas 3:4 ideally 1920x2560, TWO equal landscape 3:2 scenes stacked exactly halfway, no gutter, no borders or text. Each panel has a complete independent composition, faces and hands away from center seam and edges. Faithfully match ONLY the female characters from references, preserve individual facial identity, hair ornaments and original costume. Graceful relaxed poses, gentle expressive eyes, subtle natural smiles, beautiful soft facial planes, fine sharp hair and embroidered fabrics. Luminous fresh richly colored scenic environments, soft warm daylight, delicate natural skin shading, atmospheric depth. Avoid stiff mannequin poses, plastic doll faces, excessive HDR, harsh rim light, orange color cast, dark muddy caves, repetitive AI palaces, particles, logos, men, extra people. Fanren Miaoyin women. TOP exactly Zi Ling(ref1 purple face veil preserved) and Wen Siyue(woman ref2 only), relaxed together on an airy sea-island flower terrace, pale turquoise sea and distant green islands. BOTTOM exactly Fan Jingmei(central woman ref3 gold geometric necklace) and Zhu Ruting(ref4 green dress) near flowering vines on a sunlit white stone coastal balcony. Four DISTINCT canonical women, exactly two per panel, attractive natural interaction, detailed close waist-up portraits.",
+    "generated": "23/generated.png",
+    "native_size": [
+      1086,
+      1448
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; not native 1920x2560 generation",
+    "asset_sha256": {
+      "set23_d2.png": "a946c203a372e601074c65c61561ade8f669b6b7aad04ef9aaba8f72ad96977f",
+      "set23_d0.png": "561a545bb00294c74c77d6f1c056401437f5a28d0705ca8e1b6db0b3a810186a",
+      "preview_set23.jpg": "6e05314ccc9d0dc6e9e916c537ba8c4baefb8c54e0a4fd7027238be5552a71d9"
+    }
+  },
+  {
+    "id": 24,
+    "refs": [
+      "references/xian-ni.png"
+    ],
+    "prompt": "Create a polished Chinese donghua heroine dual-screen wallpaper, stylized-concept. Portrait canvas 3:4 ideally 1920x2560, TWO equal landscape 3:2 scenes stacked exactly halfway, no gutter, no borders or text. Each panel has a complete independent composition, faces and hands away from center seam and edges. Faithfully match ONLY the female characters from references, preserve individual facial identity, hair ornaments and original costume. Graceful relaxed poses, gentle expressive eyes, subtle natural smiles, beautiful soft facial planes, fine sharp hair and embroidered fabrics. Luminous fresh richly colored scenic environments, soft warm daylight, delicate natural skin shading, atmospheric depth. Avoid stiff mannequin poses, plastic doll faces, excessive HDR, harsh rim light, orange color cast, dark muddy caves, repetitive AI palaces, particles, logos, men, extra people. Xian Ni, Li Muwan, ONLY woman on RIGHT of reference. Same recognizable woman in both panels, lilac robes and silver curved leaf tiara. TOP gentle close three-quarter portrait in a luminous medicinal-flower valley with lilac and white blossoms, distant green hills and peach morning sky. BOTTOM waist-up resting beside a clear shallow stream and flowering herb meadow, graceful relaxed hands. Romantic delicate botanical scenery, no giant palace.",
+    "generated": "24/generated.png",
+    "native_size": [
+      1086,
+      1448
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; not native 1920x2560 generation",
+    "asset_sha256": {
+      "set24_d2.png": "c4bebd0a574dea748aed7a0decfce916b766bc2630308ea0c9914f241bda2897",
+      "set24_d0.png": "77fa5fed7e4dd2f327492c3deb7528f1f0ae944d562694a093502064cfce2135",
+      "preview_set24.jpg": "2eb0e77913dec0432bcaa04aeba29cab7dbe1571a162f173324c50a6d90de2c7"
+    }
+  },
+  {
+    "id": 25,
+    "refs": [
+      "references/medusa.jpg",
+      "references/xuner.jpg"
+    ],
+    "prompt": "Create a polished Chinese donghua heroine dual-screen wallpaper, stylized-concept. Portrait canvas 3:4 ideally 1920x2560, TWO equal landscape 3:2 scenes stacked exactly halfway, no gutter, no borders or text. Each panel has a complete independent composition, faces and hands away from center seam and edges. Faithfully match ONLY the female characters from references, preserve individual facial identity, hair ornaments and original costume. Graceful relaxed poses, gentle expressive eyes, subtle natural smiles, beautiful soft facial planes, fine sharp hair and embroidered fabrics. Luminous fresh richly colored scenic environments, soft warm daylight, delicate natural skin shading, atmospheric depth. Avoid stiff mannequin poses, plastic doll faces, excessive HDR, harsh rim light, orange color cast, dark muddy caves, repetitive AI palaces, particles, logos, men, extra people. Doupo Cangqiong: TOP ONLY Medusa woman ref1, elegant confident yet soft expression, black hair golden pointed crown and red gold costume, on a beautiful cream rose sandstone oasis terrace, palms and clear turquoise water. BOTTOM ONLY Xiao Xuner ref2, canonical teal blue silver robes, long black half-up hair, tiny subtle golden flame above graceful fingers, luminous academy water garden and graceful willow leaves. Distinct faces and places, warm beautiful daylight.",
+    "generated": "25/generated.png",
+    "native_size": [
+      1086,
+      1448
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; not native 1920x2560 generation",
+    "asset_sha256": {
+      "set25_d2.png": "b70d11dd0705a0342f636cd9c0acaf2ecf6078298d69b128e7a184817e68e8f0",
+      "set25_d0.png": "44b10ddced405520f9ce853456ac1ed6d67ab565de3032e093944d0ecb2f069c",
+      "preview_set25.jpg": "b53e6a759153bd447a5503eeba61cf8a120187ddd971ff9f794464c496599ba8"
+    }
+  },
+  {
+    "id": 26,
+    "refs": [
+      "references/lingyuxiu.jpg"
+    ],
+    "prompt": "Create a polished Chinese donghua heroine dual-screen wallpaper, stylized-concept. Portrait canvas 3:4 ideally 1920x2560, TWO equal landscape 3:2 scenes stacked exactly halfway, no gutter, no borders or text. Each panel has a complete independent composition, faces and hands away from center seam and edges. Faithfully match ONLY the female characters from references, preserve individual facial identity, hair ornaments and original costume. Graceful relaxed poses, gentle expressive eyes, subtle natural smiles, beautiful soft facial planes, fine sharp hair and embroidered fabrics. Luminous fresh richly colored scenic environments, soft warm daylight, delicate natural skin shading, atmospheric depth. Avoid stiff mannequin poses, plastic doll faces, excessive HDR, harsh rim light, orange color cast, dark muddy caves, repetitive AI palaces, particles, logos, men, extra people. Mu Shen Ji Ling Yuxiu, same canonical heroine in both panels, original red pink gold costume and gold hair ornaments. TOP gentle close portrait against a beautiful sunlit Yan Kang imperial garden, pale lotus water and delicate red pavilion partially framed by green foliage. BOTTOM relaxed waist-up beside a flowering magnolia courtyard, warm cream stone, fresh pink and coral robes, bright natural scenic detail, charming soft expression.",
+    "generated": "26/generated.png",
+    "native_size": [
+      1086,
+      1448
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; not native 1920x2560 generation",
+    "asset_sha256": {
+      "set26_d2.png": "b55fbc18077e0899b30994a04fac314188ad55d23994a5c36890aac148dcabe7",
+      "set26_d0.png": "f39f69936da6f5e4f7c529bf16782a50c1a03c3bb34061875845f0896315557c",
+      "preview_set26.jpg": "69df09be9c0b28f67bbfb5c00d66a268af5bbef02b33c980d8cb09a45f79c18c"
+    }
+  },
+  {
+    "id": 27,
+    "refs": [
+      "references/hongying.jpg"
+    ],
+    "prompt": "Create a polished Chinese donghua heroine dual-screen wallpaper, stylized-concept. Portrait canvas 3:4 ideally 1920x2560, TWO equal landscape 3:2 scenes stacked exactly halfway, no gutter, no borders or text. Each panel has a complete independent composition, faces and hands away from center seam and edges. Faithfully match ONLY the female characters from references, preserve individual facial identity, hair ornaments and original costume. Graceful relaxed poses, gentle expressive eyes, subtle natural smiles, beautiful soft facial planes, fine sharp hair and embroidered fabrics. Luminous fresh richly colored scenic environments, soft warm daylight, delicate natural skin shading, atmospheric depth. Avoid stiff mannequin poses, plastic doll faces, excessive HDR, harsh rim light, orange color cast, dark muddy caves, repetitive AI palaces, particles, logos, men, extra people. Zhan Shen Hong Ying, same woman from reference in both panels, dark auburn ponytail, pale cropped sporty jacket with burgundy accents and dark shorts. TOP gentle smiling close portrait on a beautiful modern riverside promenade with spring trees and airy warm morning city skyline. BOTTOM relaxed waist-up at a stylish sunlit cafe terrace, cream architecture and coral bougainvillea with city river visible. Modern urban world ONLY, no traditional robes or palaces, no fire or destruction. Keep her individual confident lively charm but graceful.",
+    "generated": "27/generated.png",
+    "native_size": [
+      1086,
+      1448
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; not native 1920x2560 generation",
+    "asset_sha256": {
+      "set27_d2.png": "fff579222f2392a1a0b89436577ce50d35af0dc231bfb94efbdb7ca7fc9e7f13",
+      "set27_d0.png": "7fa9b512ea31746e20ab73bb93a13499f1276b56ae3d210361ff5d23e5f33976",
+      "preview_set27.jpg": "ff28469891c4512d18cd6804dcacfa89951a1e3a1f7619557cc98bd28ca8a678"
+    }
+  },
+  {
+    "id": 28,
+    "refs": [
+      "references/cangyuan.jpg"
+    ],
+    "prompt": "Create a polished Chinese donghua heroine dual-screen wallpaper, stylized-concept. Portrait canvas 3:4 ideally 1920x2560, TWO equal landscape 3:2 scenes stacked exactly halfway, no gutter, no borders or text. Each panel has a complete independent composition, faces and hands away from center seam and edges. Faithfully match ONLY the female characters from references, preserve individual facial identity, hair ornaments and original costume. Graceful relaxed poses, gentle expressive eyes, subtle natural smiles, beautiful soft facial planes, fine sharp hair and embroidered fabrics. Luminous fresh richly colored scenic environments, soft warm daylight, delicate natural skin shading, atmospheric depth. Avoid stiff mannequin poses, plastic doll faces, excessive HDR, harsh rim light, orange color cast, dark muddy caves, repetitive AI palaces, particles, logos, men, extra people. Cang Yuan Tu Liu Qiyue ONLY the female archer at upper LEFT in reference, no men. Preserve black high ponytail red band, delicate forehead circlet red stone, red-orange warrior dress. TOP soft close portrait in a luminous red maple and golden ginkgo grove with distant mountain academy roof, warm fresh cream sky. BOTTOM relaxed waist-up beside a bright academy garden bridge, distinctive phoenix bow resting beside her without combat, gentle confident charm. Clear vivid vermilion and warm gold with naturally green foliage, no flames.",
+    "generated": "28/generated.png",
+    "native_size": [
+      1086,
+      1448
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; not native 1920x2560 generation",
+    "asset_sha256": {
+      "set28_d2.png": "a821ffb916ec45cb7b04b5b643957edb352031a5197c856c4ce079f8859518e9",
+      "set28_d0.png": "e7dc36d832ac9e459dd36fd18179a1114b74fe245fc8904bdf12231e00ce1d15",
+      "preview_set28.jpg": "30db1a49c31bd25fd308abf135b2904503bb0d9c96d574d0c623697a8f481b38"
+    }
+  },
+  {
+    "id": 29,
+    "refs": [
+      "references/xuxin.jpg"
+    ],
+    "prompt": "Create a polished Chinese donghua heroine dual-screen wallpaper, stylized-concept. Portrait canvas 3:4 ideally 1920x2560, TWO equal landscape 3:2 scenes stacked exactly halfway, no gutter, no borders or text. Each panel has a complete independent composition, faces and hands away from center seam and edges. Faithfully match ONLY the female characters from references, preserve individual facial identity, hair ornaments and original costume. Graceful relaxed poses, gentle expressive eyes, subtle natural smiles, beautiful soft facial planes, fine sharp hair and embroidered fabrics. Luminous fresh richly colored scenic environments, soft warm daylight, delicate natural skin shading, atmospheric depth. Avoid stiff mannequin poses, plastic doll faces, excessive HDR, harsh rim light, orange color cast, dark muddy caves, repetitive AI palaces, particles, logos, men, extra people. Tunshi Xingkong Xu Xin, same woman from reference both panels, distinct shoulder-length dark violet-brown hair side fringe, blue earrings and elegant dark structured futuristic jacket with light piping. TOP gentle luminous close portrait on a beautiful futuristic Earth glass garden terrace overlooking clean white city towers, curved architecture and green sky gardens under peach morning light. BOTTOM relaxed waist-up in an airy orbital panoramic lounge, soft pearl and champagne interiors, immense blue planet horizon through window. Elegant feminine sci-fi, bright balanced contrast, no ancient architecture or fantasy robes.",
+    "generated": "29/generated.png",
+    "native_size": [
+      1086,
+      1448
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; not native 1920x2560 generation",
+    "asset_sha256": {
+      "set29_d2.png": "b1f2f262a4b17bade914d990ae5cbb98ae316bfbfc70bd5413475ff2f8ae3f44",
+      "set29_d0.png": "04e201bfd3aff9b96497b7fc71677dcbc936af5f8f6056234592238c5ec876f9",
+      "preview_set29.jpg": "79280b26d97ba8c376c79bc45360f38b3b89c0885d3bd5d4d2f8ee43f5d6e853"
+    }
+  },
+  {
+    "id": 30,
+    "refs": [
+      "references/22-official-reference.jpg",
+      "references/ziling.jpg",
+      "references/fanren-yuanyao.jpg"
+    ],
+    "prompt": "Create a polished Chinese donghua heroine dual-screen wallpaper, stylized-concept. Portrait canvas 3:4 ideally 1920x2560, TWO equal landscape 3:2 scenes stacked exactly halfway, no gutter, no borders or text. Each panel has a complete independent composition, faces and hands away from center seam and edges. Faithfully match ONLY the female characters from references, preserve individual facial identity, hair ornaments and original costume. Graceful relaxed poses, gentle expressive eyes, subtle natural smiles, beautiful soft facial planes, fine sharp hair and embroidered fabrics. Luminous fresh richly colored scenic environments, soft warm daylight, delicate natural skin shading, atmospheric depth. Avoid stiff mannequin poses, plastic doll faces, excessive HDR, harsh rim light, orange color cast, dark muddy caves, repetitive AI palaces, particles, logos, men, extra people. Fanren four heroines. TOP exactly Nangong Wan(ref1 canonical silver hair crown, forehead mark, blue white robe) and Zi Ling(ref2 purple robe and face veil preserved), relaxed gentle interaction at a bright emerald sea island lookout with white flowering trees and distant sailing boat. BOTTOM exactly Yuan Yao(left woman ref3 blue outfit tall gold headdress geometric necklace) and Yan Li(right woman ref3 coral red outfit blunt bangs and gold accessories), beautiful intimate candid moment beside a clear island tidepool, cream rocks and fresh green coastal vegetation. Four DISTINCT canonical female faces and costumes, two per panel, complete waist-up compositions, warm luminous sea breeze atmosphere.",
+    "generated": "30/generated.png",
+    "native_size": [
+      1086,
+      1448
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; not native 1920x2560 generation",
+    "asset_sha256": {
+      "set30_d2.png": "e36648b895f20ba3419b0ac0a9f2ba3324bd83d26c06c8d98a0b1b5de5e6c4d5",
+      "set30_d0.png": "22133854b45c07472fcf21ad7480daa4b6f2c8a9cc8e5f0abd118ed54f3dfb60",
+      "preview_set30.jpg": "4b91cbff74b593568e2a01d7b6cb832fb9160c29eb30d6f6a45ff6746ffd79e2"
+    }
+  }
+]
