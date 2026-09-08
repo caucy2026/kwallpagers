@@ -1,0 +1,50 @@
+{
+  "version": "1.0.14",
+  "changed_assets": 27,
+  "unchanged": [
+    "themes 1-21",
+    "theme 31 and video",
+    "all Java rendering and UI sources",
+    "all 54 locale resources"
+  ],
+  "layout_check": "0/90/180/270 native geometry passed; physical rotation not performed",
+  "packages": [
+    {
+      "kind": "ui",
+      "name": "双屏壁纸-v1.0.14-official.apk",
+      "bytes": 2788265,
+      "sha256": "b99c574da8364a3db129a740f0d07fbf90fb997f27aa2005393944be705c612c",
+      "verified_assets": 31
+    },
+    {
+      "kind": "service",
+      "name": "双屏壁纸服务-v1.0.14-official.apk",
+      "bytes": 216349593,
+      "sha256": "74ba563d43910955395f687a701eb2f19d47a14591530159973132738db199a4",
+      "verified_assets": 94
+    }
+  ],
+  "generation": "built-in ImageGen; native sizes and exact source seams in artwork manifest",
+  "cloud_backup": "Not pushed: prior automatic approval rejected the destination/payload; local commit and bundle only.",
+  "installation": {
+    "device": "192.168.3.63:5555",
+    "version": "1.0.14",
+    "packages": [
+      {
+        "package": "service",
+        "file": "双屏壁纸服务-v1.0.14-official.apk",
+        "bytes": 216349593,
+        "sha256": "74ba563d43910955395f687a701eb2f19d47a14591530159973132738db199a4",
+        "install": "Success"
+      },
+      {
+        "package": "ui",
+        "file": "双屏壁纸-v1.0.14-official.apk",
+        "bytes": 2788265,
+        "sha256": "b99c574da8364a3db129a740f0d07fbf90fb997f27aa2005393944be705c612c",
+        "install": "Success"
+      }
+    ]
+  },
+  "device_visual_check": "Selected theme 29 retained. D2 shows Jiangnan Base City, D0 shows HR Alliance Mall. UI previews and exit button verified. Desktop widgets partially cover D2; physical flip not performed."
+}

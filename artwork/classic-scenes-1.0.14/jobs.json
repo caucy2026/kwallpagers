@@ -1,0 +1,270 @@
+[
+  {
+    "id": 22,
+    "detail": "Nangong Wan only, same current blue-white costume and gentle face in both panels. TOP the classic Blood Forbidden Trial stone shrine: exact square grey stone pillared pavilion raised on broad stair platform and turquoise-glowing treasure chest from IMAGE2, daylight shaft and amber lantern illuminate carved stone. Keep solemn shrine identifiable but foreground luminous, not a dark cave. BOTTOM iconic first romantic blossom setting from IMAGE3, layered luminous pale pink trees and original woodland composition, no Han Li or other people, just Nangong Wan. This is a thematic tribute, not a literal frame. Only this scene may have blossoms: no generic lakes or vacation resort.",
+    "prompt": "Use case: identity-preserve and background replacement. Edit IMAGE 1, the existing two-screen heroine portrait, to replace its generic garden background with the REAL animation setting shown by scene references. Two exactly equal 3:2 landscape panels stacked in a 3:4 portrait canvas, ideally 1920x2560. KEEP the same female identities, soft graceful facial likeness, eye expression, original costumes and hair ornaments from image1. Reframe to medium waist-up composition with subjects taking about 40–50% of panel area, leaving meaningful sharp scene landmarks visible. Keep faces intact within each half; no head crossing middle seam. The scenery is a co-star: faithful architecture silhouette, structures, materials and geography from the scene references, not a generic Chinese palace. Warm readable skin lighting, vibrant rich color and strong tonal separation; keep natural scene atmosphere. No flower garlands, no resort balconies, no stock turquoise lake, no universal orange sunset, no artificial bloom or plastic skin. No logos, captions, subtitles or border. Do not copy people or lettering from scene reference images. Nangong Wan only, same current blue-white costume and gentle face in both panels. TOP the classic Blood Forbidden Trial stone shrine: exact square grey stone pillared pavilion raised on broad stair platform and turquoise-glowing treasure chest from IMAGE2, daylight shaft and amber lantern illuminate carved stone. Keep solemn shrine identifiable but foreground luminous, not a dark cave. BOTTOM iconic first romantic blossom setting from IMAGE3, layered luminous pale pink trees and original woodland composition, no Han Li or other people, just Nangong Wan. This is a thematic tribute, not a literal frame. Only this scene may have blossoms: no generic lakes or vacation resort.",
+    "generated": "22/generated.png",
+    "source_seam_y": 724,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "edit_target": "../soft-heroines-1.0.13/22/generated.png",
+    "scene_references": [
+      "references/blood-4.jpg",
+      "references/blood-1.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set22_d2.png": "77cdb70a1434d7e49f2e03afed9aece703df4ec218f5983f9d955a7173aea8da",
+      "set22_d0.png": "72b83ea7e792ea1b05665f8ee7826926ffdaa53195ea0b92807fd9b0c1ae794b",
+      "preview_set22.jpg": "826cc586a9efa31119e604ce50f5f74c193dbf4d65f95641305fddd85bd9c8e6"
+    }
+  },
+  {
+    "id": 23,
+    "detail": "Fanren Miaoyin group: exactly same four women, two per panel. TOP Zi Ling and Wen Siyue stand at Tianxing City marketplace per IMAGE2: recognizable carved dragon circular stone arch at right, layered hillside red wooden facades, high roofed arched bridge crossing above the street, hanging market banners. BOTTOM Fan Jingmei and Zhu Ruting on Tianxing City's enormous tiered street per IMAGE3: monumental successive stone skybridges over canyon street, dense vertical pagoda-like stone and wood buildings, warm red lantern accents. Both bright late morning neutral daylight, lived-in intricate city not sea-island resort. Keep landmark arch and bridges clearly visible beyond women.",
+    "prompt": "Use case: identity-preserve and background replacement. Edit IMAGE 1, the existing two-screen heroine portrait, to replace its generic garden background with the REAL animation setting shown by scene references. Two exactly equal 3:2 landscape panels stacked in a 3:4 portrait canvas, ideally 1920x2560. KEEP the same female identities, soft graceful facial likeness, eye expression, original costumes and hair ornaments from image1. Reframe to medium waist-up composition with subjects taking about 40–50% of panel area, leaving meaningful sharp scene landmarks visible. Keep faces intact within each half; no head crossing middle seam. The scenery is a co-star: faithful architecture silhouette, structures, materials and geography from the scene references, not a generic Chinese palace. Warm readable skin lighting, vibrant rich color and strong tonal separation; keep natural scene atmosphere. No flower garlands, no resort balconies, no stock turquoise lake, no universal orange sunset, no artificial bloom or plastic skin. No logos, captions, subtitles or border. Do not copy people or lettering from scene reference images. Fanren Miaoyin group: exactly same four women, two per panel. TOP Zi Ling and Wen Siyue stand at Tianxing City marketplace per IMAGE2: recognizable carved dragon circular stone arch at right, layered hillside red wooden facades, high roofed arched bridge crossing above the street, hanging market banners. BOTTOM Fan Jingmei and Zhu Ruting on Tianxing City's enormous tiered street per IMAGE3: monumental successive stone skybridges over canyon street, dense vertical pagoda-like stone and wood buildings, warm red lantern accents. Both bright late morning neutral daylight, lived-in intricate city not sea-island resort. Keep landmark arch and bridges clearly visible beyond women.",
+    "generated": "23/generated.png",
+    "source_seam_y": 724,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "edit_target": "../soft-heroines-1.0.13/23/generated.png",
+    "scene_references": [
+      "references/fanren-scene-2.jpg",
+      "references/fanren-scene-4.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set23_d2.png": "f725c980192411b6248cbc07fa03208333f8c9440dd6698b9093bfbdf7730290",
+      "set23_d0.png": "3b4da0cba91c5903036193bb05b3dce8618067a02fd13203bc63d4b402d1d028",
+      "preview_set23.jpg": "dc9bfb6c7e7e976482409d6c0c262cc5920e79d2d0cfc5d09f37f8e33b111c8c"
+    }
+  },
+  {
+    "id": 24,
+    "detail": "Li Muwan only. Preserve her soft face and lilac original outfit image1, not bridal outfit in references. Both panels at recognizable Cloud Heaven Sect wedding rescue setting episode44, using scene IMAGE2: huge towering vermilion vertical pillars with high circular overhead beam enclosing outdoor courtyard, golden brown sheer rocky peaks in distance, dark-tiled upturned roof halls, long red silk wedding swags across facades and red cylindrical lanterns. TOP wide waist-up portrait off center with giant circular colonnade seen against peaks. BOTTOM closer three-quarter soft portrait with engraved cloud-pattern stone pillar IMAGE3 at edge, red wedding ribbons and layered dark temple rooftops across courtyard. Warm luminous festive red and gold but her lilac outfit distinct. No male characters, no marriage text, no generic lake/garden. This is classic location themed portrait, not literal screenshot.",
+    "prompt": "Use case: identity-preserve and background replacement. Edit IMAGE 1, the existing two-screen heroine portrait, to replace its generic garden background with the REAL animation setting shown by scene references. Two exactly equal 3:2 landscape panels stacked in a 3:4 portrait canvas, ideally 1920x2560. KEEP the same female identities, soft graceful facial likeness, eye expression, original costumes and hair ornaments from image1. Reframe to medium waist-up composition with subjects taking about 40–50% of panel area, leaving meaningful sharp scene landmarks visible. Keep faces intact within each half; no head crossing middle seam. The scenery is a co-star: faithful architecture silhouette, structures, materials and geography from the scene references, not a generic Chinese palace. Warm readable skin lighting, vibrant rich color and strong tonal separation; keep natural scene atmosphere. No flower garlands, no resort balconies, no stock turquoise lake, no universal orange sunset, no artificial bloom or plastic skin. No logos, captions, subtitles or border. Do not copy people or lettering from scene reference images. Li Muwan only. Preserve her soft face and lilac original outfit image1, not bridal outfit in references. Both panels at recognizable Cloud Heaven Sect wedding rescue setting episode44, using scene IMAGE2: huge towering vermilion vertical pillars with high circular overhead beam enclosing outdoor courtyard, golden brown sheer rocky peaks in distance, dark-tiled upturned roof halls, long red silk wedding swags across facades and red cylindrical lanterns. TOP wide waist-up portrait off center with giant circular colonnade seen against peaks. BOTTOM closer three-quarter soft portrait with engraved cloud-pattern stone pillar IMAGE3 at edge, red wedding ribbons and layered dark temple rooftops across courtyard. Warm luminous festive red and gold but her lilac outfit distinct. No male characters, no marriage text, no generic lake/garden. This is classic location themed portrait, not literal screenshot.",
+    "generated": "24/generated.png",
+    "source_seam_y": 724,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "edit_target": "../soft-heroines-1.0.13/24/generated.png",
+    "scene_references": [
+      "references/xian-3.jpg",
+      "references/xian-2.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set24_d2.png": "82b87b26181e02b9395e39cb54714d132aad2049978ce1906fee88a9f1913bdc",
+      "set24_d0.png": "bfb861503048af74dcfacd50daf642b05393784473e2c917da9eb5756a5de865",
+      "preview_set24.jpg": "784697bfaab9629ac54cad8f76600dd73d78ce05b5711517a78f9aaa1fb00e5f"
+    }
+  },
+  {
+    "id": 25,
+    "detail": "TOP Medusa same recognizable soft face red gold crown and costume at actual Serpent People palace wall setting IMAGE2: weathered sand-grey wall with deeply incised large curling serpent spiral reliefs, regular square posts carrying amber flames, desert palms behind, thin crescent visible in luminous cobalt dusk. Bright warm face and red silk foreground, exact serpent masonry remains clear. BOTTOM Xun'er same gentle face blue-teal silver costume in front of actual Tianfen Qi Refining Tower IMAGE3: distinctive squat vajra-inspired stone tower with bulbous tiered finial standing in concentric crater of black volcanic rock, radiating golden-orange lava channels and tall narrow perimeter pillars. Rich molten golden illumination plus soft neutral fill on skin, detailed terrain not murky smoky hellscape. Scene tribute, not literal episode. No generic palace or flowers.",
+    "prompt": "Use case: identity-preserve and background replacement. Edit IMAGE 1, the existing two-screen heroine portrait, to replace its generic garden background with the REAL animation setting shown by scene references. Two exactly equal 3:2 landscape panels stacked in a 3:4 portrait canvas, ideally 1920x2560. KEEP the same female identities, soft graceful facial likeness, eye expression, original costumes and hair ornaments from image1. Reframe to medium waist-up composition with subjects taking about 40–50% of panel area, leaving meaningful sharp scene landmarks visible. Keep faces intact within each half; no head crossing middle seam. The scenery is a co-star: faithful architecture silhouette, structures, materials and geography from the scene references, not a generic Chinese palace. Warm readable skin lighting, vibrant rich color and strong tonal separation; keep natural scene atmosphere. No flower garlands, no resort balconies, no stock turquoise lake, no universal orange sunset, no artificial bloom or plastic skin. No logos, captions, subtitles or border. Do not copy people or lettering from scene reference images. TOP Medusa same recognizable soft face red gold crown and costume at actual Serpent People palace wall setting IMAGE2: weathered sand-grey wall with deeply incised large curling serpent spiral reliefs, regular square posts carrying amber flames, desert palms behind, thin crescent visible in luminous cobalt dusk. Bright warm face and red silk foreground, exact serpent masonry remains clear. BOTTOM Xun'er same gentle face blue-teal silver costume in front of actual Tianfen Qi Refining Tower IMAGE3: distinctive squat vajra-inspired stone tower with bulbous tiered finial standing in concentric crater of black volcanic rock, radiating golden-orange lava channels and tall narrow perimeter pillars. Rich molten golden illumination plus soft neutral fill on skin, detailed terrain not murky smoky hellscape. Scene tribute, not literal episode. No generic palace or flowers.",
+    "generated": "25/generated.png",
+    "source_seam_y": 695,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "edit_target": "../soft-heroines-1.0.13/25/generated.png",
+    "scene_references": [
+      "references/doupo-palace.jpg",
+      "references/doupo-tower.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set25_d2.png": "a21ec9a0958a9a001575261597f03620bc0e8ac550d5f4d4aed1db378b9de4b9",
+      "set25_d0.png": "0186dd727771a0312ae6be210d0654b5f8b585ea5afb808bb59dc1bf6a1469a3",
+      "preview_set25.jpg": "8f0b4cf8eea56565c0ca381785f957b859dc8cf931dd4963da9f4da7bc3ad593"
+    }
+  },
+  {
+    "id": 26,
+    "detail": "Ling Yuxiu same soft identity and red-gold costume. Both panels set at the animation's iconic Sun Ship giant divine bronze form from IMAGE2, not a generic palace. TOP medium portrait at immense outstretched bronze god hand, huge bronze face with molten gold fissures looming at distance among clouds, clearly preserve reference god silhouette. BOTTOM three-quarter portrait at another angle showing monumental ancient bronze fingers and pillars radiating golden sun light over clouds. Face gentle, environment epic sculptural amber and bronze, warm highlights but rich tones. A scene-themed character tribute, not claiming an actual episode appearance. No flowers, lake or classical garden.",
+    "prompt": "Use case: identity-preserve and background replacement. Edit IMAGE 1, the existing two-screen heroine portrait, to replace its generic garden background with the REAL animation setting shown by scene references. Two exactly equal 3:2 landscape panels stacked in a 3:4 portrait canvas, ideally 1920x2560. KEEP the same female identities, soft graceful facial likeness, eye expression, original costumes and hair ornaments from image1. Reframe to medium waist-up composition with subjects taking about 40–50% of panel area, leaving meaningful sharp scene landmarks visible. Keep faces intact within each half; no head crossing middle seam. The scenery is a co-star: faithful architecture silhouette, structures, materials and geography from the scene references, not a generic Chinese palace. Warm readable skin lighting, vibrant rich color and strong tonal separation; keep natural scene atmosphere. No flower garlands, no resort balconies, no stock turquoise lake, no universal orange sunset, no artificial bloom or plastic skin. No logos, captions, subtitles or border. Do not copy people or lettering from scene reference images. Ling Yuxiu same soft identity and red-gold costume. Both panels set at the animation's iconic Sun Ship giant divine bronze form from IMAGE2, not a generic palace. TOP medium portrait at immense outstretched bronze god hand, huge bronze face with molten gold fissures looming at distance among clouds, clearly preserve reference god silhouette. BOTTOM three-quarter portrait at another angle showing monumental ancient bronze fingers and pillars radiating golden sun light over clouds. Face gentle, environment epic sculptural amber and bronze, warm highlights but rich tones. A scene-themed character tribute, not claiming an actual episode appearance. No flowers, lake or classical garden.",
+    "generated": "26/generated.png",
+    "source_seam_y": 723,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "edit_target": "../soft-heroines-1.0.13/26/generated.png",
+    "scene_references": [
+      "references/mushen-sunship.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set26_d2.png": "348b2d98e307f0b7f4b7126e53eb332633429cdce9af80fb7f6612d42ef202a3",
+      "set26_d0.png": "99a542375b6252dba3068e7a991a90a604f1b4655c74b7e70657b250cae3a7f5",
+      "preview_set26.jpg": "4f2a7ea223f93e5d3ada76ddbbdae68d02a5810ff589b21636dd0a1317ca833f"
+    }
+  },
+  {
+    "id": 27,
+    "detail": "Hong Ying only in both panels, same soft friendly adult face, auburn ponytail and white-burgundy modern sports jacket. Scene is recognizably the animation's Cangnan old neighborhood opening fish-market street in IMAGE2. TOP eye-level waist-up portrait on narrow lived-in old street with exact pale faded-pink stucco facades, teal-blue glass metal shop doors, external utility wires and warm sunlit narrow alley receding centrally. BOTTOM a playful view beside the shop fish aquarium: realistic aquarium glass frame at edge with large orange-white goldfish and dark rocks at lower foreground, Hong Ying outside aquarium on same old pink/blue neighborhood street, brightly sunlit face, NOT underwater and not giant flying fish. Use reference's saturated warm coral versus blue composition and real neighborhood detail. No futuristic skyline, generic neon cybercity, flowers or gardens. Preserve heroine identity no man from reference.",
+    "prompt": "Use case: identity-preserve and background replacement. Edit IMAGE 1, the existing two-screen heroine portrait, to replace its generic garden background with the REAL animation setting shown by scene references. Two exactly equal 3:2 landscape panels stacked in a 3:4 portrait canvas, ideally 1920x2560. KEEP the same female identities, soft graceful facial likeness, eye expression, original costumes and hair ornaments from image1. Reframe to medium waist-up composition with subjects taking about 40–50% of panel area, leaving meaningful sharp scene landmarks visible. Keep faces intact within each half; no head crossing middle seam. The scenery is a co-star: faithful architecture silhouette, structures, materials and geography from the scene references, not a generic Chinese palace. Warm readable skin lighting, vibrant rich color and strong tonal separation; keep natural scene atmosphere. No flower garlands, no resort balconies, no stock turquoise lake, no universal orange sunset, no artificial bloom or plastic skin. No logos, captions, subtitles or border. Do not copy people or lettering from scene reference images. Hong Ying only in both panels, same soft friendly adult face, auburn ponytail and white-burgundy modern sports jacket. Scene is recognizably the animation's Cangnan old neighborhood opening fish-market street in IMAGE2. TOP eye-level waist-up portrait on narrow lived-in old street with exact pale faded-pink stucco facades, teal-blue glass metal shop doors, external utility wires and warm sunlit narrow alley receding centrally. BOTTOM a playful view beside the shop fish aquarium: realistic aquarium glass frame at edge with large orange-white goldfish and dark rocks at lower foreground, Hong Ying outside aquarium on same old pink/blue neighborhood street, brightly sunlit face, NOT underwater and not giant flying fish. Use reference's saturated warm coral versus blue composition and real neighborhood detail. No futuristic skyline, generic neon cybercity, flowers or gardens. Preserve heroine identity no man from reference.",
+    "generated": "27/generated.png",
+    "source_seam_y": 724,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "edit_target": "../soft-heroines-1.0.13/27/generated.png",
+    "scene_references": [
+      "references/zhanshen-street.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set27_d2.png": "944012b620c8aa4efa2f67b9c221da4268828c4ddb4e12e4488461dcb51cb60e",
+      "set27_d0.png": "8ca331e4d73828b214cb750b4353ee2087bf8e299d203ee745017769818a9497",
+      "preview_set27.jpg": "158790dc6f0196b108d9b5614f4ecf028661ed2c06943051810819fb637327f5"
+    }
+  },
+  {
+    "id": 28,
+    "detail": "Liu Qiyue same graceful face, red-orange warrior dress, black high ponytail with red band and phoenix bow. TOP iconic Yuanchu Mountain setting IMAGE2: enormous paired ancient stone guardian statues flanking steep monumental stairs, angular diagonal stone buttresses, carved upright stele and high bronze-red mountain temple. Clear warmly lit stone, saturated red accents. BOTTOM Yuyang Grotto Heaven IMAGE3: huge weathered rectangular portal frame with distant square stone lantern centered through opening, red maple branches outside and old stone stairway, preserve exact recognizable gateway geometry. Warm daylight, not night. Portraits waist up off center so landmark remains readable. This is a themed montage, not literal episode reunion.",
+    "prompt": "Use case: identity-preserve and background replacement. Edit IMAGE 1, the existing two-screen heroine portrait, to replace its generic garden background with the REAL animation setting shown by scene references. Two exactly equal 3:2 landscape panels stacked in a 3:4 portrait canvas, ideally 1920x2560. KEEP the same female identities, soft graceful facial likeness, eye expression, original costumes and hair ornaments from image1. Reframe to medium waist-up composition with subjects taking about 40–50% of panel area, leaving meaningful sharp scene landmarks visible. Keep faces intact within each half; no head crossing middle seam. The scenery is a co-star: faithful architecture silhouette, structures, materials and geography from the scene references, not a generic Chinese palace. Warm readable skin lighting, vibrant rich color and strong tonal separation; keep natural scene atmosphere. No flower garlands, no resort balconies, no stock turquoise lake, no universal orange sunset, no artificial bloom or plastic skin. No logos, captions, subtitles or border. Do not copy people or lettering from scene reference images. Liu Qiyue same graceful face, red-orange warrior dress, black high ponytail with red band and phoenix bow. TOP iconic Yuanchu Mountain setting IMAGE2: enormous paired ancient stone guardian statues flanking steep monumental stairs, angular diagonal stone buttresses, carved upright stele and high bronze-red mountain temple. Clear warmly lit stone, saturated red accents. BOTTOM Yuyang Grotto Heaven IMAGE3: huge weathered rectangular portal frame with distant square stone lantern centered through opening, red maple branches outside and old stone stairway, preserve exact recognizable gateway geometry. Warm daylight, not night. Portraits waist up off center so landmark remains readable. This is a themed montage, not literal episode reunion.",
+    "generated": "28/generated.png",
+    "source_seam_y": 724,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "edit_target": "../soft-heroines-1.0.13/28/generated.png",
+    "scene_references": [
+      "references/cangyuan-yuanchu.jpg",
+      "references/cangyuan-yuyang.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set28_d2.png": "7bdc5a6535574d99703328421753831f68bb39122c557f6895b93bf28812b0eb",
+      "set28_d0.png": "c1251528dae5339b0acb7a7eb991e8f39f01c5dccddd52062f665e1eb19f34de",
+      "preview_set28.jpg": "3b601f888342a5e0585d8bd7b7f8cf1630e989f8170e649dc12e28a6da1a2b3e"
+    }
+  },
+  {
+    "id": 29,
+    "detail": "Xu Xin only, same gentle face, shoulder dark purple-brown hair and futuristic dark jacket. TOP the actual Jiangnan Base City IMAGE2: elevated overlook showing the massive geometric perimeter fortress walls and angular gate enclosing dense rectilinear metropolis, rugged wasteland outside, sunny ivory-gold warm afternoon. BOTTOM actual HR Alliance Mall IMAGE3: unmistakeable very tall tapered golden twisting double-shell tower at center with silver ribbed exterior and exposed gold core, palms and futuristic elevated transit links crossing modern plaza under vivid blue sky. Preserve the tower silhouette, not generic space station or orbital hotel. No flowers or lakes. Character medium waist-up off center so architecture remains visible.",
+    "prompt": "Edit image 1 into a beautiful dual-screen Xu Xin wallpaper. Preserve her soft face, hair and costume. Exactly two equal landscape panels stacked vertically, overall 3:4 portrait. Top: Xu Xin in front of the actual Jiangnan Base City from image 2, its huge angular fortress walls and dense skyline clearly visible. Bottom: Xu Xin at the actual HR Alliance Mall from image 3, preserve the slender twisting silver double-shell tower with golden center and elevated transit tracks. Medium portraits offset to leave landmarks visible. Warm flattering light, vivid natural colors, clear blue sky. No garden or orbital lounge. No text, logos or borders. Keep each face within its own half. These are anime scene-inspired portraits, not episode screenshots.",
+    "generated": "29/generated.png",
+    "source_seam_y": 724,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "edit_target": "../soft-heroines-1.0.13/29/generated.png",
+    "scene_references": [
+      "references/tunshi-city.jpg",
+      "references/tunshi-hr.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set29_d2.png": "a025a6c35dfab78f8308441d7f6d221e1b9d784a436274f447a3568f2b149ec4",
+      "set29_d0.png": "f12098400a37b2d8fc417d2c8bd6a16bf52350ad69aca2f2b2b7918b13c733f7",
+      "preview_set29.jpg": "791b92f3212e1317a2a2c90e9cab874eb9ce514a7b9fa1277f77d024718dd181"
+    }
+  },
+  {
+    "id": 30,
+    "detail": "Fanren heroine themed montage, not a literal episode reunion. TOP same Nangong Wan and Zi Ling in Ningcui Island market IMAGE2: enormous eroded pierced sea-rock columns, rope suspension walkways, densely layered rough wood huts and amber-lit market on black sea-rock ledges overlooking ocean. Recognizable rugged island architecture; dawn amber lamps with turquoise atmosphere and clear bright foreground, not dark muddy. BOTTOM same Yuan Yao and Yan Li inside Xiaohuan Island medicinal garden IMAGE3: massive twisting ancient reddish-leaf tree arching inside vertical rocky hollow, medicinal herb beds, distinctive high stone walls speckled with blue mineral glints, opening of natural warm daylight. Distinct two settings, no generic flowering beach.",
+    "prompt": "Use case: identity-preserve and background replacement. Edit IMAGE 1, the existing two-screen heroine portrait, to replace its generic garden background with the REAL animation setting shown by scene references. Two exactly equal 3:2 landscape panels stacked in a 3:4 portrait canvas, ideally 1920x2560. KEEP the same female identities, soft graceful facial likeness, eye expression, original costumes and hair ornaments from image1. Reframe to medium waist-up composition with subjects taking about 40–50% of panel area, leaving meaningful sharp scene landmarks visible. Keep faces intact within each half; no head crossing middle seam. The scenery is a co-star: faithful architecture silhouette, structures, materials and geography from the scene references, not a generic Chinese palace. Warm readable skin lighting, vibrant rich color and strong tonal separation; keep natural scene atmosphere. No flower garlands, no resort balconies, no stock turquoise lake, no universal orange sunset, no artificial bloom or plastic skin. No logos, captions, subtitles or border. Do not copy people or lettering from scene reference images. Fanren heroine themed montage, not a literal episode reunion. TOP same Nangong Wan and Zi Ling in Ningcui Island market IMAGE2: enormous eroded pierced sea-rock columns, rope suspension walkways, densely layered rough wood huts and amber-lit market on black sea-rock ledges overlooking ocean. Recognizable rugged island architecture; dawn amber lamps with turquoise atmosphere and clear bright foreground, not dark muddy. BOTTOM same Yuan Yao and Yan Li inside Xiaohuan Island medicinal garden IMAGE3: massive twisting ancient reddish-leaf tree arching inside vertical rocky hollow, medicinal herb beds, distinctive high stone walls speckled with blue mineral glints, opening of natural warm daylight. Distinct two settings, no generic flowering beach.",
+    "generated": "30/generated.png",
+    "source_seam_y": 704,
+    "native_size": [
+      1086,
+      1448
+    ],
+    "edit_target": "../soft-heroines-1.0.13/30/generated.png",
+    "scene_references": [
+      "references/fanren-scene-0.jpg",
+      "references/fanren-scene-5.jpg"
+    ],
+    "delivery_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "normalization": "High-quality interpolation; delivery pixel size is not native generated detail",
+    "asset_sha256": {
+      "set30_d2.png": "6f54922c4402363716b4937918380381364b1e6431020f88c4b7994a8f6748f0",
+      "set30_d0.png": "6fbc3a6c6580b1a7fc819d474f6aa6932726e4ff7626459acddea5892800e1a8",
+      "preview_set30.jpg": "0219b9b38c950c6217e7586ed5d3a83b4cf56b513dd315f29f28c9e8ebbec8d9"
+    }
+  }
+]
