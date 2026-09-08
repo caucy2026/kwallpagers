@@ -56,6 +56,8 @@ javac -source 8 -target 8 \
   -d "$BUILD_DIR/service/classes" \
   "$APP_DIR/src/com/kemi/dualwallpaper/DualWallpaperService.java" \
   "$APP_DIR/src/com/kemi/dualwallpaper/WallpaperLayout.java" \
+  "$APP_DIR/src/com/kemi/dualwallpaper/WallpaperRenderer.java" \
+  "$APP_DIR/src/com/kemi/dualwallpaper/VideoFrameLayout.java" \
   "$APP_DIR/src/com/kemi/dualwallpaper/ThemeChangeReceiver.java" \
   "$APP_DIR/src/com/kemi/dualwallpaper/ThemeCatalog.java"
 
@@ -87,6 +89,7 @@ javac -source 8 -target 8 \
   --target-sdk-version 31 \
   --version-code "$APP_VERSION_CODE" \
   --version-name "$APP_VERSION_NAME" \
+  -0 mp4 \
   -A "$APP_DIR/assets" \
   "$BUILD_DIR/resources.zip"
 

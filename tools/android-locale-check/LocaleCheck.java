@@ -22,15 +22,15 @@ public final class LocaleCheck extends Instrumentation {
         int titleId=res.getIdentifier("page_title","string",target.getPackageName());
         int countId=res.getIdentifier("theme_count","string",target.getPackageName());
         int namesId=res.getIdentifier("theme_titles","array",target.getPackageName());
-        String title=res.getString(titleId),count=res.getString(countId,30);
+        String title=res.getString(titleId),count=res.getString(countId,31);
         String[] names=res.getStringArray(namesId);
-        if(names.length!=30 || title.isEmpty() || count.contains("%")) throw new AssertionError(tag);
+        if(names.length!=31 || title.isEmpty() || count.contains("%")) throw new AssertionError(tag);
         if(!tag.equals("en") && title.equals("Choose a dual-screen wallpaper")) throw new AssertionError("Unexpected English fallback: "+tag);
         boolean rtl=tag.equals("ar")||tag.equals("fa")||tag.equals("ur")||tag.equals("he");
         if(rtl && cfg.getLayoutDirection()!=1) throw new AssertionError("RTL missing: "+tag);
         evidence.append(tag).append(": ").append(title).append(" | ").append(count).append("\n");
       }
-      report.putString("stream","PASS 54 locales on Android, count formatting, 30 titles, RTL\n"+evidence);
+      report.putString("stream","PASS 54 locales on Android, count formatting, 31 titles, RTL\n"+evidence);
       finish(-1,report);
     }catch(Throwable error){ report.putString("stream","FAIL "+error);finish(0,report); }
   }

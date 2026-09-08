@@ -6,15 +6,18 @@ import android.app.WallpaperManager;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.HorizontalScrollView;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -67,7 +70,29 @@ public final class SettingsActivity extends Activity {
 
         TextView brand = text("KEMI S1", 11, Color.rgb(110, 110, 115), true);
         brand.setLetterSpacing(0.14f);
-        root.addView(brand);
+        LinearLayout topBar = new LinearLayout(this);
+        topBar.setGravity(Gravity.CENTER_VERTICAL);
+        topBar.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
+        Button exit = new Button(this);
+        exit.setText(localized("exit_button"));
+        exit.setAllCaps(false);
+        exit.setTextSize(14);
+        exit.setTextColor(Color.rgb(0, 113, 227));
+        exit.setMinWidth(dp(88));
+        exit.setMinimumWidth(dp(88));
+        exit.setMinHeight(dp(48));
+        exit.setMinimumHeight(dp(48));
+        exit.setPadding(dp(18), dp(8), dp(18), dp(8));
+        exit.setBackground(new RippleDrawable(ColorStateList.valueOf(0x220071E3),
+                roundRect(Color.rgb(232, 243, 255), 14, 1, Color.rgb(204, 224, 245)), null));
+        exit.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View view) {
+                // Close only this task; Android continues hosting the separate wallpaper package.
+                finishAndRemoveTask();
+            }
+        });
+        topBar.addView(exit, new LinearLayout.LayoutParams(-2, -2));
+        root.addView(topBar);
         TextView title = text(localized("page_title"), 34, Color.rgb(29, 29, 31), true);
         title.setPadding(0, dp(8), 0, dp(5));
         root.addView(title);

@@ -11,7 +11,7 @@ KEMI S1 的 Launcher 在后台任务列表清理应用时，会对任务所属�
 ```text
 com.kemi.dualwallpaper
   SettingsActivity
-  30 张 360×480 轻量预览
+  31 张 360×480 轻量预览
   可显示在最近任务，可被用户正常清理
           │
           │ 平台签名权限 + 显式广播
@@ -19,7 +19,8 @@ com.kemi.dualwallpaper
 com.kemi.dualwallpaper.service
   ThemeChangeReceiver
   DualWallpaperService
-  60 张 1920×1280 高清 D2/D0 素材
+  62 张 1920×1280 高清 D2/D0 素材（含视频兜底图）
+  1 条完整 H.265 视频，同帧拆分到两个显示器
   无 Launcher 入口，由 Android WallpaperManager 托管
 ```
 
@@ -43,12 +44,12 @@ com.kemi.dualwallpaper.service
 渲染引擎依据每个 Wallpaper Surface 的实时宽高独立布局：
 
 - 横屏：原始 1920×1280 素材等比居中显示。
-- 竖屏：不创建旋转后的第二份 Bitmap，而是在 Canvas 上按 Display 旋转方向旋转 ±90°，再按 1280×1920 等比适配。
+- 竖屏：不创建旋转后的第二份 Bitmap，而是在 OpenGL 中按 Display 旋转方向旋转 ±90°，再按 1280×1920 等比适配。
 - 非标准比例：使用完整显示策略，保留全部画面，不拉伸、不裁掉主体，剩余区域使用黑色背景。
 
 系统旋转会触发 `onSurfaceChanged()`，两个 Display Engine 分别重绘，因此上下屏可以处于不同方向。
 
-静态壁纸绘制后立即释放解码 Bitmap；没有动画、轮询、网络访问或定时任务。
+静态主题通过 OpenGL 绘制后立即释放解码 Bitmap 和纹理，不进行定时重绘。视频主题使用 MediaPlayer → SurfaceTexture → OpenGL，所有显示器共用一个完整视频解码器、SurfaceTexture、OpenGL 上下文和渲染线程。每次只获取一次新帧，再把同一纹理的上下半幅绘制到 D2/D0，并设置相同的计划显示时间。不存在独立播放进度或周期性 seek。最后一个视频显示器不可见、销毁或切换静态主题后释放播放器。所有素材离线且无音轨，播放器音量同时设为零。
 
 ## 安全边界
 
