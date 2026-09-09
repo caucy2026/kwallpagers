@@ -30,8 +30,8 @@ export ANDROID_SDK_ROOT=/path/to/android-sdk
 首次运行会在忽略提交的 `build/local-signing/` 下生成调试密钥。输出：
 
 ```text
-release/双屏壁纸-v1.0.15-local.apk
-release/双屏壁纸服务-v1.0.15-local.apk
+release/双屏壁纸-v1.0.19-local.apk
+release/双屏壁纸服务-v1.0.19-local.apk
 ```
 
 本地 APK 用于编译和静态检查。KEMI 真机要求平台证书，因为两个包都声明了 `android.uid.system`；调试签名 APK 不能覆盖或安装到正式设备。
@@ -60,8 +60,8 @@ KEMI_WALLPAPER_KEY_PASSWORD
 正式输出：
 
 ```text
-release/双屏壁纸-v1.0.15-release.apk
-release/双屏壁纸服务-v1.0.15-release.apk
+release/双屏壁纸-v1.0.19-release.apk
+release/双屏壁纸服务-v1.0.19-release.apk
 ```
 
 构建结束会分别执行 `apksigner verify`。任何一个 APK 编译、对齐、签名或验签失败，脚本都会立即退出。
@@ -71,7 +71,7 @@ release/双屏壁纸服务-v1.0.15-release.apk
 界面 APP 与服务 APK 必须始终同版本。发布前只修改仓库根目录的唯一版本文件：
 
 ```text
-KEMI_VERSION_NAME=1.0.15
+KEMI_VERSION_NAME=1.0.19
 KEMI_VERSION_CODE=10015
 ```
 
@@ -81,7 +81,7 @@ KEMI_VERSION_CODE=10015
 
 - `1.0.0` → `10000`
 - `1.0.1` → `10001`
-- `1.0.15` → `10015`
+- `1.0.19` → `10015`
 - `1.1.0` → `10100`
 - `2.0.0` → `20000`
 

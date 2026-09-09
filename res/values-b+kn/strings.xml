@@ -40,6 +40,7 @@
         <item>Swallowed Star · Xu Xin</item>
         <item>Nangong Wan, Zi Ling, Yuan Yao, Yan Li</item>
         <item>Warm Portrait · Video</item>
+        <item>ಬೆಳ್ಳಿ ಆಭರಣಗಳು · ವೀಡಿಯೊ</item>
     </string-array>
     <string-array name="theme_stories">
         <item>Silicon Horizon</item>
@@ -73,6 +74,7 @@
         <item>Swallowed Star · Xu Xin</item>
         <item>Nangong Wan, Zi Ling, Yuan Yao, Yan Li</item>
         <item>A portrait in warm light, looping silently</item>
+        <item>ಎರಡೂ ಪರದೆಗಳಲ್ಲಿ ಧ್ವನಿಯಿಲ್ಲದ ಪುನರಾವರ್ತನೆ</item>
     </string-array>
     <string name="exit_button">ನಿರ್ಗಮಿಸಿ</string>
 </resources>

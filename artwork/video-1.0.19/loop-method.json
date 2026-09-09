@@ -1,0 +1,10 @@
+{
+  "source_end_frame_exclusive": 819,
+  "removed_source_fade_start_seconds": 27.3,
+  "crossfade_frames": 24,
+  "first_source_frame": 24,
+  "last_resolves_to_source_frame": 23,
+  "expected_frames": 795,
+  "fps": 30,
+  "expected_duration": 26.5
+}

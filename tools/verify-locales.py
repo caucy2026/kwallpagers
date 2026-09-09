@@ -13,8 +13,8 @@ for locale in locales:
     assert re.findall(r'%[^ ]*',strings['theme_count'])==['%1$d'],locale
     for name in ['theme_titles','theme_stories']:
         items=xml.find("string-array[@name='%s']"%name).findall('item')
-        assert len(items)==31 and all(x.text for x in items),(locale,name)
+        assert len(items)==32 and all(x.text for x in items),(locale,name)
     if locale['tag'] not in ['en','zh-Hans','zh-Hant']:
         assert strings['page_subtitle'] != reference.find("string[@name='page_subtitle']").text,locale
 assert 'TITLES[' not in (root/'src/com/kemi/dualwallpaper/SettingsActivity.java').read_text()
-print('PASS: 54 complete UI locales, 31 titles per locale, count placeholders intact')
+print('PASS: 54 complete UI locales, 32 titles per locale, count placeholders intact')

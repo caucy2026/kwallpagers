@@ -1,0 +1,28 @@
+{
+  "frames": 879,
+  "fps": 30,
+  "source": [
+    1080,
+    1920
+  ],
+  "ai_scale": 4,
+  "model": "realesr-general-x4v3",
+  "delivery": [
+    1920,
+    2560
+  ],
+  "encoded": [
+    2560,
+    1920
+  ],
+  "audio": false,
+  "composition": "full source at 1440x2560 centered; 240px source-blurred side fill",
+  "seconds": 2042.6495599746704,
+  "final_composition": "Source-equivalent center crop x=0,y=240,w=1080,h=1440; aspect-preserving 1920x2560, no side fill",
+  "final_encoding": "Reframed AI-enhanced v1.0.16 intermediate; H.265 Main CRF18, 30fps, no audio, clockwise storage 2560x1920",
+  "rejected_intermediate": "1.0.16 side fill rejected by user; not accepted as full-screen",
+  "final_frames": 795,
+  "final_duration": 26.5,
+  "final_fps": 30,
+  "black_intervals_detected": 0
+}

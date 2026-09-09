@@ -51,7 +51,7 @@ final class WallpaperRenderer {
         int width,height,rotation,theme;
         boolean visible,destroyed;
         Target(Surface output,int displayId) { this.output=output; this.displayId=displayId; }
-        boolean videoVisible() { return visible && theme==ThemeCatalog.VIDEO_THEME && !destroyed; }
+        boolean videoVisible() { return visible && ThemeCatalog.isVideo(theme) && !destroyed; }
         String poster() { return "set"+theme+(displayId==2?"_d2":"_d0")+".png"; }
     }
 
@@ -64,7 +64,7 @@ final class WallpaperRenderer {
         EGLSurface offscreen = EGL14.EGL_NO_SURFACE;
         EGLConfig config;
         boolean initialized,hasFrame;
-        int imageProgram,videoProgram,videoTexture;
+        int imageProgram,videoProgram,videoTexture,playingTheme;
         long frameId;
         MediaPlayer player;
         SurfaceTexture decoderTexture;
@@ -89,7 +89,7 @@ final class WallpaperRenderer {
                     t.window=EGL14.eglCreateWindowSurface(display,config,t.output,new int[]{EGL14.EGL_NONE},0);
                     if(t.window==EGL14.EGL_NO_SURFACE) throw new IllegalStateException("eglCreateWindowSurface");
                 }
-                if(t.videoVisible() && hasFrame) drawVideo(t,System.nanoTime()+33_333_333L);
+                if(t.videoVisible() && t.theme==playingTheme && hasFrame) drawVideo(t,System.nanoTime()+33_333_333L);
                 else drawPoster(t);
                 reconcileVideo();
             } catch(Exception e) { Log.e(TAG,"Configure D"+t.displayId,e); }
@@ -128,15 +128,17 @@ final class WallpaperRenderer {
             }
         }
         void reconcileVideo() {
-            boolean wanted=false;
-            for(Target t:targets) if(t.videoVisible() && t.window!=EGL14.EGL_NO_SURFACE) wanted=true;
-            if(!wanted) stopVideo();
-            else if(player==null) {
-                try { startVideo(); }
+            int wanted=0;
+            for(Target t:targets) if(t.videoVisible() && t.window!=EGL14.EGL_NO_SURFACE) wanted=t.theme;
+            if(wanted==0) stopVideo();
+            else if(player==null || playingTheme!=wanted) {
+                stopVideo();
+                try { startVideo(wanted); }
                 catch(Exception e) { Log.e(TAG,"Shared decoder setup failed",e); stopVideo(); }
             }
         }
-        void startVideo() throws Exception {
+        void startVideo(int theme) throws Exception {
+            playingTheme=theme;
             makeCurrent(offscreen);
             videoTexture=texture(GLES11Ext.GL_TEXTURE_EXTERNAL_OES);
             decoderTexture=new SurfaceTexture(videoTexture);
@@ -152,22 +154,22 @@ final class WallpaperRenderer {
                     long timestamp=st.getTimestamp();
                     long presentAt=System.nanoTime()+33_333_333L;
                     StringBuilder rendered=new StringBuilder();
-                    for(Target t:targets) if(t.videoVisible()) {
+                    for(Target t:targets) if(t.videoVisible() && t.theme==playingTheme) {
                         drawVideo(t,presentAt); rendered.append('D').append(t.displayId).append(' ');
                     }
-                    if(frameId%60==1) Log.i(TAG,"Shared frame="+frameId+" pts="+timestamp+" targets="+rendered);
+                    if(frameId%60==1) Log.i(TAG,"Shared theme="+playingTheme+" frame="+frameId+" pts="+timestamp+" targets="+rendered);
                 } catch(Exception e) { Log.e(TAG,"Shared frame failed",e); }
             },handler);
             decoderSurface=new Surface(decoderTexture);
             MediaPlayer mp=new MediaPlayer(); player=mp;
             mp.setVolume(0,0); mp.setLooping(true); mp.setSurface(decoderSurface);
-            try(AssetFileDescriptor fd=assets.openFd("set31_video.mp4")) {
+            try(AssetFileDescriptor fd=assets.openFd("set"+theme+"_video.mp4")) {
                 mp.setDataSource(fd.getFileDescriptor(),fd.getStartOffset(),fd.getLength());
             }
             mp.setOnPreparedListener(p -> {
                 if(player!=p) return;
                 p.start();
-                Log.i(TAG,"Single decoder playing "+p.getVideoWidth()+"x"+p.getVideoHeight()+" duration="+p.getDuration());
+                Log.i(TAG,"Single decoder theme="+theme+" playing "+p.getVideoWidth()+"x"+p.getVideoHeight()+" duration="+p.getDuration());
             });
             mp.setOnErrorListener((p,what,extra) -> {
                 Log.e(TAG,"Shared decoder error "+what+"/"+extra);
@@ -184,7 +186,7 @@ final class WallpaperRenderer {
             if(decoderSurface!=null) { decoderSurface.release(); decoderSurface=null; }
             if(decoderTexture!=null) { decoderTexture.setOnFrameAvailableListener(null); decoderTexture.release(); decoderTexture=null; }
             if(videoTexture!=0) { GLES20.glDeleteTextures(1,new int[]{videoTexture},0); videoTexture=0; }
-            hasFrame=false;
+            hasFrame=false; playingTheme=0;
         }
         void drawVideo(Target t,long presentAt) {
             draw(t,videoProgram,GLES11Ext.GL_TEXTURE_EXTERNAL_OES,videoTexture,textureMatrix,

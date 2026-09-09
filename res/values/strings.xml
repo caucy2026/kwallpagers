@@ -40,6 +40,7 @@
         <item>Swallowed Star · Xu Xin</item>
         <item>Nangong Wan, Zi Ling, Yuan Yao, Yan Li</item>
         <item>Warm Portrait · Video</item>
+        <item>Silver Adornments · Video</item>
     </string-array>
     <string-array name="theme_stories">
         <item>From silicon order to new horizons</item>
@@ -73,6 +74,7 @@
         <item>Xu Xin at Pinghai and among the stars</item>
         <item>Upper: Nangong Wan and Zi Ling. Lower: Yuan Yao and Yan Li.</item>
         <item>A portrait in warm light, looping silently</item>
+        <item>A silent loop across both screens</item>
     </string-array>
     <string name="exit_button">Exit</string>
 </resources>

@@ -1,0 +1,80 @@
+{
+  "version": "1.0.19",
+  "device": "192.168.3.63:5555",
+  "install": {
+    "device": "192.168.3.63:5555",
+    "version": "1.0.19",
+    "packages": [
+      {
+        "package": "service",
+        "file": "双屏壁纸服务-v1.0.19-official.apk",
+        "bytes": 252234917,
+        "sha256": "b5d184a7bf94dddd92a990ad52e9acba3fece621ec6050e69713663c1239a763",
+        "install": "Success"
+      },
+      {
+        "package": "ui",
+        "file": "双屏壁纸-v1.0.19-official.apk",
+        "bytes": 2841583,
+        "sha256": "89101e2329afa966dd99ebe06706d7a266539149c8a45e91613a2e16bca7d750",
+        "install": "Success"
+      }
+    ]
+  },
+  "packages": [
+    {
+      "name": "双屏壁纸服务-v1.0.19-official.apk",
+      "sha256": "b5d184a7bf94dddd92a990ad52e9acba3fece621ec6050e69713663c1239a763",
+      "bytes": 252234917
+    },
+    {
+      "name": "双屏壁纸-v1.0.19-official.apk",
+      "sha256": "89101e2329afa966dd99ebe06706d7a266539149c8a45e91613a2e16bca7d750",
+      "bytes": 2841583
+    }
+  ],
+  "media": {
+    "frames": 795,
+    "fps": 30,
+    "seconds": 26.5,
+    "codec": "HEVC Main hvc1 yuv420p",
+    "encoded_size": [
+      2560,
+      1920
+    ],
+    "master_size": [
+      1920,
+      2560
+    ],
+    "panel_size": [
+      1920,
+      1280
+    ],
+    "audio_tracks": 0,
+    "black_intervals": 0,
+    "full_decode": "passed"
+  },
+  "seam": {
+    "loop_seam_mean_absolute_rgb_delta": 2.703342013888889,
+    "original_adjacent_frame_delta": 2.6424424913194446,
+    "end_matches_source_frame_23_delta": 0.3063693576388889,
+    "start_matches_source_frame_24_delta": 0.16734483506944445
+  },
+  "unchanged": "all theme 1-31 assets byte-identical to 1.0.15; default03; 54 locales",
+  "device_checks": {
+    "fullscreen": "D0 and D2 screenshots visually inspected: video extends to four edges; normal launcher overlays remain",
+    "same_frame_first": "09-09 09:29:15.561  9942  9971 I KemiWallpaperVideo: Shared theme=32 frame=7141 pts=584402056903 targets=D2 D0 ",
+    "same_frame_last": "09-09 09:30:09.714  9942  9971 I KemiWallpaperVideo: Shared theme=32 frame=8701 pts=638555230179 targets=D2 D0 ",
+    "same_frame_samples": 27,
+    "renderer_errors_in_retained_log": 0,
+    "cleanup": "UI force-stopped; same renderer PID9942 continued from frame6181 to8701",
+    "rotation": "D0 all four dimensions/screenshots checked; D2 landscape checked. D2 portrait request stayed landscape, not marked passed. Original D0 lock0/default and D2 free/default restored. Portrait uses existing whole-image rotation, not upright recomposition.",
+    "switching": "31 -> 29 -> 32 passed in1.0.17; unchanged renderer in1.0.19; selected32",
+    "cpu_percent_one_core_snapshot": 25.9,
+    "pss_kb_snapshot": 31097,
+    "rss_kb_snapshot": 153424,
+    "gpu_utilization": "unavailable; graphics=0 is not zero GPU utilization",
+    "long_soak": "not performed"
+  },
+  "cloud": "not uploaded; previous specific repository/payload approval pending"
+}

@@ -13,11 +13,12 @@ export ANDROID_SDK_ROOT=/path/to/android-sdk
 
 本地构建会自动生成仅供编译验证的调试密钥，一次输出两个同版本 APK。KEMI 真机使用 `android.uid.system`，安装到真机必须改用内部平台签名执行 `build-release.sh`，不能使用本地调试签名。
 
-当前交付版本：**1.0.15 (10015)**。主题 22–30 按原始角色参考重新设计动作、远近景和人物关系，修正模板式重复。
+当前交付版本：**1.0.19 (10019)**。新增第 32 套 AI 增强双屏动态壁纸，保留此前全部主题。
 
 详细说明：
 
 - [改动记录](CHANGELOG.md)
+- [1.0.19 新增动态壁纸](docs/RELEASE-1.0.19.md)
 - [1.0.15 人物与构图修订](docs/RELEASE-1.0.15.md)
 - [角色动作重构预览](artwork/distinct-heroines-1.0.15/index.html)
 - [1.0.14 经典场景与验证](docs/RELEASE-1.0.14.md)
@@ -46,10 +47,10 @@ export ANDROID_SDK_ROOT=/path/to/android-sdk
 - D2 使用 `setN_d2.png`，D0 使用 `setN_d0.png`，保留无损画质。
 - 每张素材均为 1920×1280，点对点居中绘制。
 - 横屏按原始方向等比完整显示；竖屏自动按系统旋转方向转为 1280×1920 并等比适配，不拉伸、不裁切主体。
-- 前 30 套保持静态渲染；第 31 套为 AI 超分辨率视频，H.265、30fps、无音轨。两屏各 1920×1280，使用同一解码器的同一帧纹理，隐藏时释放播放器；没有网络权限。
+- 前 30 套保持静态渲染；第 31、32 套为 AI 超分辨率视频，H.265、30fps、无音轨。两屏各 1920×1280，使用同一解码器的同一帧纹理，隐藏时释放播放器；没有网络权限。
 - 静态 PNG 以 RGB_565 临时解码，通过 OpenGL 绘制后释放 Bitmap 和纹理。静态、视频共用同一个 Surface 渲染方式，避免切换时生产者冲突。
-- 壁纸设置页采用浅色产品化设计，以横向滑动卡片查看 31 套真实双屏预览。
-- 选择页只解码 31 张 360×480 专用预览图，不再在首启主线程解码、合成 62 张全尺寸 PNG。
+- 壁纸设置页采用浅色产品化设计，以横向滑动卡片查看 32 套真实双屏预览。
+- 选择页只解码 32 张 360×480 专用预览图，不再在首启主线程解码、合成 64 张全尺寸 PNG。
 - 设置界面与壁纸渲染拆分为两个独立 APK 包：界面 APP 可正常出现在后台列表并被清理，隐藏的壁纸服务包继续由 Android 壁纸系统托管。
 - 两个 APK 使用系统签名权限传递主题，不开放普通应用调用，也不需要写入 `/system`。
 - Android 系统动态壁纸列表显示专属双屏缩略图，并通过系统“设置…”入口进入主题选择页。
@@ -99,18 +100,18 @@ export KEMI_WALLPAPER_KEY_PASSWORD='***'
 ./build-release.sh
 ```
 
-两个 APK 从 `version.properties` 读取同一版本，构建脚本不会分别维护版本号。任何代码、资源或文档对应的发布内容更新，都必须先升级该文件。当前正式版本统一为 `1.0.15 (10015)`。
+两个 APK 从 `version.properties` 读取同一版本，构建脚本不会分别维护版本号。任何代码、资源或文档对应的发布内容更新，都必须先升级该文件。当前正式版本统一为 `1.0.19 (10019)`。
 
 产物位于：
 
-- `release/双屏壁纸-v1.0.15-release.apk`：主题选择 APP。
-- `release/双屏壁纸服务-v1.0.15-release.apk`：独立壁纸服务。
+- `release/双屏壁纸-v1.0.19-release.apk`：主题选择 APP。
+- `release/双屏壁纸服务-v1.0.19-release.apk`：独立壁纸服务。
 
 ## 安装与打开
 
 ```bash
-adb install -r --no-streaming release/双屏壁纸服务-v1.0.15-release.apk
-adb install -r --no-streaming release/双屏壁纸-v1.0.15-release.apk
+adb install -r --no-streaming release/双屏壁纸服务-v1.0.19-release.apk
+adb install -r --no-streaming release/双屏壁纸-v1.0.19-release.apk
 ```
 
 也可以使用：

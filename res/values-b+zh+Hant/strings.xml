@@ -40,6 +40,7 @@
         <item>吞噬星空·徐欣</item>
         <item>南宮婉、紫靈、元瑤、妍麗</item>
         <item>暖光人像 · 動態壁紙</item>
+        <item>銀飾人像 · 動態壁紙</item>
     </string-array>
     <string-array name="theme_stories">
         <item>從矽基秩序，走向智慧遠方</item>
@@ -73,6 +74,7 @@
         <item>徐欣，平海公司與星際旅途</item>
         <item>上螢幕南宮婉與紫靈，下螢幕元瑤與妍麗</item>
         <item>暖光中的人像，无声循环</item>
+        <item>柔光人像，雙屏無聲循環</item>
     </string-array>
     <string name="exit_button">退出</string>
 </resources>
