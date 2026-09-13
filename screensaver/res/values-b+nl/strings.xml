@@ -11,5 +11,6 @@
   <string name="description">Herhaling zonder geluid. Raak een scherm aan om af te sluiten.</string>
   <string name="silver_title">Zilveren sieraden</string>
   <string name="exit_button">Afsluiten</string>
-  <string name="playlist_rule">Elke start kiest willekeurig A of B en wisselt daarna A ↔ B af.</string>
+  <string name="playlist_rule">Elke start kiest willekeurig A, B of C en herhaalt die video tot het afsluiten.</string>
+  <string name="spring_title">Lentedans</string>
 </resources>

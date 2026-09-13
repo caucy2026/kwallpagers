@@ -11,5 +11,6 @@
   <string name="description">Repetare fără sunet. Atinge oricare ecran pentru a ieși.</string>
   <string name="silver_title">Podoabe de argint</string>
   <string name="exit_button">Ieșire</string>
-  <string name="playlist_rule">Fiecare pornire alege aleatoriu A sau B, apoi alternează A ↔ B.</string>
+  <string name="playlist_rule">Fiecare pornire alege aleatoriu A, B sau C și repetă acel videoclip până la ieșire.</string>
+  <string name="spring_title">Dans de primăvară</string>
 </resources>

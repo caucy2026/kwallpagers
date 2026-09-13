@@ -11,5 +11,6 @@
   <string name="description">بغیر آواز دہرائیں۔ نکلنے کے لیے کسی بھی اسکرین کو چھوئیں۔</string>
   <string name="silver_title">چاندی کے زیورات</string>
   <string name="exit_button">باہر نکلیں</string>
-  <string name="playlist_rule">ہر بار A یا B سے بے ترتیب آغاز، پھر A ↔ B باری باری چلتے ہیں۔</string>
+  <string name="playlist_rule">ہر بار A، B یا C بے ترتیب منتخب ہوتا ہے اور باہر نکلنے تک وہی چلتا رہتا ہے۔</string>
+  <string name="spring_title">بہار کا رقص</string>
 </resources>

@@ -26,10 +26,11 @@ for label,package,kind in [('双屏动态屏保','com.kemi.dualscreensaver','ui'
             if base.endswith('.mp4'): assert info.compress_type==zipfile.ZIP_STORED
         assert ('assets/silver_video.mp4' in z.namelist())==(kind=='service')
         assert z.read('assets/ready_1')==b'1'
-        has_douyin=(p/'assets/douyin_video.mp4').is_file()
-        assert ('assets/ready_2' in z.namelist())==has_douyin
-        assert ('assets/preview_douyin.jpg' in z.namelist())==(has_douyin and kind=='ui')
-        assert ('assets/douyin_video.mp4' in z.namelist())==(has_douyin and kind=='service')
+        for id,stem in [(2,'douyin'),(3,'spring')]:
+            present=(p/'assets'/f'{stem}_video.mp4').is_file()
+            assert (f'assets/ready_{id}' in z.namelist())==present
+            assert (f'assets/preview_{stem}.jpg' in z.namelist())==(present and kind=='ui')
+            assert (f'assets/{stem}_video.mp4' in z.namelist())==(present and kind=='service')
     reports.append({'apk':str(apk),'package':package,'version':name,'code':int(version['SCREENSAVER_VERSION_CODE']),'bytes':apk.stat().st_size,'sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'certificate_sha256':expected if signed else None})
 (p/'release'/f'build-{suffix}.json').write_text(json.dumps(reports,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(reports,ensure_ascii=False,indent=2))

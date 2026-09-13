@@ -95,7 +95,7 @@ final class ScreensaverRenderer {
         static final String VIDEO_FRAGMENT="#extension GL_OES_EGL_image_external : require\nprecision mediump float; varying vec2 vTex; uniform samplerExternalOES uTexture; void main(){gl_FragColor=texture2D(uTexture,vTex);}";
 
         int selected=1;
-        long loggedItem=-1;
+        long loggedLoop=-1;
         Hub(AssetManager assets) {
             this.assets=assets;
             thread=new HandlerThread("ScreensaverSharedFrame"); thread.start();
@@ -119,7 +119,7 @@ final class ScreensaverRenderer {
         void beginSession(long session) {
             if(initialized) makeCurrent(offscreen);
             stopVideo(); sequence.start(session); selected=sequence.current();
-            Log.i(TAG,"Playlist session="+sequence.session()+" first="+selected+" order="+selected+" "+(3-selected));
+            Log.i(TAG,"Playlist session="+sequence.session()+" selected="+selected+" candidates=3");
             for(Target t:targets) t.theme=selected;
         }
         void shutdown() {
@@ -186,33 +186,17 @@ final class ScreensaverRenderer {
             decoderTexture.setOnFrameAvailableListener(st -> acquireAndRender(st),handler);
             decoderSurface=new Surface(decoderTexture);
             MediaPlayer mp=new MediaPlayer(); player=mp;
-            mp.setVolume(0,0); mp.setLooping(false); mp.setSurface(decoderSurface);
+            mp.setVolume(0,0); mp.setLooping(true); mp.setSurface(decoderSurface);
             try(AssetFileDescriptor fd=assets.openFd(ScreensaverCatalog.stem(theme)+"_video.mp4")) {
                 mp.setDataSource(fd.getFileDescriptor(),fd.getStartOffset(),fd.getLength());
             }
-            final long session=sequence.session(), item=sequence.item();
+            final long session=sequence.session();
             mp.setOnPreparedListener(p -> {
-                if(player!=p || !sequence.matches(session,item)) return;
+                if(player!=p || !sequence.matches(session)) return;
+                sequence.duration(p.getDuration()*1_000_000L);
                 p.start();
-                Log.i(TAG,"Single decoder session="+session+" item="+item+" content="+theme+" playing "+p.getVideoWidth()+"x"+p.getVideoHeight()+" duration="+p.getDuration());
+                Log.i(TAG,"Single decoder session="+session+" content="+theme+" nativeLoop=true playing "+p.getVideoWidth()+"x"+p.getVideoHeight()+" duration="+p.getDuration());
             });
-            mp.setOnCompletionListener(p -> handler.post(() -> {
-                if(player!=p || !sequence.matches(session,item)) return;
-                try {
-                    // Latch any final queued buffer before releasing this decoder.
-                    acquireAndRender(decoderTexture);
-                    long durationNs=p.getDuration()*1_000_000L;
-                    if(!sequence.completed(session,item,durationNs)) return;
-                    int next=sequence.current();
-                    Log.i(TAG,"Completed session="+session+" item="+item+" content="+theme+" next="+next+" lastFrame="+sequence.frame());
-                    makeCurrent(offscreen); stopVideo();
-                    selected=next;
-                    for(Target t:targets) t.theme=next;
-                    // Do not clear either window while preparing the next item:
-                    // both retain the last fully rendered frame until a new frame is ready.
-                    reconcileVideo();
-                } catch(Exception e) { Log.e(TAG,"Playlist advance failed",e); stopVideo(); }
-            }));
             mp.setOnErrorListener((p,what,extra) -> {
                 Log.e(TAG,"Shared decoder error "+what+"/"+extra);
                 handler.post(() -> {
@@ -236,10 +220,10 @@ final class ScreensaverRenderer {
                 for(Target t:targets) if(t.videoVisible() && t.theme==frame.content) {
                     drawVideo(t,presentAt); rendered.append('D').append(t.displayId).append(' ');
                 }
-                if(frame.number%60==1 || frame.item!=loggedItem) {
-                    loggedItem=frame.item;
+                if(frame.number%60==1 || frame.loop!=loggedLoop) {
+                    loggedLoop=frame.loop;
                     Log.i(TAG,
-                    "Shared session="+frame.session+" item="+frame.item+" content="+frame.content
+                    "Shared session="+frame.session+" loop="+frame.loop+" content="+frame.content
                     +" frame="+frame.number+" pts="+frame.pts+" timeline="+frame.timeline+" targets="+rendered);
                 }
             } catch(Exception e) { Log.e(TAG,"Shared frame failed",e); }

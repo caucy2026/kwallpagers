@@ -11,5 +11,6 @@
   <string name="description">تكرار بلا صوت. المس أي شاشة للخروج.</string>
   <string name="silver_title">حُلي فضية</string>
   <string name="exit_button">خروج</string>
-  <string name="playlist_rule">يبدأ كل تشغيل عشوائيًا بـ A أو B، ثم يتناوب A ↔ B.</string>
+  <string name="playlist_rule">يختار كل تشغيل A أو B أو C عشوائيًا ويكرر الفيديو المختار حتى الخروج.</string>
+  <string name="spring_title">رقصة الربيع</string>
 </resources>

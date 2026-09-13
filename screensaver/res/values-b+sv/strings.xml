@@ -11,5 +11,6 @@
   <string name="description">Tyst upprepning. Tryck på valfri skärm för att avsluta.</string>
   <string name="silver_title">Silversmycken</string>
   <string name="exit_button">Avsluta</string>
-  <string name="playlist_rule">Varje start väljer slumpmässigt A eller B och växlar sedan A ↔ B.</string>
+  <string name="playlist_rule">Varje start väljer slumpmässigt A, B eller C och upprepar videon tills du avslutar.</string>
+  <string name="spring_title">Vårdans</string>
 </resources>

@@ -11,5 +11,6 @@
   <string name="description">Rudia bila sauti. Gusa skrini yoyote ili kutoka.</string>
   <string name="silver_title">Mapambo ya fedha</string>
   <string name="exit_button">Toka</string>
-  <string name="playlist_rule">Kila mwanzo huchagua A au B kwa nasibu, kisha hubadilishana A ↔ B.</string>
+  <string name="playlist_rule">Kila mwanzo huchagua A, B au C kwa nasibu na kurudia video hiyo hadi utoke.</string>
+  <string name="spring_title">Ngoma ya masika</string>
 </resources>

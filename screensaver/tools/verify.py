@@ -11,7 +11,7 @@ for locale in locales:
     assert set(strings)==reference,locale
 assert len(locales)==54
 missing=[]
-for stem in ('silver','douyin'):
+for stem in ('silver','douyin','spring'):
     paths=[p/'assets'/name for name in (f'{stem}_video.mp4',f'{stem}_d2.png',f'{stem}_d0.png',f'preview_{stem}.jpg')]
     present=[x.is_file() for x in paths]
     if not any(present): missing.append(stem); continue

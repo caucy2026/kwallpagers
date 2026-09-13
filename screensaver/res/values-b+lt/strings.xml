@@ -11,5 +11,6 @@
   <string name="description">Kartojimas be garso. Palieskite bet kurį ekraną, kad išeitumėte.</string>
   <string name="silver_title">Sidabriniai papuošalai</string>
   <string name="exit_button">Išeiti</string>
-  <string name="playlist_rule">Pradžioje atsitiktinai pasirenkamas A arba B, tada jie kaitaliojami A ↔ B.</string>
+  <string name="playlist_rule">Pradžioje atsitiktinai pasirenkamas A, B arba C ir kartojamas iki išėjimo.</string>
+  <string name="spring_title">Pavasario šokis</string>
 </resources>

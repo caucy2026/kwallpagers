@@ -11,5 +11,6 @@
   <string name="description">Ripetizione senza audio. Tocca uno schermo per uscire.</string>
   <string name="silver_title">Ornamenti d’argento</string>
   <string name="exit_button">Esci</string>
-  <string name="playlist_rule">Ogni avvio sceglie A o B a caso, poi alterna A ↔ B.</string>
+  <string name="playlist_rule">Ogni avvio sceglie A, B o C a caso e ripete quel video fino all’uscita.</string>
+  <string name="spring_title">Danza di primavera</string>
 </resources>

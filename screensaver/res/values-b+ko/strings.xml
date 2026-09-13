@@ -11,5 +11,6 @@
   <string name="description">무음 반복 재생. 어느 화면이든 터치하면 종료됩니다.</string>
   <string name="silver_title">은빛 장신구</string>
   <string name="exit_button">종료</string>
-  <string name="playlist_rule">시작할 때 A 또는 B를 무작위로 선택한 뒤 A ↔ B를 번갈아 재생합니다.</string>
+  <string name="playlist_rule">시작할 때 A, B, C 중 하나를 무작위로 골라 종료할 때까지 반복합니다.</string>
+  <string name="spring_title">봄의 춤</string>
 </resources>

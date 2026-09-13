@@ -4,26 +4,21 @@ import re,sys,json
 from pathlib import Path
 sessions={};exits={};released=set();cleaned=set();observed=set()
 for line in Path(sys.argv[1]).read_text(errors='replace').splitlines():
-    m=re.search(r'Playlist session=(\d+) first=([12]) order=([12]) ([12])',line)
+    m=re.search(r'Playlist session=(\d+) selected=([123]) candidates=3',line)
     if m:
-        session,first,a,b=map(int,m.groups());assert first==a and b==3-a
+        session,first=map(int,m.groups())
         assert session not in sessions,'Capture must contain one service process lifetime'
-        sessions[session]={'first':first,'completions':0,'frames':0,'lastFrame':0,'lastTimeline':-1};observed.add(first)
-    m=re.search(r'Shared session=(\d+) item=(\d+) content=([12]) frame=(\d+) pts=(-?\d+) timeline=(\d+) targets=(.*)',line)
+        sessions[session]={'first':first,'maxLoop':0,'frames':0,'lastFrame':0,'lastTimeline':-1};observed.add(first)
+    m=re.search(r'Shared session=(\d+) loop=(\d+) content=([123]) frame=(\d+) pts=(-?\d+) timeline=(\d+) targets=(.*)',line)
     if m:
         session,item,content,frame,pts,timeline=map(int,m.groups()[:6]);targets=m.group(7).split()
         assert targets==['D2','D0'],'A rendered frame did not reach both panels'
         assert session not in released,'Frame rendered after session release'
         info=sessions[session]
-        assert content==(info['first'] if item%2==0 else 3-info['first'])
+        assert content==info['first'],'Content changed within a session'
         assert frame>info['lastFrame'] and timeline>=info['lastTimeline']
-        info.update(frames=info['frames']+1,lastFrame=frame,lastTimeline=timeline)
-    m=re.search(r'Completed session=(\d+) item=(\d+) content=([12]) next=([12])',line)
-    if m:
-        session,item,content,nxt=map(int,m.groups());info=sessions[session]
-        assert item==info['completions'] and nxt==3-content
-        assert content==(info['first'] if item%2==0 else 3-info['first'])
-        info['completions']+=1
+        assert item>=info['maxLoop'],'Loop counter regressed'
+        info.update(frames=info['frames']+1,lastFrame=frame,lastTimeline=timeline,maxLoop=item)
     m=re.search(r'Exit requested session=(\d+) source=(D[02]-touch) targets=D2 D0',line)
     if m:
         session=int(m[1]);assert session not in exits,'Exit re-entered';exits[session]=m[2]
@@ -31,8 +26,8 @@ for line in Path(sys.argv[1]).read_text(errors='replace').splitlines():
     if m:released.add(int(m[1]))
     m=re.search(r'Cleanup complete session=(\d+) targets=D2 D0 decoderReleased=true',line)
     if m:cleaned.add(int(m[1]))
-assert observed=={1,2},'Need actual A-first and B-first sessions'
-assert any(x['completions']>=4 for x in sessions.values()),'Need multiple complete A/B alternations'
+assert observed=={1,2,3},'Need actual sessions selecting each of A/B/C'
+assert all(any(x['first']==choice and x['maxLoop']>=2 for x in sessions.values()) for choice in (1,2,3)), 'Need at least two loop boundaries for each selected video'
 assert {'D0-touch','D2-touch'}<=set(exits.values()),'Both panels must be touched in separate sessions'
 for session in exits:
     assert session in released and session in cleaned,'Touch session did not fully release'

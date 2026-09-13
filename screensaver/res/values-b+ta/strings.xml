@@ -11,5 +11,6 @@
   <string name="description">ஒலியின்றி மீண்டும் இயங்கும். வெளியேற ஏதேனும் திரையைத் தொடவும்.</string>
   <string name="silver_title">வெள்ளி அணிகலன்கள்</string>
   <string name="exit_button">வெளியேறு</string>
-  <string name="playlist_rule">ஒவ்வொரு தொடக்கத்திலும் A அல்லது B சீரற்ற முறையில் தேர்வாகும்; பின்னர் A ↔ B மாறி மாறி இயங்கும்.</string>
+  <string name="playlist_rule">ஒவ்வொரு தொடக்கத்திலும் A, B அல்லது C சீரற்ற முறையில் தேர்வாகி, வெளியேறும் வரை அதே வீடியோ மீண்டும் இயங்கும்.</string>
+  <string name="spring_title">வசந்த நடனம்</string>
 </resources>

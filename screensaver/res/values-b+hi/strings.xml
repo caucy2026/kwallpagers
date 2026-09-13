@@ -11,5 +11,6 @@
   <string name="description">बिना आवाज़ दोहराव। बाहर निकलने के लिए किसी भी स्क्रीन को छुएँ।</string>
   <string name="silver_title">चाँदी के आभूषण</string>
   <string name="exit_button">बाहर निकलें</string>
-  <string name="playlist_rule">हर बार A या B से यादृच्छिक शुरुआत होती है, फिर A ↔ B बारी-बारी चलते हैं।</string>
+  <string name="playlist_rule">हर बार A, B या C में से एक यादृच्छिक रूप से चुना जाता है और बाहर निकलने तक दोहराया जाता है।</string>
+  <string name="spring_title">वसंत नृत्य</string>
 </resources>

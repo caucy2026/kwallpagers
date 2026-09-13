@@ -1,47 +1,45 @@
 package com.kemi.dualscreensaver;
 import java.util.Random;
-/** One session playlist and media timeline; owned exclusively by the shared GL thread. */
+/** One immutable random content choice per session, with a shared looping frame timeline. */
 public final class PlaybackSequence {
     private final Random random;
     private boolean active;
     private int current;
-    private long session,item,frame,timelineBase,firstPts=Long.MIN_VALUE,lastPts=Long.MIN_VALUE,lastRelative;
+    private long session,loop,frame,duration,timelineBase,firstPts=Long.MIN_VALUE,lastPts=Long.MIN_VALUE,lastTimeline;
     public PlaybackSequence(Random random) { this.random=random; }
     public void start() { start(session+1); }
     public void start(long id) {
         if(id<=session) throw new IllegalArgumentException("session must increase");
-        session=id; current=random.nextBoolean()?1:2; active=true;
-        item=frame=timelineBase=lastRelative=0; firstPts=lastPts=Long.MIN_VALUE;
+        session=id;current=random.nextInt(3)+1;active=true;
+        loop=frame=duration=timelineBase=lastTimeline=0;firstPts=lastPts=Long.MIN_VALUE;
     }
+    public void duration(long ns) { if(ns<=0) throw new IllegalArgumentException("duration");duration=ns; }
     public void stop() { active=false; }
     public boolean active() { return active; }
-    public int current() { if(!active) throw new IllegalStateException("No session"); return current; }
+    public int current() { if(!active) throw new IllegalStateException("No session");return current; }
     public long session() { return session; }
-    public long item() { return item; }
     public long frame() { return frame; }
-    public boolean matches(long expectedSession,long expectedItem) {
-        return active && session==expectedSession && item==expectedItem;
-    }
-    public boolean completed(long expectedSession,long expectedItem,long durationNs) {
-        if(!matches(expectedSession,expectedItem)) return false;
-        if(durationNs<=0) throw new IllegalArgumentException("duration");
-        timelineBase+=Math.max(durationNs,lastRelative+33_333_333L);
-        current=3-current; item++; firstPts=lastPts=Long.MIN_VALUE; lastRelative=0;
-        return true;
-    }
+    public boolean matches(long expectedSession) { return active && session==expectedSession; }
     public Frame acquired(long pts) {
-        if(!active) return null;
-        if(lastPts!=Long.MIN_VALUE && pts<=lastPts) return null;
+        if(!active || pts==lastPts) return null;
         if(firstPts==Long.MIN_VALUE) firstPts=pts;
-        lastPts=pts; lastRelative=pts-firstPts;
-        return new Frame(session,item,current,++frame,pts,timelineBase+lastRelative);
+        if(lastPts!=Long.MIN_VALUE && pts<lastPts) {
+            // Native looping may reset source PTS; reject small backwards/stale buffers.
+            if(duration==0 || lastPts-pts<duration/2) return null;
+            timelineBase=Math.max((loop+1)*duration,lastTimeline+33_333_333L);
+            firstPts=pts;
+        }
+        long timeline=timelineBase+Math.max(0,pts-firstPts);
+        if(duration>0) loop=Math.max(loop,timeline/duration);
+        lastPts=pts;lastTimeline=timeline;
+        return new Frame(session,loop,current,++frame,pts,timeline);
     }
     public static final class Frame {
-        public final long session,item,number,pts,timeline;
+        public final long session,loop,number,pts,timeline;
         public final int content;
-        Frame(long session,long item,int content,long number,long pts,long timeline) {
-            this.session=session; this.item=item; this.content=content;
-            this.number=number; this.pts=pts; this.timeline=timeline;
+        Frame(long session,long loop,int content,long number,long pts,long timeline) {
+            this.session=session;this.loop=loop;this.content=content;
+            this.number=number;this.pts=pts;this.timeline=timeline;
         }
     }
 }

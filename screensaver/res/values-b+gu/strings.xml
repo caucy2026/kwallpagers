@@ -11,5 +11,6 @@
   <string name="description">અવાજ વગર પુનરાવર્તન. બહાર નીકળવા કોઈપણ સ્ક્રીનને સ્પર્શ કરો.</string>
   <string name="silver_title">ચાંદીના આભૂષણો</string>
   <string name="exit_button">બહાર નીકળો</string>
-  <string name="playlist_rule">દર વખતે A અથવા B આકસ્મિક રીતે શરૂ થાય છે, પછી A ↔ B વારાફરતી ચાલે છે.</string>
+  <string name="playlist_rule">દર વખતે A, B અથવા C આકસ્મિક રીતે પસંદ થાય છે અને બહાર નીકળો ત્યાં સુધી એ જ વિડિયો પુનરાવર્તિત થાય છે.</string>
+  <string name="spring_title">વસંત નૃત્ય</string>
 </resources>

@@ -11,5 +11,6 @@
   <string name="description">ਬਿਨਾਂ ਆਵਾਜ਼ ਦੁਹਰਾਓ। ਬਾਹਰ ਜਾਣ ਲਈ ਕਿਸੇ ਵੀ ਸਕ੍ਰੀਨ ਨੂੰ ਛੂਹੋ।</string>
   <string name="silver_title">ਚਾਂਦੀ ਦੇ ਗਹਿਣੇ</string>
   <string name="exit_button">ਬਾਹਰ ਜਾਓ</string>
-  <string name="playlist_rule">ਹਰ ਵਾਰ A ਜਾਂ B ਬੇਤਰਤੀਬੇ ਤੌਰ ਤੇ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ, ਫਿਰ A ↔ B ਵਾਰੀ-ਵਾਰੀ ਚਲਦੇ ਹਨ।</string>
+  <string name="playlist_rule">ਹਰ ਵਾਰ A, B ਜਾਂ C ਬੇਤਰਤੀਬੇ ਤੌਰ ਤੇ ਚੁਣਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਬਾਹਰ ਜਾਣ ਤੱਕ ਉਹੀ ਦੁਹਰਾਇਆ ਜਾਂਦਾ ਹੈ।</string>
+  <string name="spring_title">ਬਸੰਤ ਦਾ ਨਾਚ</string>
 </resources>

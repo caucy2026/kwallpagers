@@ -35,7 +35,7 @@ public final class ScreensaverDreamService extends DreamService
         super.onAttachedToWindow();
         cleanupStarted=false; exitRequested.set(false);
         setInteractive(false); setFullscreen(true); setScreenBright(true);
-        if(!ScreensaverCatalog.complete(getAssets())) { Log.e(TAG,"Both playlist videos are required"); finish(); return; }
+        if(!ScreensaverCatalog.complete(getAssets())) { Log.e(TAG,"All three videos are required"); finish(); return; }
         session=ScreensaverRenderer.beginSession(getAssets());
         lower=new Panel(this,0); setContentView(lower); immersive(getWindow());
     }
@@ -67,7 +67,7 @@ public final class ScreensaverDreamService extends DreamService
                 return true;
             }
         };
-        try { presentation.show(); lower.refresh(); Log.i(TAG,"Dream started session="+session+" with one shared randomized playlist D2 D0"); }
+        try { presentation.show(); lower.refresh(); Log.i(TAG,"Dream started session="+session+" with one shared fixed session choice D2 D0"); }
         catch(WindowManager.InvalidDisplayException | WindowManager.BadTokenException e) {
             Log.e(TAG,"Secondary display unavailable",e); finish();
         }

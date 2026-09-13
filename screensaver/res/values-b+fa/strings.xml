@@ -11,5 +11,6 @@
   <string name="description">تکرار بی‌صدا. برای خروج یکی از نمایشگرها را لمس کنید.</string>
   <string name="silver_title">زیورآلات نقره‌ای</string>
   <string name="exit_button">خروج</string>
-  <string name="playlist_rule">هر بار با انتخاب تصادفی A یا B آغاز می‌شود، سپس A ↔ B به‌نوبت پخش می‌شوند.</string>
+  <string name="playlist_rule">هر بار A یا B یا C تصادفی انتخاب می‌شود و همان ویدیو تا خروج تکرار می‌شود.</string>
+  <string name="spring_title">رقص بهار</string>
 </resources>

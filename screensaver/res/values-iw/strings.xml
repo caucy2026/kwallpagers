@@ -11,5 +11,6 @@
   <string name="description">לולאה ללא קול. יש לגעת באחד המסכים כדי לצאת.</string>
   <string name="silver_title">תכשיטי כסף</string>
   <string name="exit_button">יציאה</string>
-  <string name="playlist_rule">בכל התחלה נבחר A או B באקראי, ולאחר מכן מתחלפים A ↔ B.</string>
+  <string name="playlist_rule">בכל התחלה נבחר A, B או C באקראי והסרטון חוזר בלולאה עד היציאה.</string>
+  <string name="spring_title">ריקוד האביב</string>
 </resources>

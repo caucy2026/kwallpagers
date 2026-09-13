@@ -11,5 +11,6 @@
   <string name="description">Boucle sans son. Touchez un écran pour quitter.</string>
   <string name="silver_title">Parures argentées</string>
   <string name="exit_button">Quitter</string>
-  <string name="playlist_rule">Chaque démarrage choisit A ou B au hasard, puis alterne A ↔ B.</string>
+  <string name="playlist_rule">Chaque démarrage choisit A, B ou C au hasard et répète cette vidéo jusqu’à la sortie.</string>
+  <string name="spring_title">Danse du printemps</string>
 </resources>

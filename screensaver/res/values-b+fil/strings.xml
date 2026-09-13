@@ -11,5 +11,6 @@
   <string name="description">Ulit na walang tunog. Pindutin ang alinmang screen upang lumabas.</string>
   <string name="silver_title">Mga palamuting pilak</string>
   <string name="exit_button">Lumabas</string>
-  <string name="playlist_rule">Sa bawat simula, random na pipili ng A o B, pagkatapos ay salit-salitang A ↔ B.</string>
+  <string name="playlist_rule">Sa bawat simula, random na pipili ng A, B o C at uulitin iyon hanggang lumabas.</string>
+  <string name="spring_title">Sayaw ng tagsibol</string>
 </resources>

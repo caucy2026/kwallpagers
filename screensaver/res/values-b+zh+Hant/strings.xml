@@ -11,5 +11,6 @@
   <string name="description">雙螢幕無聲循環，輕觸任一螢幕退出。</string>
   <string name="silver_title">銀飾人像</string>
   <string name="exit_button">退出</string>
-  <string name="playlist_rule">每次隨機先播 A 或 B，播完後按 A ↔ B 交替循環。</string>
+  <string name="playlist_rule">每次啟動隨機選擇 A、B 或 C，本次持續循環該影片，直到退出。</string>
+  <string name="spring_title">春之舞</string>
 </resources>

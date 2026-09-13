@@ -3,37 +3,31 @@ import java.util.Random;
 public final class PlaybackSequenceCheck {
     static void check(boolean value,String reason) { if(!value) throw new AssertionError(reason); }
     static final class Choice extends Random {
-        int calls; final boolean result;
-        Choice(boolean result) { this.result=result; }
-        @Override public boolean nextBoolean() { calls++; return result; }
+        int calls;final int chosen;
+        Choice(int chosen) { this.chosen=chosen; }
+        @Override public int nextInt(int bound) { check(bound==3,"Not three candidates");calls++;return chosen; }
     }
     public static void main(String[] args) {
-        for(boolean first:new boolean[]{true,false}) {
-            Choice choice=new Choice(first); PlaybackSequence p=new PlaybackSequence(choice); p.start();
-            int initial=first?1:2; check(p.current()==initial,"Incorrect random first item");
-            long previousTime=-1,frameCount=0;
-            for(int item=0;item<100;item++) {
-                check(p.current()==(item%2==0?initial:3-initial),"Did not alternate");
-                long session=p.session(),index=p.item();
-                for(long pts:new long[]{8_000_000L,41_333_333L,74_666_666L}) {
-                    PlaybackSequence.Frame frame=p.acquired(pts);
-                    check(frame!=null && frame.number==++frameCount,"Frame sequence reset across files");
-                    check(frame.timeline>previousTime,"Shared media timeline moved backwards"); previousTime=frame.timeline;
-                    check(frame.content==p.current() && frame.item==index && frame.session==session,"Mismatched frame metadata");
-                    check(p.acquired(pts)==null,"Duplicate last-frame drain counted twice");
+        for(int first=0;first<3;first++) {
+            Choice choice=new Choice(first);PlaybackSequence p=new PlaybackSequence(choice);p.start();p.duration(100_000_000L);
+            check(p.current()==first+1,"Wrong selected video");long number=0,time=-1;
+            for(int loop=0;loop<100;loop++) {
+                for(long pts:new long[]{0,33_333_333L,66_666_666L}) {
+                    PlaybackSequence.Frame f=p.acquired(pts);
+                    check(f!=null && f.content==first+1,"Content changed within session");
+                    check(f.loop==loop && f.number==++number && f.timeline>time,"Frame or loop timeline wrong");time=f.timeline;
+                    check(p.acquired(pts)==null,"Duplicate frame accepted");
                 }
-                check(p.completed(session,index,100_000_000L),"Completion did not advance");
-                check(!p.completed(session,index,100_000_000L),"Duplicate EOS advanced twice");
-                check(choice.calls==1,"Random choice repeated within a session");
+                check(choice.calls==1,"Randomized again inside session");
             }
-            long oldSession=p.session(),oldItem=p.item(); p.stop(); p.stop();
-            check(p.acquired(1)==null && !p.completed(oldSession,oldItem,100_000_000L),"Events accepted after exit");
-            p.start(); check(choice.calls==2 && p.frame()==0,"New session did not choose once/reset frame number");
-            check(!p.completed(oldSession,0,100_000_000L),"Old session changed new session");
+            long session=p.session();p.stop();p.stop();check(p.acquired(99)==null,"Frame accepted after exit");
+            p.start();check(choice.calls==2 && p.frame()==0 && !p.matches(session),"New session not isolated");
         }
-        PlaybackSequence random=new PlaybackSequence(new Random(20260913)); boolean a=false,b=false;
-        for(int i=0;i<100;i++) {random.start();a|=random.current()==1;b|=random.current()==2;random.stop();}
-        check(a&&b,"Repeated starts failed to exercise both first choices");
-        System.out.println("PASS: A-first/B-first, 100 alternations each, one random choice per session, continuous frame/timeline, stale EOS rejection and stopped-session event rejection");
+        PlaybackSequence continuous=new PlaybackSequence(new Random(3));continuous.start();continuous.duration(100_000_000L);
+        for(int i=0;i<10;i++) check(continuous.acquired(i*100_000_000L).loop==i,"Continuous native PTS loop count");
+        PlaybackSequence random=new PlaybackSequence(new Random(20260913));boolean[] seen=new boolean[3];
+        for(int i=0;i<100;i++) {random.start();seen[random.current()-1]=true;random.stop();}
+        check(seen[0]&&seen[1]&&seen[2],"Did not exercise all three selections");
+        System.out.println("PASS: three random choices, 100 fixed-content loops each, one random call per session, looping/continuous PTS and exit isolation");
     }
 }

@@ -24,7 +24,7 @@ VERSION="$SCREENSAVER_VERSION_NAME"
 if [[ "${ALLOW_INCOMPLETE:-0}" == 1 ]]; then SUFFIX=draft; VERSION="$VERSION-draft"; fi
 if [[ "${SIGN_APKS:-1}" != 1 ]]; then SUFFIX="$SUFFIX-unsigned"; fi
 mkdir -p "$STAGE/ui/assets" "$STAGE/service/assets"
-for item in 1:silver 2:douyin; do
+for item in 1:silver 2:douyin 3:spring; do
   id="${item%%:*}"; stem="${item#*:}"
   if [[ -f "$APP_DIR/assets/${stem}_video.mp4" && -f "$APP_DIR/assets/preview_${stem}.jpg" && -f "$APP_DIR/assets/${stem}_d2.png" && -f "$APP_DIR/assets/${stem}_d0.png" ]]; then
     cp "$APP_DIR/assets/${stem}_video.mp4" "$APP_DIR/assets/${stem}_d2.png" "$APP_DIR/assets/${stem}_d0.png" "$STAGE/service/assets/"

@@ -11,5 +11,6 @@
   <string name="description">Повторение без звук. Докоснете който и да е екран за изход.</string>
   <string name="silver_title">Сребърни украшения</string>
   <string name="exit_button">Изход</string>
-  <string name="playlist_rule">При стартиране се избира произволно A или B, след което се редуват A ↔ B.</string>
+  <string name="playlist_rule">При стартиране се избира произволно A, B или C и се повтаря до изход.</string>
+  <string name="spring_title">Пролетен танц</string>
 </resources>

@@ -11,5 +11,6 @@
   <string name="description">Lydløs gjentakelse. Trykk på en av skjermene for å avslutte.</string>
   <string name="silver_title">Sølvsmykker</string>
   <string name="exit_button">Avslutt</string>
-  <string name="playlist_rule">Hver start velger tilfeldig A eller B og veksler deretter A ↔ B.</string>
+  <string name="playlist_rule">Hver start velger tilfeldig A, B eller C og gjentar videoen til du avslutter.</string>
+  <string name="spring_title">Vårdans</string>
 </resources>

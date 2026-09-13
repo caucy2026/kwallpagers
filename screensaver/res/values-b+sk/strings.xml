@@ -11,5 +11,6 @@
   <string name="description">Slučka bez zvuku. Dotykom ktorejkoľvek obrazovky ukončíte.</string>
   <string name="silver_title">Strieborné ozdoby</string>
   <string name="exit_button">Ukončiť</string>
-  <string name="playlist_rule">Pri spustení sa náhodne vyberie A alebo B, potom sa striedajú A ↔ B.</string>
+  <string name="playlist_rule">Pri spustení sa náhodne vyberie A, B alebo C a opakuje sa až do ukončenia.</string>
+  <string name="spring_title">Jarný tanec</string>
 </resources>

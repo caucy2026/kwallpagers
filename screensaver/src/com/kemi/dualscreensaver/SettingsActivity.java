@@ -23,7 +23,7 @@ import java.util.ArrayList;
 public final class SettingsActivity extends Activity {
     private static final ComponentName DREAM=new ComponentName(ScreensaverCatalog.SERVICE_PACKAGE,
         "com.kemi.dualscreensaver.ScreensaverDreamService");
-    private final LinearLayout[] cards=new LinearLayout[2];
+    private final LinearLayout[] cards=new LinearLayout[ScreensaverCatalog.COUNT];
     private final ArrayList<Bitmap> images=new ArrayList<>();
     private TextView status;
     private Button enable,preview;
@@ -53,7 +53,7 @@ public final class SettingsActivity extends Activity {
         root.addView(label(text("description"),16));
         root.addView(label(text("playlist_rule"),16));
         LinearLayout row=new LinearLayout(this); row.setPadding(0,dp(24),0,dp(20));
-        for(int i=1;i<=2;i++) {
+        for(int i=1;i<=ScreensaverCatalog.COUNT;i++) {
             final int id=i; boolean available=ScreensaverCatalog.available(getAssets(),id);
             LinearLayout card=new LinearLayout(this); card.setOrientation(LinearLayout.VERTICAL); card.setPadding(dp(12),dp(12),dp(12),dp(16));
             cards[i-1]=card;
@@ -62,7 +62,7 @@ public final class SettingsActivity extends Activity {
                 Bitmap bitmap=BitmapFactory.decodeStream(in); if(bitmap!=null) { images.add(bitmap); image.setImageBitmap(bitmap); }
             } catch(Exception ignored) { image.setImageDrawable(null); }
             card.addView(image,new LinearLayout.LayoutParams(-1,dp(250)));
-            String name=(i==1?"A · ":"B · ")+text(i==1?"silver_title":"douyin_title");
+            String name=(i==1?"A · ":i==2?"B · ":"C · ")+text(i==1?"silver_title":i==2?"douyin_title":"spring_title");
             TextView caption=label(name,18); caption.setPadding(0,dp(10),0,dp(8)); card.addView(caption);
             if(!available) card.addView(label(text("pending"),14));
             card.setContentDescription(name+(available?"":". "+text("pending")));

@@ -11,5 +11,6 @@
   <string name="description">Smyčka bez zvuku. Klepnutím na kteroukoli obrazovku ukončíte.</string>
   <string name="silver_title">Stříbrné ozdoby</string>
   <string name="exit_button">Ukončit</string>
-  <string name="playlist_rule">Při spuštění se náhodně vybere A nebo B, poté se střídají A ↔ B.</string>
+  <string name="playlist_rule">Při spuštění se náhodně vybere A, B nebo C a opakuje se až do ukončení.</string>
+  <string name="spring_title">Jarní tanec</string>
 </resources>

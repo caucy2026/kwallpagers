@@ -11,5 +11,6 @@
   <string name="description">Ponavljanje brez zvoka. Za izhod se dotaknite katerega koli zaslona.</string>
   <string name="silver_title">Srebrni okraski</string>
   <string name="exit_button">Izhod</string>
-  <string name="playlist_rule">Ob zagonu se naključno izbere A ali B, nato se izmenjujeta A ↔ B.</string>
+  <string name="playlist_rule">Ob zagonu se naključno izbere A, B ali C in ponavlja do izhoda.</string>
+  <string name="spring_title">Pomladni ples</string>
 </resources>
