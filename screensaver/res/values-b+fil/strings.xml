@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="app_name">Screensaver para sa dalawang screen</string>
+  <string name="douyin_title">Larawang pang-isport · Douyin AI</string>
+  <string name="pending">Hindi pa na-import ang video</string>
+  <string name="enable">I-enable ang screensaver</string>
+  <string name="preview">Simulan ngayon</string>
+  <string name="system_settings">Mga setting ng system</string>
+  <string name="enabled">Naka-enable ang screensaver</string>
+  <string name="error">Hindi makumpleto. Suriin ang serbisyo at mga setting ng system.</string>
+  <string name="description">Ulit na walang tunog. Pindutin ang alinmang screen upang lumabas.</string>
+  <string name="silver_title">Mga palamuting pilak</string>
+  <string name="exit_button">Lumabas</string>
+</resources>

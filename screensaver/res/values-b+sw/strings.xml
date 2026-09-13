@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="app_name">Kihifadhi skrini mbili</string>
+  <string name="douyin_title">Picha ya michezo · Douyin AI</string>
+  <string name="pending">Video bado haijaingizwa</string>
+  <string name="enable">Washa kihifadhi skrini</string>
+  <string name="preview">Anza sasa</string>
+  <string name="system_settings">Mipangilio ya mfumo</string>
+  <string name="enabled">Kihifadhi skrini kimewashwa</string>
+  <string name="error">Imeshindikana kukamilisha. Angalia huduma na mipangilio ya mfumo.</string>
+  <string name="description">Rudia bila sauti. Gusa skrini yoyote ili kutoka.</string>
+  <string name="silver_title">Mapambo ya fedha</string>
+  <string name="exit_button">Toka</string>
+</resources>

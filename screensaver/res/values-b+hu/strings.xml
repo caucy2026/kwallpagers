@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="app_name">Kétképernyős képernyőkímélő</string>
+  <string name="douyin_title">Sportportré · Douyin AI</string>
+  <string name="pending">A videó még nincs importálva</string>
+  <string name="enable">Képernyőkímélő bekapcsolása</string>
+  <string name="preview">Indítás most</string>
+  <string name="system_settings">Rendszerbeállítások</string>
+  <string name="enabled">Képernyőkímélő bekapcsolva</string>
+  <string name="error">Nem sikerült befejezni. Ellenőrizze a szolgáltatást és a rendszerbeállításokat.</string>
+  <string name="description">Néma ismétlés. A kilépéshez érintse meg bármelyik képernyőt.</string>
+  <string name="silver_title">Ezüst ékszerek</string>
+  <string name="exit_button">Kilépés</string>
+</resources>

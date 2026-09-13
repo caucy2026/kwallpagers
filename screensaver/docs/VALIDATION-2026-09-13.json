@@ -1,0 +1,45 @@
+{
+  "date": "2026-09-13",
+  "status": "DRAFT_NOT_DEVICE_VERIFIED",
+  "version": "1.0.0-draft",
+  "version_code": 10000,
+  "content_A": "Copied original set32, byte-identical",
+  "content_B": "Source not acquired; unavailable in UI",
+  "java_compile": true,
+  "apk_packaging": true,
+  "locales": 54,
+  "catalog_rotation_pixel_seam_checks": "PASS",
+  "media_A_full_decode_black_audio_checks": "PASS",
+  "media_A_frames": 795,
+  "media_A_seconds": 26.5,
+  "signed": false,
+  "installation_completed": false,
+  "device": "192.168.3.63:5555",
+  "device_connection": "Timed out",
+  "real_UI_activation": false,
+  "same_frame_device_logs": false,
+  "device_screenshots": [],
+  "rotation_changed": false,
+  "original_wallpaper_files_changed": false,
+  "release_gate_missing_B_rejected": true,
+  "apks": [
+    {
+      "apk": "release/双屏动态屏保-v1.0.0-draft-unsigned.apk",
+      "package": "com.kemi.dualscreensaver",
+      "version": "1.0.0-draft",
+      "code": 10000,
+      "bytes": 95872,
+      "sha256": "41537091ebdbc8889e04409a63867b0031f198741a951c140d9e9cde5e3fa9bb",
+      "certificate_sha256": null
+    },
+    {
+      "apk": "release/双屏动态屏保服务-v1.0.0-draft-unsigned.apk",
+      "package": "com.kemi.dualscreensaver.service",
+      "version": "1.0.0-draft",
+      "code": 10000,
+      "bytes": 35619756,
+      "sha256": "f0e66efc03d13cbfbe37514d998088090d96d5a805311443d081dff2e49fd451",
+      "certificate_sha256": null
+    }
+  ]
+}

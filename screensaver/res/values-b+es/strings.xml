@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="app_name">Salvapantallas de doble pantalla</string>
+  <string name="douyin_title">Retrato deportivo · Douyin AI</string>
+  <string name="pending">Vídeo aún no importado</string>
+  <string name="enable">Activar salvapantallas</string>
+  <string name="preview">Iniciar ahora</string>
+  <string name="system_settings">Ajustes del sistema</string>
+  <string name="enabled">Salvapantallas activado</string>
+  <string name="error">No se pudo completar. Revisa el servicio y los ajustes del sistema.</string>
+  <string name="description">Bucle sin sonido. Toca cualquier pantalla para salir.</string>
+  <string name="silver_title">Adornos de plata</string>
+  <string name="exit_button">Salir</string>
+</resources>

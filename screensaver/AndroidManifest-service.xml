@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.kemi.dualscreensaver.service" android:sharedUserId="android.uid.system">
+ <permission android:name="com.kemi.dualscreensaver.permission.SELECT" android:protectionLevel="signature"/>
+ <uses-permission android:name="com.kemi.dualscreensaver.permission.SELECT"/>
+ <uses-feature android:name="android.software.screensavers" android:required="false"/>
+ <application android:allowBackup="false" android:supportsRtl="true" android:label="@string/app_name" android:icon="@mipmap/ic_launcher">
+  <service android:name="com.kemi.dualscreensaver.ScreensaverDreamService" android:exported="true" android:permission="android.permission.BIND_DREAM_SERVICE">
+   <intent-filter><action android:name="android.service.dreams.DreamService"/></intent-filter>
+   <meta-data android:name="android.service.dream" android:resource="@xml/dream"/>
+  </service>
+  <receiver android:name="com.kemi.dualscreensaver.ContentReceiver" android:exported="true" android:permission="com.kemi.dualscreensaver.permission.SELECT">
+   <intent-filter><action android:name="com.kemi.dualscreensaver.SELECT"/></intent-filter>
+  </receiver>
+ </application>
+</manifest>

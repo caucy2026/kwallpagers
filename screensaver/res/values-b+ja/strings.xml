@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="app_name">2画面スクリーンセーバー</string>
+  <string name="douyin_title">スポーツポートレート · Douyin AI</string>
+  <string name="pending">動画は未インポートです</string>
+  <string name="enable">スクリーンセーバーを有効化</string>
+  <string name="preview">今すぐ開始</string>
+  <string name="system_settings">システム設定</string>
+  <string name="enabled">スクリーンセーバーを有効にしました</string>
+  <string name="error">完了できません。サービスとシステム設定を確認してください。</string>
+  <string name="description">無音でループ再生。どちらかの画面をタッチして終了。</string>
+  <string name="silver_title">銀の装飾</string>
+  <string name="exit_button">終了</string>
+</resources>

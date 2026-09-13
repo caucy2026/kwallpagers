@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="app_name">Schermbeveiliging voor twee schermen</string>
+  <string name="douyin_title">Sportportret · Douyin AI</string>
+  <string name="pending">Video nog niet geïmporteerd</string>
+  <string name="enable">Schermbeveiliging inschakelen</string>
+  <string name="preview">Nu starten</string>
+  <string name="system_settings">Systeeminstellingen</string>
+  <string name="enabled">Schermbeveiliging ingeschakeld</string>
+  <string name="error">Voltooien mislukt. Controleer de service en systeeminstellingen.</string>
+  <string name="description">Herhaling zonder geluid. Raak een scherm aan om af te sluiten.</string>
+  <string name="silver_title">Zilveren sieraden</string>
+  <string name="exit_button">Afsluiten</string>
+</resources>
