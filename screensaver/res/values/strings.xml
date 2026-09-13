@@ -11,4 +11,5 @@
   <string name="description">Silent loop. Touch either screen to exit.</string>
   <string name="silver_title">Silver Adornments</string>
   <string name="exit_button">Exit</string>
+  <string name="playlist_rule">Each start randomly begins with A or B, then alternates A ↔ B.</string>
 </resources>

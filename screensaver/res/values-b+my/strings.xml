@@ -11,4 +11,5 @@
   <string name="description">အသံမပါဘဲ ထပ်ခါတလဲလဲ ဖွင့်မည်။ ထွက်ရန် မျက်နှာပြင်တစ်ခုခုကို ထိပါ။</string>
   <string name="silver_title">ငွေအဆင်တန်ဆာများ</string>
   <string name="exit_button">ထွက်ရန်</string>
+  <string name="playlist_rule">စတင်တိုင်း A သို့မဟုတ် B ကို ကျပန်းရွေးပြီးနောက် A ↔ B အလှည့်ကျ ဖွင့်မည်။</string>
 </resources>

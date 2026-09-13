@@ -11,4 +11,5 @@
   <string name="description">Atkārtošana bez skaņas. Pieskarieties jebkuram ekrānam, lai izietu.</string>
   <string name="silver_title">Sudraba rotas</string>
   <string name="exit_button">Iziet</string>
+  <string name="playlist_rule">Sākumā nejauši izvēlas A vai B, pēc tam tie mainās A ↔ B.</string>
 </resources>

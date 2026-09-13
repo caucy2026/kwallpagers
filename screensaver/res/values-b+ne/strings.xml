@@ -11,4 +11,5 @@
   <string name="description">आवाजबिना दोहोरिन्छ। बाहिरिन कुनै पनि स्क्रिन छुनुहोस्।</string>
   <string name="silver_title">चाँदीका गहना</string>
   <string name="exit_button">बाहिर निस्कनुहोस्</string>
+  <string name="playlist_rule">हरेक पटक A वा B अनियमित रूपमा सुरु हुन्छ, त्यसपछि A ↔ B पालैपालो चल्छन्।</string>
 </resources>

@@ -11,4 +11,5 @@
   <string name="description">Ponavljanje bez zvuka. Dodirnite bilo koji zaslon za izlaz.</string>
   <string name="silver_title">Srebrni ukrasi</string>
   <string name="exit_button">Izlaz</string>
+  <string name="playlist_rule">Pri pokretanju se nasumično bira A ili B, zatim se izmjenjuju A ↔ B.</string>
 </resources>

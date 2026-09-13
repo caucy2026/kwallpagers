@@ -11,4 +11,5 @@
   <string name="description">ಶಬ್ದವಿಲ್ಲದ ಪುನರಾವರ್ತನೆ. ನಿರ್ಗಮಿಸಲು ಯಾವುದೇ ಪರದೆಯನ್ನು ಸ್ಪರ್ಶಿಸಿ.</string>
   <string name="silver_title">ಬೆಳ್ಳಿ ಆಭರಣಗಳು</string>
   <string name="exit_button">ನಿರ್ಗಮಿಸಿ</string>
+  <string name="playlist_rule">ಪ್ರತಿ ಬಾರಿ A ಅಥವಾ B ಯಾದೃಚ್ಛಿಕವಾಗಿ ಆರಂಭವಾಗುತ್ತದೆ, ನಂತರ A ↔ B ಸರದಿಯಲ್ಲಿ ಪ್ಲೇ ಆಗುತ್ತವೆ.</string>
 </resources>

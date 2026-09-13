@@ -11,4 +11,5 @@
   <string name="description">ចាក់ឡើងវិញដោយគ្មានសំឡេង។ ប៉ះអេក្រង់ណាមួយដើម្បីចាកចេញ។</string>
   <string name="silver_title">គ្រឿងអលង្ការប្រាក់</string>
   <string name="exit_button">ចាកចេញ</string>
+  <string name="playlist_rule">រាល់ការចាប់ផ្តើមជ្រើស A ឬ B ដោយចៃដន្យ បន្ទាប់មកចាក់ឆ្លាស់គ្នា A ↔ B។</string>
 </resources>

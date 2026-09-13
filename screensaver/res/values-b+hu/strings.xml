@@ -11,4 +11,5 @@
   <string name="description">Néma ismétlés. A kilépéshez érintse meg bármelyik képernyőt.</string>
   <string name="silver_title">Ezüst ékszerek</string>
   <string name="exit_button">Kilépés</string>
+  <string name="playlist_rule">Minden indítás véletlenszerűen A-val vagy B-vel kezd, majd váltakozik A ↔ B.</string>
 </resources>

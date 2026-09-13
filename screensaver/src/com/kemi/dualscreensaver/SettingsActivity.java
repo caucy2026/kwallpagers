@@ -1,10 +1,7 @@
 package com.kemi.dualscreensaver;
 import android.app.Activity;
-import android.content.BroadcastReceiver;
 import android.content.ComponentName;
-import android.content.Context;
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -30,8 +27,6 @@ public final class SettingsActivity extends Activity {
     private final ArrayList<Bitmap> images=new ArrayList<>();
     private TextView status;
     private Button enable,preview;
-    private int selected=1;
-    private boolean busy;
     private int dp(int n) { return Math.round(n*getResources().getDisplayMetrics().density); }
     private String text(String key) { return getString(getResources().getIdentifier(key,"string",getPackageName())); }
     private TextView label(String value,int size) {
@@ -48,8 +43,6 @@ public final class SettingsActivity extends Activity {
     }
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        selected=getSharedPreferences("screensaver",0).getInt("content",1);
-        if(!ScreensaverCatalog.available(getAssets(),selected)) selected=1;
         ScrollView page=new ScrollView(this); page.setFillViewport(true); page.setBackgroundColor(0xfff5f5f7);
         LinearLayout root=new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL); root.setPadding(dp(36),dp(24),dp(36),dp(24));
         page.addView(root);
@@ -58,6 +51,7 @@ public final class SettingsActivity extends Activity {
         top.addView(button("exit_button",() -> finishAndRemoveTask())); root.addView(top);
         TextView title=label(text("app_name"),32); title.setTypeface(null,Typeface.BOLD); root.addView(title);
         root.addView(label(text("description"),16));
+        root.addView(label(text("playlist_rule"),16));
         LinearLayout row=new LinearLayout(this); row.setPadding(0,dp(24),0,dp(20));
         for(int i=1;i<=2;i++) {
             final int id=i; boolean available=ScreensaverCatalog.available(getAssets(),id);
@@ -68,19 +62,19 @@ public final class SettingsActivity extends Activity {
                 Bitmap bitmap=BitmapFactory.decodeStream(in); if(bitmap!=null) { images.add(bitmap); image.setImageBitmap(bitmap); }
             } catch(Exception ignored) { image.setImageDrawable(null); }
             card.addView(image,new LinearLayout.LayoutParams(-1,dp(250)));
-            String name=text(i==1?"silver_title":"douyin_title");
+            String name=(i==1?"A · ":"B · ")+text(i==1?"silver_title":"douyin_title");
             TextView caption=label(name,18); caption.setPadding(0,dp(10),0,dp(8)); card.addView(caption);
             if(!available) card.addView(label(text("pending"),14));
             card.setContentDescription(name+(available?"":". "+text("pending")));
             card.setEnabled(available); card.setAlpha(available?1f:.58f);
-            card.setOnClickListener(v -> select(id,null));
+            card.setBackground(background(false));
             LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(0,-2,1); params.setMarginEnd(dp(12)); row.addView(card,params);
         }
         root.addView(row);
-        status=label("",15); root.addView(status);
+        status=label(ScreensaverCatalog.complete(getAssets())?"":text("pending"),15); root.addView(status);
         LinearLayout actions=new LinearLayout(this); actions.setOrientation(LinearLayout.VERTICAL);
-        enable=button("enable",() -> select(selected,() -> { if(enableDream()) status.setText(text("enabled")); }));
-        preview=button("preview",() -> select(selected,() -> {
+        enable=button("enable",() -> { if(enableDream()) status.setText(text("enabled")); });
+        preview=button("preview",() -> {
             if(!enableDream()) return;
             try {
                 Object binder=Class.forName("android.os.ServiceManager").getMethod("getService",String.class).invoke(null,"dreams");
@@ -88,7 +82,7 @@ public final class SettingsActivity extends Activity {
                 Class.forName("android.service.dreams.IDreamManager").getMethod("dream").invoke(manager);
                 finishAndRemoveTask();
             } catch(Exception e) { android.util.Log.e("KemiScreensaverUI","Start dream failed",e); status.setText(text("error")); }
-        }));
+        });
         actions.addView(enable); actions.addView(preview);
         actions.addView(button("system_settings",() -> {
             try { startActivity(new Intent(Settings.ACTION_DREAM_SETTINGS)); }
@@ -96,31 +90,12 @@ public final class SettingsActivity extends Activity {
         }));
         root.addView(actions); setContentView(page); update();
     }
-    private void select(int id,Runnable then) {
-        if(busy || !ScreensaverCatalog.available(getAssets(),id)) return;
-        busy=true; update();
-        Intent intent=new Intent("com.kemi.dualscreensaver.SELECT")
-            .setComponent(new ComponentName(ScreensaverCatalog.SERVICE_PACKAGE,"com.kemi.dualscreensaver.ContentReceiver"))
-            .putExtra("content",id);
-        try {
-            sendOrderedBroadcast(intent,ScreensaverCatalog.PERMISSION,new BroadcastReceiver() {
-                @Override public void onReceive(Context context,Intent result) {
-                    busy=false;
-                    if(isFinishing() || isDestroyed()) return;
-                    if(getResultCode()==RESULT_OK) {
-                        selected=id; getSharedPreferences("screensaver",0).edit().putInt("content",id).apply();
-                        status.setText(""); update(); if(then!=null) then.run();
-                    } else { update(); status.setText(text("error")); }
-                }
-            },null,RESULT_CANCELED,null,null);
-        } catch(Exception e) { busy=false; update(); status.setText(text("error")); }
-    }
     private void update() {
-        for(int i=0;i<2;i++) { cards[i].setBackground(background(selected==i+1)); cards[i].setSelected(selected==i+1); }
-        enable.setEnabled(!busy && ScreensaverCatalog.available(getAssets(),selected));
-        preview.setEnabled(enable.isEnabled());
+        boolean ready=ScreensaverCatalog.complete(getAssets());
+        enable.setEnabled(ready); preview.setEnabled(ready);
     }
     private boolean enableDream() {
+        if(!ScreensaverCatalog.complete(getAssets())) { status.setText(text("pending")); return false; }
         String[] keys={"screensaver_components","screensaver_activate_on_sleep","screensaver_enabled"};
         String[] values={DREAM.flattenToString(),"1","1"};
         String[] old=new String[keys.length]; int changed=0;

@@ -11,4 +11,5 @@
   <string name="description">Ulangan tanpa bunyi. Sentuh mana-mana skrin untuk keluar.</string>
   <string name="silver_title">Perhiasan perak</string>
   <string name="exit_button">Keluar</string>
+  <string name="playlist_rule">Setiap permulaan memilih A atau B secara rawak, kemudian bergilir A ↔ B.</string>
 </resources>

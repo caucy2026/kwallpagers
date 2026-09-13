@@ -11,4 +11,5 @@
   <string name="description">Gentagelse uden lyd. Tryk på en af skærmene for at afslutte.</string>
   <string name="silver_title">Sølvsmykker</string>
   <string name="exit_button">Afslut</string>
+  <string name="playlist_rule">Hver start vælger tilfældigt A eller B og skifter derefter mellem A ↔ B.</string>
 </resources>

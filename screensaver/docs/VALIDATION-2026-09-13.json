@@ -1,8 +1,8 @@
 {
   "date": "2026-09-13",
   "status": "DRAFT_NOT_DEVICE_VERIFIED",
-  "version": "1.0.0-draft",
-  "version_code": 10000,
+  "version": "1.0.1-draft",
+  "version_code": 10001,
   "content_A": "Copied original set32, byte-identical",
   "content_B": "Source not acquired; unavailable in UI",
   "java_compile": true,
@@ -24,22 +24,31 @@
   "release_gate_missing_B_rejected": true,
   "apks": [
     {
-      "apk": "release/双屏动态屏保-v1.0.0-draft-unsigned.apk",
+      "apk": "release/双屏动态屏保-v1.0.1-draft-unsigned.apk",
       "package": "com.kemi.dualscreensaver",
-      "version": "1.0.0-draft",
-      "code": 10000,
-      "bytes": 95872,
-      "sha256": "41537091ebdbc8889e04409a63867b0031f198741a951c140d9e9cde5e3fa9bb",
+      "version": "1.0.1-draft",
+      "code": 10001,
+      "bytes": 101931,
+      "sha256": "c293f029058aca27a4156396e9914615bbe53091eb6df2081d71351f9ca56ed7",
       "certificate_sha256": null
     },
     {
-      "apk": "release/双屏动态屏保服务-v1.0.0-draft-unsigned.apk",
+      "apk": "release/双屏动态屏保服务-v1.0.1-draft-unsigned.apk",
       "package": "com.kemi.dualscreensaver.service",
-      "version": "1.0.0-draft",
-      "code": 10000,
-      "bytes": 35619756,
-      "sha256": "f0e66efc03d13cbfbe37514d998088090d96d5a805311443d081dff2e49fd451",
+      "version": "1.0.1-draft",
+      "code": 10001,
+      "bytes": 35629721,
+      "sha256": "74050c38f22401dc8d545a0dfbf811bef35bc9d43e48ec140eaa6b5614b17c78",
       "certificate_sha256": null
     }
-  ]
+  ],
+  "random_first_and_alternation_unit_tests": "PASS: A/B first, 100 alternations each, exactly one random choice per start",
+  "shared_timeline_and_stale_callbacks_unit_tests": "PASS",
+  "touch_exit_implementation": "Both display callbacks share one atomic exit signal and idempotent synchronous cleanup",
+  "touch_D0_device_verified": false,
+  "touch_D2_device_verified": false,
+  "random_start_device_verified": false,
+  "inter_video_transition_device_verified": false,
+  "both_contents_available": false,
+  "run_disabled_until_both_contents_available": true
 }

@@ -11,4 +11,5 @@
   <string name="description">Lặp lại không tiếng. Chạm vào một trong hai màn hình để thoát.</string>
   <string name="silver_title">Trang sức bạc</string>
   <string name="exit_button">Thoát</string>
+  <string name="playlist_rule">Mỗi lần bắt đầu chọn ngẫu nhiên A hoặc B, rồi luân phiên A ↔ B.</string>
 </resources>

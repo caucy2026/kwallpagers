@@ -11,4 +11,5 @@
   <string name="description">Sessiz döngü. Çıkmak için iki ekrandan birine dokunun.</string>
   <string name="silver_title">Gümüş takılar</string>
   <string name="exit_button">Çıkış</string>
+  <string name="playlist_rule">Her başlangıçta rastgele A veya B seçilir, ardından A ↔ B sırayla oynatılır.</string>
 </resources>

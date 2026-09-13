@@ -11,4 +11,5 @@
   <string name="description">Επανάληψη χωρίς ήχο. Αγγίξτε οποιαδήποτε οθόνη για έξοδο.</string>
   <string name="silver_title">Ασημένια στολίδια</string>
   <string name="exit_button">Έξοδος</string>
+  <string name="playlist_rule">Κάθε έναρξη επιλέγει τυχαία A ή B και μετά εναλλάσσει A ↔ B.</string>
 </resources>

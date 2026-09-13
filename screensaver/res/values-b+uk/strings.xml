@@ -11,4 +11,5 @@
   <string name="description">Повтор без звуку. Торкніться будь-якого екрана для виходу.</string>
   <string name="silver_title">Срібні прикраси</string>
   <string name="exit_button">Вихід</string>
+  <string name="playlist_rule">На початку випадково вибирається A або B, потім вони чергуються: A ↔ B.</string>
 </resources>

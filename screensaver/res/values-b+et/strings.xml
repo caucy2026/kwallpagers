@@ -11,4 +11,5 @@
   <string name="description">Helitu kordus. Väljumiseks puudutage kumbagi ekraani.</string>
   <string name="silver_title">Hõbeehted</string>
   <string name="exit_button">Välju</string>
+  <string name="playlist_rule">Alguses valitakse juhuslikult A või B, seejärel vahelduvad A ↔ B.</string>
 </resources>

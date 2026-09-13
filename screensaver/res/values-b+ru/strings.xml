@@ -11,4 +11,5 @@
   <string name="description">Повтор без звука. Коснитесь любого экрана для выхода.</string>
   <string name="silver_title">Серебряные украшения</string>
   <string name="exit_button">Выход</string>
+  <string name="playlist_rule">При запуске случайно выбирается A или B, затем они чередуются: A ↔ B.</string>
 </resources>

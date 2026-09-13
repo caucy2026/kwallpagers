@@ -11,4 +11,5 @@
   <string name="description">双屏无声循环，轻触任一屏幕退出。</string>
   <string name="silver_title">银饰人像</string>
   <string name="exit_button">退出</string>
+  <string name="playlist_rule">每次随机首播 A 或 B，播完后按 A ↔ B 交替循环。</string>
 </resources>

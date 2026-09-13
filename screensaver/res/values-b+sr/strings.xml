@@ -11,4 +11,5 @@
   <string name="description">Понављање без звука. Додирните било који екран за излаз.</string>
   <string name="silver_title">Сребрни украси</string>
   <string name="exit_button">Излаз</string>
+  <string name="playlist_rule">При покретању се насумично бира A или B, затим се смењују A ↔ B.</string>
 </resources>

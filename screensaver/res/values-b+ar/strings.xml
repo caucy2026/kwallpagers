@@ -11,4 +11,5 @@
   <string name="description">تكرار بلا صوت. المس أي شاشة للخروج.</string>
   <string name="silver_title">حُلي فضية</string>
   <string name="exit_button">خروج</string>
+  <string name="playlist_rule">يبدأ كل تشغيل عشوائيًا بـ A أو B، ثم يتناوب A ↔ B.</string>
 </resources>

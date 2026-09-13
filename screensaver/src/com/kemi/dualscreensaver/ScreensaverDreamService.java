@@ -1,7 +1,6 @@
 package com.kemi.dualscreensaver;
 import android.app.Presentation;
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.hardware.display.DisplayManager;
 import android.os.Bundle;
 import android.service.dreams.DreamService;
@@ -17,13 +16,14 @@ import android.view.WindowManager;
 
 /** Android hosts this screen saver independently of the selector and wallpaper. */
 public final class ScreensaverDreamService extends DreamService
-        implements SharedPreferences.OnSharedPreferenceChangeListener, DisplayManager.DisplayListener {
+        implements DisplayManager.DisplayListener {
     private static final String TAG="KemiScreensaver";
     private Panel lower,upper;
     private Presentation presentation;
     private DisplayManager displays;
-    private SharedPreferences preferences;
-    private boolean running;
+    private boolean running,cleanupStarted;
+    private long session;
+    private final java.util.concurrent.atomic.AtomicBoolean exitRequested=new java.util.concurrent.atomic.AtomicBoolean();
     static void immersive(Window window) {
         window.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
         window.getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN
@@ -33,11 +33,10 @@ public final class ScreensaverDreamService extends DreamService
     }
     @Override public void onAttachedToWindow() {
         super.onAttachedToWindow();
+        cleanupStarted=false; exitRequested.set(false);
         setInteractive(false); setFullscreen(true); setScreenBright(true);
-        preferences=getSharedPreferences("screensaver",MODE_PRIVATE);
-        int id=preferences.getInt("content",1);
-        if(!ScreensaverCatalog.available(getAssets(),id)) { Log.e(TAG,"Missing content "+id); finish(); return; }
-        ScreensaverRenderer.select(id);
+        if(!ScreensaverCatalog.complete(getAssets())) { Log.e(TAG,"Both playlist videos are required"); finish(); return; }
+        session=ScreensaverRenderer.beginSession(getAssets());
         lower=new Panel(this,0); setContentView(lower); immersive(getWindow());
     }
     @Override public void onDreamingStarted() {
@@ -54,30 +53,23 @@ public final class ScreensaverDreamService extends DreamService
             Log.e(TAG,"Expected S1 displays D0 and D2 unavailable"); finish(); return;
         }
         running=true;
-        preferences.registerOnSharedPreferenceChangeListener(this);
         displays.registerDisplayListener(this,null);
         presentation=new Presentation(this,display,android.R.style.Theme_Material_NoActionBar_Fullscreen) {
             @Override protected void onCreate(Bundle state) {
                 super.onCreate(state); upper=new Panel(getContext(),2); setContentView(upper); immersive(getWindow());
             }
             @Override public boolean dispatchTouchEvent(MotionEvent event) {
-                if(event.getActionMasked()==MotionEvent.ACTION_DOWN) ScreensaverDreamService.this.finish();
+                if(event.getActionMasked()==MotionEvent.ACTION_DOWN) requestExit("D2-touch");
                 return true;
             }
             @Override public boolean dispatchKeyEvent(KeyEvent event) {
-                if(event.getAction()==KeyEvent.ACTION_DOWN) ScreensaverDreamService.this.finish();
+                if(event.getAction()==KeyEvent.ACTION_DOWN) requestExit("D2-key");
                 return true;
             }
         };
-        try { presentation.show(); lower.refresh(); Log.i(TAG,"Dream started content="+preferences.getInt("content",1)+" D2 D0"); }
+        try { presentation.show(); lower.refresh(); Log.i(TAG,"Dream started session="+session+" with one shared randomized playlist D2 D0"); }
         catch(WindowManager.InvalidDisplayException | WindowManager.BadTokenException e) {
             Log.e(TAG,"Secondary display unavailable",e); finish();
-        }
-    }
-    @Override public void onSharedPreferenceChanged(SharedPreferences prefs,String key) {
-        if("content".equals(key)) {
-            int id=prefs.getInt(key,1);
-            if(ScreensaverCatalog.available(getAssets(),id)) ScreensaverRenderer.select(id);
         }
     }
     @Override public void onDisplayAdded(int id) {}
@@ -85,13 +77,31 @@ public final class ScreensaverDreamService extends DreamService
         if(lower!=null) lower.refresh(); if(upper!=null) upper.refresh();
     }
     @Override public void onDisplayRemoved(int id) { if(id==0 || id==2) finish(); }
+    @Override public boolean dispatchTouchEvent(MotionEvent event) {
+        if(event.getActionMasked()==MotionEvent.ACTION_DOWN) requestExit("D0-touch");
+        return true;
+    }
+    @Override public boolean dispatchKeyEvent(KeyEvent event) {
+        if(event.getAction()==KeyEvent.ACTION_DOWN) requestExit("D0-key");
+        return true;
+    }
+    private void requestExit(String source) {
+        if(!exitRequested.compareAndSet(false,true)) return;
+        Log.i(TAG,"Exit requested session="+session+" source="+source+" targets=D2 D0");
+        stopPanels();
+        finish();
+    }
     private void stopPanels() {
-        running=false;
-        if(preferences!=null) preferences.unregisterOnSharedPreferenceChangeListener(this);
+        if(cleanupStarted) return;
+        cleanupStarted=true; running=false;
+        long start=android.os.SystemClock.elapsedRealtime();
         if(displays!=null) displays.unregisterDisplayListener(this);
+        boolean released=ScreensaverRenderer.endSession();
         if(lower!=null) lower.release();
         if(upper!=null) upper.release();
         if(presentation!=null) { presentation.dismiss(); presentation=null; }
+        Log.i(TAG,"Cleanup complete session="+session+" targets=D2 D0 decoderReleased="+released
+            +" elapsedMs="+(android.os.SystemClock.elapsedRealtime()-start));
     }
     @Override public void onDreamingStopped() { stopPanels(); super.onDreamingStopped(); }
     @Override public void onDetachedFromWindow() { stopPanels(); lower=null; upper=null; super.onDetachedFromWindow(); }
@@ -102,6 +112,7 @@ public final class ScreensaverDreamService extends DreamService
         int width,height;
         Panel(Context context,int id) { super(context); displayId=id; getHolder().addCallback(this); }
         @Override public void surfaceCreated(SurfaceHolder holder) {
+            if(cleanupStarted) return;
             renderer=new ScreensaverRenderer(getAssets(),holder.getSurface(),displayId);
             width=holder.getSurfaceFrame().width(); height=holder.getSurfaceFrame().height(); refresh();
         }

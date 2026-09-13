@@ -11,4 +11,5 @@
   <string name="description">Repetição sem som. Toque em qualquer tela para sair.</string>
   <string name="silver_title">Adornos de prata</string>
   <string name="exit_button">Sair</string>
+  <string name="playlist_rule">A cada início, escolhe A ou B aleatoriamente e depois alterna A ↔ B.</string>
 </resources>

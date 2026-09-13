@@ -11,4 +11,5 @@
   <string name="description">無音でループ再生。どちらかの画面をタッチして終了。</string>
   <string name="silver_title">銀の装飾</string>
   <string name="exit_button">終了</string>
+  <string name="playlist_rule">開始時に A または B をランダムに選び、その後 A ↔ B を交互に再生します。</string>
 </resources>

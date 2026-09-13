@@ -11,4 +11,5 @@
   <string name="description">නිහඬව නැවත ධාවනය වේ. පිටවීමට ඕනෑම තිරයක් ස්පර්ශ කරන්න.</string>
   <string name="silver_title">රිදී ආභරණ</string>
   <string name="exit_button">පිටවන්න</string>
+  <string name="playlist_rule">සෑම ආරම්භයකදීම A හෝ B අහඹු ලෙස තෝරා, පසුව A ↔ B මාරුවෙන් මාරුවට ධාවනය වේ.</string>
 </resources>

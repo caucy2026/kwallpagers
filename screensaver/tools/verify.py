@@ -29,6 +29,7 @@ assert ui.attrib['package']=='com.kemi.dualscreensaver'
 assert service.attrib['package']=='com.kemi.dualscreensaver.service'
 dream=service.find('application/service'); assert dream.attrib['{'+ns['a']+'}permission']=='android.permission.BIND_DREAM_SERVICE'
 assert service.find('application/service/intent-filter/action').attrib['{'+ns['a']+'}name']=='android.service.dreams.DreamService'
-assert service.find('permission').attrib['{'+ns['a']+'}protectionLevel']=='signature'
+assert service.find('application/receiver') is None
+assert service.find('permission') is None
 assert 'WallpaperService' not in (p/'AndroidManifest-service.xml').read_text()
-print('PASS: separate packages, DreamService binding and signature-protected selection')
+print('PASS: separate packages, DreamService binding and no cross-package manual selection')

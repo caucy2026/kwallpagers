@@ -15,7 +15,6 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
 import java.io.InputStream;
-import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -24,18 +23,32 @@ import java.util.concurrent.TimeUnit;
 final class ScreensaverRenderer {
     private static final String TAG = "KemiScreensaverVideo";
     private static Hub shared;
-    private static int selected = 1;
-    static synchronized void select(int id) {
-        if (!ScreensaverCatalog.valid(id)) throw new IllegalArgumentException("content");
-        selected = id;
-        if (shared != null) shared.handler.post(() -> shared.select(id));
+    private static final java.util.concurrent.atomic.AtomicLong sessions=new java.util.concurrent.atomic.AtomicLong();
+    static synchronized long beginSession(AssetManager assets) {
+        if(shared==null) shared=new Hub(assets);
+        final Hub hub=shared;
+        final long session=sessions.incrementAndGet();
+        hub.handler.post(() -> hub.beginSession(session));
+        return session;
+    }
+    static boolean endSession() {
+        final Hub old;
+        synchronized(ScreensaverRenderer.class) { old=shared; shared=null; }
+        if(old==null) return true;
+        CountDownLatch done=new CountDownLatch(1);
+        if(!old.handler.post(() -> {
+            try { old.shutdown(); } finally { done.countDown(); }
+        })) return !old.thread.isAlive();
+        try { return done.await(2,TimeUnit.SECONDS) && old.player==null
+                && old.decoderSurface==null && old.decoderTexture==null && old.targets.isEmpty() && !old.initialized; }
+        catch(InterruptedException e) { Thread.currentThread().interrupt(); return false; }
     }
     private final Hub hub;
     private final Target target;
 
     ScreensaverRenderer(AssetManager assets, Surface output, int displayId) {
         synchronized (ScreensaverRenderer.class) {
-            if (shared == null) shared = new Hub(assets, selected);
+            if (shared == null) shared = new Hub(assets);
             hub = shared;
         }
         target = new Target(output,displayId);
@@ -45,7 +58,7 @@ final class ScreensaverRenderer {
     }
     void destroy() {
         CountDownLatch done = new CountDownLatch(1);
-        hub.handler.post(() -> { try { hub.remove(target); } finally { done.countDown(); } });
+        if(!hub.handler.post(() -> { try { hub.remove(target); } finally { done.countDown(); } })) return;
         try { done.await(2,TimeUnit.SECONDS); }
         catch (InterruptedException e) { Thread.currentThread().interrupt(); }
     }
@@ -63,6 +76,7 @@ final class ScreensaverRenderer {
 
     private static final class Hub {
         final Handler handler;
+        final HandlerThread thread;
         final AssetManager assets;
         final Set<Target> targets = new java.util.TreeSet<>((a,b) -> Integer.compare(b.displayId,a.displayId));
         EGLDisplay display = EGL14.EGL_NO_DISPLAY;
@@ -71,7 +85,7 @@ final class ScreensaverRenderer {
         EGLConfig config;
         boolean initialized,hasFrame;
         int imageProgram,videoProgram,videoTexture,playingTheme;
-        long frameId;
+        final PlaybackSequence sequence=new PlaybackSequence(new java.util.Random());
         MediaPlayer player;
         SurfaceTexture decoderTexture;
         Surface decoderSurface;
@@ -80,10 +94,11 @@ final class ScreensaverRenderer {
         static final String FRAGMENT="precision mediump float; varying vec2 vTex; uniform sampler2D uTexture; void main(){gl_FragColor=texture2D(uTexture,vTex);}";
         static final String VIDEO_FRAGMENT="#extension GL_OES_EGL_image_external : require\nprecision mediump float; varying vec2 vTex; uniform samplerExternalOES uTexture; void main(){gl_FragColor=texture2D(uTexture,vTex);}";
 
-        int selected;
-        Hub(AssetManager assets, int selected) {
-            this.assets=assets; this.selected=selected;
-            HandlerThread thread=new HandlerThread("ScreensaverSharedFrame"); thread.start();
+        int selected=1;
+        long loggedItem=-1;
+        Hub(AssetManager assets) {
+            this.assets=assets;
+            thread=new HandlerThread("ScreensaverSharedFrame"); thread.start();
             handler=new Handler(thread.getLooper());
         }
         void configure(Target t,int width,int height,int rotation,boolean visible) {
@@ -101,15 +116,22 @@ final class ScreensaverRenderer {
                 reconcileVideo();
             } catch(Exception e) { Log.e(TAG,"Configure D"+t.displayId,e); }
         }
-        void select(int id) {
-            if (selected == id) return;
-            selected=id;
-            if (!initialized) return;
+        void beginSession(long session) {
+            if(initialized) makeCurrent(offscreen);
+            stopVideo(); sequence.start(session); selected=sequence.current();
+            Log.i(TAG,"Playlist session="+sequence.session()+" first="+selected+" order="+selected+" "+(3-selected));
+            for(Target t:targets) t.theme=selected;
+        }
+        void shutdown() {
+            sequence.stop();
             try {
-                makeCurrent(offscreen); stopVideo();
-                for(Target t:targets) { t.theme=id; drawPoster(t); }
-                reconcileVideo();
-            } catch(Exception e) { Log.e(TAG,"Content switch failed",e); }
+                if(initialized) makeCurrent(offscreen);
+                stopVideo();
+                for(Target target:new java.util.ArrayList<>(targets)) remove(target);
+                Log.i(TAG,"Session released session="+sequence.session()+" frames="+sequence.frame()
+                    +" targets="+targets.size()+" player="+(player==null?"none":"present")
+                    +" decoderSurface="+(decoderSurface==null?"none":"present"));
+            } finally { thread.quitSafely(); }
         }
         void initialize() {
             display=EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY); int[] versions=new int[2];
@@ -147,7 +169,7 @@ final class ScreensaverRenderer {
         void reconcileVideo() {
             int wanted=0, panels=0;
             for(Target t:targets) if(t.videoVisible() && t.window!=EGL14.EGL_NO_SURFACE) { wanted=t.theme; panels++; }
-            if(panels!=2) wanted=0;
+            if(panels!=2 || !sequence.active()) wanted=0;
             if(wanted==0) stopVideo();
             else if(player==null || playingTheme!=wanted) {
                 stopVideo();
@@ -161,34 +183,36 @@ final class ScreensaverRenderer {
             videoTexture=texture(GLES11Ext.GL_TEXTURE_EXTERNAL_OES);
             decoderTexture=new SurfaceTexture(videoTexture);
             decoderTexture.setDefaultBufferSize(2560,1920);
-            decoderTexture.setOnFrameAvailableListener(st -> {
-                if(st!=decoderTexture) return;
-                try {
-                    makeCurrent(offscreen);
-                    // Exactly ONE acquisition. The texture and timestamp cannot change
-                    // while this single handler submits both halves of this frame.
-                    st.updateTexImage(); st.getTransformMatrix(textureMatrix);
-                    hasFrame=true; frameId++;
-                    long timestamp=st.getTimestamp();
-                    long presentAt=System.nanoTime()+33_333_333L;
-                    StringBuilder rendered=new StringBuilder();
-                    for(Target t:targets) if(t.videoVisible() && t.theme==playingTheme) {
-                        drawVideo(t,presentAt); rendered.append('D').append(t.displayId).append(' ');
-                    }
-                    if(frameId%60==1) Log.i(TAG,"Shared theme="+playingTheme+" frame="+frameId+" pts="+timestamp+" targets="+rendered);
-                } catch(Exception e) { Log.e(TAG,"Shared frame failed",e); }
-            },handler);
+            decoderTexture.setOnFrameAvailableListener(st -> acquireAndRender(st),handler);
             decoderSurface=new Surface(decoderTexture);
             MediaPlayer mp=new MediaPlayer(); player=mp;
-            mp.setVolume(0,0); mp.setLooping(true); mp.setSurface(decoderSurface);
+            mp.setVolume(0,0); mp.setLooping(false); mp.setSurface(decoderSurface);
             try(AssetFileDescriptor fd=assets.openFd(ScreensaverCatalog.stem(theme)+"_video.mp4")) {
                 mp.setDataSource(fd.getFileDescriptor(),fd.getStartOffset(),fd.getLength());
             }
+            final long session=sequence.session(), item=sequence.item();
             mp.setOnPreparedListener(p -> {
-                if(player!=p) return;
+                if(player!=p || !sequence.matches(session,item)) return;
                 p.start();
-                Log.i(TAG,"Single decoder theme="+theme+" playing "+p.getVideoWidth()+"x"+p.getVideoHeight()+" duration="+p.getDuration());
+                Log.i(TAG,"Single decoder session="+session+" item="+item+" content="+theme+" playing "+p.getVideoWidth()+"x"+p.getVideoHeight()+" duration="+p.getDuration());
             });
+            mp.setOnCompletionListener(p -> handler.post(() -> {
+                if(player!=p || !sequence.matches(session,item)) return;
+                try {
+                    // Latch any final queued buffer before releasing this decoder.
+                    acquireAndRender(decoderTexture);
+                    long durationNs=p.getDuration()*1_000_000L;
+                    if(!sequence.completed(session,item,durationNs)) return;
+                    int next=sequence.current();
+                    Log.i(TAG,"Completed session="+session+" item="+item+" content="+theme+" next="+next+" lastFrame="+sequence.frame());
+                    makeCurrent(offscreen); stopVideo();
+                    selected=next;
+                    for(Target t:targets) t.theme=next;
+                    // Do not clear either window while preparing the next item:
+                    // both retain the last fully rendered frame until a new frame is ready.
+                    reconcileVideo();
+                } catch(Exception e) { Log.e(TAG,"Playlist advance failed",e); stopVideo(); }
+            }));
             mp.setOnErrorListener((p,what,extra) -> {
                 Log.e(TAG,"Shared decoder error "+what+"/"+extra);
                 handler.post(() -> {
@@ -198,6 +222,27 @@ final class ScreensaverRenderer {
                 return true;
             });
             mp.prepareAsync();
+        }
+        void acquireAndRender(SurfaceTexture st) {
+            if(st==null || st!=decoderTexture || !sequence.active()) return;
+            try {
+                makeCurrent(offscreen);
+                st.updateTexImage(); st.getTransformMatrix(textureMatrix);
+                PlaybackSequence.Frame frame=sequence.acquired(st.getTimestamp());
+                if(frame==null) return;
+                hasFrame=true;
+                long presentAt=System.nanoTime()+33_333_333L;
+                StringBuilder rendered=new StringBuilder();
+                for(Target t:targets) if(t.videoVisible() && t.theme==frame.content) {
+                    drawVideo(t,presentAt); rendered.append('D').append(t.displayId).append(' ');
+                }
+                if(frame.number%60==1 || frame.item!=loggedItem) {
+                    loggedItem=frame.item;
+                    Log.i(TAG,
+                    "Shared session="+frame.session+" item="+frame.item+" content="+frame.content
+                    +" frame="+frame.number+" pts="+frame.pts+" timeline="+frame.timeline+" targets="+rendered);
+                }
+            } catch(Exception e) { Log.e(TAG,"Shared frame failed",e); }
         }
         void stopVideo() {
             if(player!=null) { MediaPlayer old=player; player=null; old.release(); Log.i(TAG,"Shared decoder released"); }

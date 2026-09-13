@@ -41,7 +41,7 @@ for kind in ui service; do
     SOURCES=("$SRC/SettingsActivity.java" "$SRC/ScreensaverCatalog.java")
     MANIFEST="$APP_DIR/AndroidManifest.xml"; NAME=双屏动态屏保
   else
-    SOURCES=("$SRC/ContentReceiver.java" "$SRC/ScreensaverDreamService.java" "$SRC/ScreensaverRenderer.java" "$SRC/ScreensaverCatalog.java" "$SRC/WallpaperLayout.java" "$SRC/VideoFrameLayout.java")
+    SOURCES=("$SRC/PlaybackSequence.java" "$SRC/ScreensaverDreamService.java" "$SRC/ScreensaverRenderer.java" "$SRC/ScreensaverCatalog.java" "$SRC/WallpaperLayout.java" "$SRC/VideoFrameLayout.java")
     MANIFEST="$APP_DIR/AndroidManifest-service.xml"; NAME=双屏动态屏保服务
   fi
   javac -source 8 -target 8 -classpath "$ANDROID_JAR" -d "$STAGE/$kind/classes" "${SOURCES[@]}"

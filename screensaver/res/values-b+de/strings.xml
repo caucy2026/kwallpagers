@@ -11,4 +11,5 @@
   <string name="description">Stumme Endlosschleife. Zum Beenden einen Bildschirm berühren.</string>
   <string name="silver_title">Silberschmuck</string>
   <string name="exit_button">Beenden</string>
+  <string name="playlist_rule">Jeder Start beginnt zufällig mit A oder B, danach abwechselnd A ↔ B.</string>
 </resources>

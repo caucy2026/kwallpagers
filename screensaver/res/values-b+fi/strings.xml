@@ -11,4 +11,5 @@
   <string name="description">Äänetön toisto. Poistu koskettamalla jompaakumpaa näyttöä.</string>
   <string name="silver_title">Hopeakorut</string>
   <string name="exit_button">Poistu</string>
+  <string name="playlist_rule">Alussa valitaan satunnaisesti A tai B, sitten toistetaan vuorotellen A ↔ B.</string>
 </resources>

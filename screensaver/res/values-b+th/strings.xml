@@ -11,4 +11,5 @@
   <string name="description">เล่นวนแบบไม่มีเสียง แตะหน้าจอใดก็ได้เพื่อออก</string>
   <string name="silver_title">เครื่องประดับเงิน</string>
   <string name="exit_button">ออก</string>
+  <string name="playlist_rule">แต่ละครั้งเริ่มด้วย A หรือ B แบบสุ่ม แล้วเล่นสลับ A ↔ B</string>
 </resources>

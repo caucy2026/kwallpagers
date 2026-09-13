@@ -11,4 +11,5 @@
   <string name="description">आवाजाशिवाय पुनरावृत्ती. बाहेर पडण्यासाठी कोणत्याही स्क्रीनला स्पर्श करा.</string>
   <string name="silver_title">चांदीचे दागिने</string>
   <string name="exit_button">बाहेर पडा</string>
+  <string name="playlist_rule">प्रत्येक वेळी A किंवा B यादृच्छिकपणे सुरू होते, नंतर A ↔ B आळीपाळीने चालतात.</string>
 </resources>

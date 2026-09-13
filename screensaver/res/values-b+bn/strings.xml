@@ -11,4 +11,5 @@
   <string name="description">শব্দহীন পুনরাবৃত্তি। বের হতে যেকোনো পর্দা স্পর্শ করুন।</string>
   <string name="silver_title">রুপালি অলংকার</string>
   <string name="exit_button">প্রস্থান</string>
+  <string name="playlist_rule">প্রতিবার এলোমেলোভাবে A বা B দিয়ে শুরু হয়, তারপর A ↔ B পালাক্রমে চলে।</string>
 </resources>

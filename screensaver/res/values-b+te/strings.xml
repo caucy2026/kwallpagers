@@ -11,4 +11,5 @@
   <string name="description">శబ్దం లేకుండా పునరావృతం. నిష్క్రమించడానికి ఏ తెరనైనా తాకండి.</string>
   <string name="silver_title">వెండి ఆభరణాలు</string>
   <string name="exit_button">నిష్క్రమించు</string>
+  <string name="playlist_rule">ప్రతి ప్రారంభంలో A లేదా B యాదృచ్ఛికంగా ఎంచుకోబడుతుంది, తర్వాత A ↔ B మారుతూ ప్లే అవుతాయి.</string>
 </resources>

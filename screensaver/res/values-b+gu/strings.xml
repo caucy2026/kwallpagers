@@ -11,4 +11,5 @@
   <string name="description">અવાજ વગર પુનરાવર્તન. બહાર નીકળવા કોઈપણ સ્ક્રીનને સ્પર્શ કરો.</string>
   <string name="silver_title">ચાંદીના આભૂષણો</string>
   <string name="exit_button">બહાર નીકળો</string>
+  <string name="playlist_rule">દર વખતે A અથવા B આકસ્મિક રીતે શરૂ થાય છે, પછી A ↔ B વારાફરતી ચાલે છે.</string>
 </resources>
