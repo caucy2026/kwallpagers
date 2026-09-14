@@ -7,6 +7,7 @@ import android.os.Process;
 import android.os.SystemClock;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -197,17 +198,21 @@ final class PerformanceSampler {
     }
 
     private AppUsage[] readAppUsage(long systemDelta) {
-        List<ActivityManager.RunningAppProcessInfo> running=activityManager.getRunningAppProcesses();
-        if(running==null) running=Collections.emptyList();
         Map<String,MutableUsage> grouped=new HashMap<>();
         Map<Integer,Long> currentTicks=new HashMap<>();
-        for(ActivityManager.RunningAppProcessInfo process:running) {
-            int pid=process.pid;
+        File[] entries=new File("/proc").listFiles();
+        if(entries==null) entries=new File[0];
+        for(File entry:entries) {
+            String entryName=entry.getName();
+            if(!entryName.matches("[0-9]+")) continue;
+            int pid;
+            try { pid=Integer.parseInt(entryName); } catch(NumberFormatException ignored) { continue; }
             long ticks=readProcessTicks(pid); currentTicks.put(pid,ticks);
             Long before=previousAppTicks.get(pid);
             float cpu=Float.NaN;
             if(before!=null && systemDelta>0L) cpu=Math.max(0f,100f*CPU_COUNT*(ticks-before)/systemDelta);
-            String name=process.processName==null ? "pid "+pid : process.processName;
+            String name=readProcessName(pid);
+            if(name.length()==0) name="pid "+pid;
             int colon=name.indexOf(':'); if(colon>0) name=name.substring(0,colon);
             MutableUsage value=grouped.get(name);
             if(value==null) { value=new MutableUsage(name); grouped.put(name,value); }
@@ -216,7 +221,10 @@ final class PerformanceSampler {
         }
         previousAppTicks.clear(); previousAppTicks.putAll(currentTicks);
         List<AppUsage> result=new ArrayList<>();
-        for(MutableUsage value:grouped.values()) result.add(new AppUsage(value.name,value.cpu,value.rssKb));
+        for(MutableUsage value:grouped.values()) {
+            if(value.rssKb>0L || (!Float.isNaN(value.cpu) && value.cpu>0f))
+                result.add(new AppUsage(value.name,value.cpu,value.rssKb));
+        }
         Collections.sort(result,new Comparator<AppUsage>() {
             @Override public int compare(AppUsage a,AppUsage b) {
                 float ac=Float.isNaN(a.cpuPercent)?-1f:a.cpuPercent;
@@ -238,6 +246,20 @@ final class PerformanceSampler {
             }
         } catch(IOException|RuntimeException ignored) { }
         return 0L;
+    }
+
+    private static String readProcessName(int pid) {
+        try(BufferedReader reader=new BufferedReader(new FileReader("/proc/"+pid+"/cmdline"))) {
+            String value=reader.readLine();
+            if(value!=null) {
+                value=value.replace('\u0000',' ').trim();
+                if(value.length()>0) return value;
+            }
+        } catch(IOException|RuntimeException ignored) { }
+        try(BufferedReader reader=new BufferedReader(new FileReader("/proc/"+pid+"/comm"))) {
+            String value=reader.readLine();
+            return value==null?"":("["+value.trim()+"]");
+        } catch(IOException|RuntimeException ignored) { return ""; }
     }
 
     static String mib(long kb) { return String.format(Locale.US,"%.1fM",kb/1024f); }
