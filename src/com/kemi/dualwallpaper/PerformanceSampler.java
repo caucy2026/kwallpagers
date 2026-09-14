@@ -10,6 +10,7 @@ import android.system.Os;
 import android.system.OsConstants;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -122,7 +123,7 @@ final class PerformanceSampler {
                 appCpu = Math.max(0f, appCpu);
             }
         }
-        AppUsage[] apps=includeApps ? readAppUsage(now) : new AppUsage[0];
+        AppUsage[] apps=includeApps ? readAppUsage(now,total) : new AppUsage[0];
         if(!includeApps) {
             previousAppTicks.clear();
             previousSystemProcessTicks.clear();
@@ -234,7 +235,7 @@ final class PerformanceSampler {
         }
     }
 
-    private AppUsage[] readAppUsage(long now) {
+    private AppUsage[] readAppUsage(long now,float totalCpuPercent) {
         long intervalMs=previousAppSampleMs==0L?0L:now-previousAppSampleMs;
         Map<Integer,Long> currentTicks=new HashMap<>();
         Map<Integer,Long> currentSystemProcessTicks=new HashMap<>();
@@ -287,20 +288,34 @@ final class PerformanceSampler {
             long pssKb=pssByUid.containsKey(uid)?pssByUid.get(uid):0L;
             if(pssKb>0L || (!Float.isNaN(cpu) && cpu>0f)) result.add(new AppUsage(name,cpu,pssKb));
         }
-        // Platform-signed system apps share uid 1000. Split those by PID so KEMI,
-        // nlaitools and the other system processes are not merged into one row.
-        for(ActivityManager.RunningAppProcessInfo process:running) {
-            if(process.uid!=Process.SYSTEM_UID) continue;
-            long ticks=readProcessTicks(process.pid);
-            currentSystemProcessTicks.put(process.pid,ticks);
-            Long before=previousSystemProcessTicks.get(process.pid);
+        // Native services, kernel threads and platform apps use system UIDs. They
+        // remain readable to this system_app domain, so preserve ADB's per-PID view.
+        File[] processes=new File("/proc").listFiles();
+        if(processes==null) processes=new File[0];
+        for(File process:processes) {
+            String value=process.getName();
+            if(!value.matches("[0-9]+")) continue;
+            int pid;
+            try { pid=Integer.parseInt(value); } catch(NumberFormatException ignored) { continue; }
+            int uid=readProcessUid(pid);
+            if(uid<0 || uid>=10000) continue;
+            long ticks=readProcessTicks(pid);
+            currentSystemProcessTicks.put(pid,ticks);
+            Long before=previousSystemProcessTicks.get(pid);
             float cpu=Float.NaN;
             if(before!=null && intervalMs>0L)
                 cpu=Math.max(0f,100000f*(ticks-before)/(CLOCK_TICKS_PER_SECOND*intervalMs));
-            long pssKb=pssByPid.containsKey(process.pid)?pssByPid.get(process.pid):0L;
-            String name=nameByPid.get(process.pid);
-            if(name==null || name.length()==0) name="pid "+process.pid;
-            if(pssKb>0L || (!Float.isNaN(cpu) && cpu>0f)) result.add(new AppUsage(name,cpu,pssKb));
+            long memoryKb=pssByPid.containsKey(pid)?pssByPid.get(pid):readStatusKb(pid,"VmRSS:");
+            String name=nameByPid.get(pid);
+            if(name==null || name.length()==0) name=readProcessName(pid);
+            if(name.length()==0) name="pid "+pid;
+            if(memoryKb>0L || (!Float.isNaN(cpu) && cpu>0f)) result.add(new AppUsage(name,cpu,memoryKb));
+        }
+        if(intervalMs>0L && !Float.isNaN(totalCpuPercent)) {
+            float assigned=0f;
+            for(AppUsage usage:result) if(!Float.isNaN(usage.cpuPercent)) assigned+=usage.cpuPercent;
+            float residual=totalCpuPercent-assigned;
+            if(residual>0.5f) result.add(new AppUsage("system/irq/unattributed",residual,0L));
         }
         previousAppTicks.clear(); previousAppTicks.putAll(currentTicks);
         previousSystemProcessTicks.clear(); previousSystemProcessTicks.putAll(currentSystemProcessTicks);
@@ -326,6 +341,18 @@ final class PerformanceSampler {
             }
         } catch(IOException|RuntimeException ignored) { }
         return 0L;
+    }
+
+    private static int readProcessUid(int pid) {
+        try(BufferedReader reader=new BufferedReader(new FileReader("/proc/"+pid+"/status"))) {
+            String line;
+            while((line=reader.readLine())!=null) {
+                if(!line.startsWith("Uid:")) continue;
+                String[] values=line.substring(4).trim().split("\\s+");
+                return values.length==0?-1:Integer.parseInt(values[0]);
+            }
+        } catch(IOException|RuntimeException ignored) { }
+        return -1;
     }
 
     private static String readProcessName(int pid) {

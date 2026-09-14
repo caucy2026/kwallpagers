@@ -343,7 +343,7 @@ final class WallpaperRenderer {
                 int pages=Math.max(1,(s.apps.length+APP_PAGE_SIZE-1)/APP_PAGE_SIZE);
                 if(debugPage>=pages) debugPage=pages-1;
                 y+=45; paint.setTextSize(20); paint.setFakeBoldText(false);
-                canvas.drawText("APP CPU / PSS   "+(debugPage+1)+"/"+pages,26,y,paint);
+                canvas.drawText("PROCESS CPU / MEM   "+(debugPage+1)+"/"+pages,26,y,paint);
                 paint.setTextSize(17);
                 int start=debugPage*APP_PAGE_SIZE,end=Math.min(start+APP_PAGE_SIZE,s.apps.length);
                 for(int i=start;i<end;i++) {
