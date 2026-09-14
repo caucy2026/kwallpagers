@@ -301,7 +301,9 @@ final class WallpaperRenderer {
             for(int i=0;i<s.coreCpuPercent.length;i++) {
                 if(i>0 && i%2==0) { canvas.drawText(row.toString(),26,y,paint); row.setLength(0); y+=32; }
                 if(row.length()>0) row.append("   ");
-                row.append("CPU").append(i).append(' ').append(PerformanceSampler.percent(s.coreCpuPercent[i]));
+                row.append("CPU").append(i).append(' ')
+                        .append(PerformanceSampler.percent(s.coreCpuPercent[i])).append(' ')
+                        .append(PerformanceSampler.ghz(s.coreMaxFrequencyKhz[i]));
             }
             canvas.drawText(row.toString(),26,y,paint);
             y+=40; paint.setTextSize(23);
@@ -326,10 +328,10 @@ final class WallpaperRenderer {
         }
         static String shortName(String name) {
             if(name==null) return "unknown";
-            if(name.length()<=23) return name;
-            int dot=name.lastIndexOf('.');
-            String tail=dot>=0?name.substring(dot+1):name;
-            return tail.length()<=23?tail:tail.substring(0,23);
+            int space=name.indexOf(' '); if(space>0) name=name.substring(0,space);
+            int slash=name.lastIndexOf('/'); if(slash>=0 && slash+1<name.length()) name=name.substring(slash+1);
+            if(name.length()<=34) return name;
+            return "…"+name.substring(name.length()-33);
         }
         static int shader(int type,String source) {
             int s=GLES20.glCreateShader(type); GLES20.glShaderSource(s,source); GLES20.glCompileShader(s);
