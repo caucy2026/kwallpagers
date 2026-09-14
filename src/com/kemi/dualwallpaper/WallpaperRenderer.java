@@ -73,6 +73,7 @@ final class WallpaperRenderer {
         boolean initialized,hasFrame;
         int imageProgram,videoProgram,videoTexture,playingTheme,overlayTexture;
         boolean debugDetailed;
+        boolean debugRefreshScheduled;
         int debugPage;
         static final int APP_PAGE_SIZE=18;
         PerformanceSampler.Sample overlaySample;
@@ -104,12 +105,14 @@ final class WallpaperRenderer {
                 if(t.videoVisible() && t.theme==playingTheme && hasFrame) drawVideo(t,System.nanoTime()+41_666_667L);
                 else drawPoster(t);
                 reconcileVideo();
+                ensureDebugRefresh();
             } catch(Exception e) { Log.e(TAG,"Configure D"+t.displayId,e); }
         }
         void onTap(Target t,float x,float y) {
             int cardWidth=400, cardHeight=debugDetailed?1100:270;
             if(!t.debugEnabled || t.displayId!=2 || x<20 || y<20 || x>20+cardWidth || y>20+cardHeight) return;
-            if(!debugDetailed) { debugDetailed=true; debugPage=0; }
+            boolean opening=!debugDetailed;
+            if(opening) { debugDetailed=true; debugPage=0; }
             else {
                 int count=overlaySample==null?0:overlaySample.apps.length;
                 int pages=Math.max(1,(count+APP_PAGE_SIZE-1)/APP_PAGE_SIZE);
@@ -117,10 +120,38 @@ final class WallpaperRenderer {
                 if(debugPage>=pages) { debugDetailed=false; debugPage=0; }
             }
             overlaySample=null;
+            redrawVisibleTargets();
+            ensureDebugRefresh();
+        }
+        void redrawVisibleTargets() {
             for(Target item:targets) if(item.visible && item.window!=EGL14.EGL_NO_SURFACE) {
                 if(item.videoVisible() && hasFrame) drawVideo(item,System.nanoTime()+41_666_667L);
                 else drawPoster(item);
             }
+        }
+        void ensureDebugRefresh() {
+            if(debugRefreshScheduled) return;
+            boolean enabled=false;
+            for(Target item:targets) {
+                if(item.visible && item.debugEnabled && item.displayId==2 && !item.destroyed) {
+                    enabled=true;
+                    break;
+                }
+            }
+            if(!enabled) return;
+            debugRefreshScheduled=true;
+            handler.postDelayed(() -> {
+                debugRefreshScheduled=false;
+                boolean keep=false;
+                for(Target item:targets) {
+                    if(!item.visible || !item.debugEnabled || item.displayId!=2 || item.destroyed
+                            || item.window==EGL14.EGL_NO_SURFACE) continue;
+                    keep=true;
+                    // Video already redraws this card with its normal 24 fps frame path.
+                    if(!item.videoVisible()) drawPoster(item);
+                }
+                if(keep) ensureDebugRefresh();
+            },3000L);
         }
         void initialize() {
             display=EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY); int[] versions=new int[2];

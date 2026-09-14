@@ -68,7 +68,7 @@ final class PerformanceSampler {
 
     private static final int CPU_COUNT = 8;
     private static final long CLOCK_TICKS_PER_SECOND = Math.max(1L,Os.sysconf(OsConstants._SC_CLK_TCK));
-    private static final long MIN_SAMPLE_INTERVAL_MS = 1000L;
+    private static final long MIN_SAMPLE_INTERVAL_MS = 3000L;
     private final ActivityManager activityManager;
     private CpuTimes previousCpuTimes;
     private long previousProcessTicks = -1L;
