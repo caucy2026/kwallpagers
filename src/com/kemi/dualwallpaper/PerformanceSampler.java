@@ -2,6 +2,7 @@ package com.kemi.dualwallpaper;
 
 import android.app.ActivityManager;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.os.Debug;
 import android.os.Process;
 import android.os.SystemClock;
@@ -9,7 +10,6 @@ import android.system.Os;
 import android.system.OsConstants;
 
 import java.io.BufferedReader;
-import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -70,15 +70,18 @@ final class PerformanceSampler {
     private static final long CLOCK_TICKS_PER_SECOND = Math.max(1L,Os.sysconf(OsConstants._SC_CLK_TCK));
     private static final long MIN_SAMPLE_INTERVAL_MS = 3000L;
     private final ActivityManager activityManager;
+    private final PackageManager packageManager;
     private CpuTimes previousCpuTimes;
     private long previousProcessTicks = -1L;
     private long previousSampleMs;
     private final Map<Integer,Long> previousAppTicks = new HashMap<>();
+    private final Map<Integer,Long> previousSystemProcessTicks = new HashMap<>();
     private long previousAppSampleMs;
     private Sample latest;
 
     PerformanceSampler(Context context) {
         activityManager = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
+        packageManager = context.getPackageManager();
     }
 
     Sample sampleFromExistingDraw(boolean includeApps) {
@@ -105,7 +108,7 @@ final class PerformanceSampler {
         long systemDelta = current != null && previousCpuTimes != null
                 ? current.total[0]-previousCpuTimes.total[0] : 0L;
         if (current != null && previousCpuTimes != null) {
-            total = usage(previousCpuTimes.total[0], previousCpuTimes.total[1],
+            total = CPU_COUNT * usage(previousCpuTimes.total[0], previousCpuTimes.total[1],
                     current.total[0], current.total[1]);
             for (int i = 0; i < CPU_COUNT; i++) {
                 cores[i] = usage(previousCpuTimes.cores[i][0], previousCpuTimes.cores[i][1],
@@ -120,7 +123,11 @@ final class PerformanceSampler {
             }
         }
         AppUsage[] apps=includeApps ? readAppUsage(now) : new AppUsage[0];
-        if(!includeApps) { previousAppTicks.clear(); previousAppSampleMs=0L; }
+        if(!includeApps) {
+            previousAppTicks.clear();
+            previousSystemProcessTicks.clear();
+            previousAppSampleMs=0L;
+        }
         if (current != null) previousCpuTimes = current;
         previousProcessTicks = processTicks;
 
@@ -230,25 +237,73 @@ final class PerformanceSampler {
     private AppUsage[] readAppUsage(long now) {
         long intervalMs=previousAppSampleMs==0L?0L:now-previousAppSampleMs;
         Map<Integer,Long> currentTicks=new HashMap<>();
+        Map<Integer,Long> currentSystemProcessTicks=new HashMap<>();
+        Map<Integer,Long> pssByUid=new HashMap<>();
+        Map<Integer,Long> pssByPid=new HashMap<>();
+        Map<Integer,String> nameByPid=new HashMap<>();
+        Map<Integer,String> nameByUid=new HashMap<>();
         List<AppUsage> result=new ArrayList<>();
-        File[] entries=new File("/proc").listFiles();
-        if(entries==null) entries=new File[0];
-        for(File entry:entries) {
-            String entryName=entry.getName();
-            if(!entryName.matches("[0-9]+")) continue;
-            int pid;
-            try { pid=Integer.parseInt(entryName); } catch(NumberFormatException ignored) { continue; }
-            long ticks=readProcessTicks(pid); currentTicks.put(pid,ticks);
-            Long before=previousAppTicks.get(pid);
+        List<ActivityManager.RunningAppProcessInfo> running=activityManager.getRunningAppProcesses();
+        if(running==null) running=Collections.emptyList();
+        int[] pids=new int[running.size()];
+        for(int i=0;i<running.size();i++) pids[i]=running.get(i).pid;
+        try {
+            Debug.MemoryInfo[] memory=activityManager.getProcessMemoryInfo(pids);
+            for(int i=0;i<running.size() && i<memory.length;i++) {
+                int uid=running.get(i).uid;
+                int pid=running.get(i).pid;
+                pssByPid.put(pid,(long)memory[i].getTotalPss());
+                pssByUid.put(uid,pssByUid.containsKey(uid)
+                        ? pssByUid.get(uid)+memory[i].getTotalPss() : memory[i].getTotalPss());
+                String processName=running.get(i).processName;
+                int colon=processName==null?-1:processName.indexOf(':');
+                if(colon>0) processName=processName.substring(0,colon);
+                if(processName!=null && processName.length()>0) nameByUid.put(uid,processName);
+                if(processName!=null && processName.length()>0) nameByPid.put(pid,processName);
+            }
+        } catch(RuntimeException ignored) { }
+        try(BufferedReader reader=new BufferedReader(new FileReader("/proc/uid_cputime/show_uid_stat"))) {
+            String line;
+            while((line=reader.readLine())!=null) {
+                String[] values=line.trim().split("\\s+");
+                if(values.length<3 || !values[0].endsWith(":")) continue;
+                int uid=Integer.parseInt(values[0].substring(0,values[0].length()-1));
+                long micros=Long.parseLong(values[1])+Long.parseLong(values[2]);
+                currentTicks.put(uid,micros);
+            }
+        } catch(IOException|RuntimeException ignored) { }
+        for(Map.Entry<Integer,Long> entry:currentTicks.entrySet()) {
+            int uid=entry.getKey();
+            if(uid<10000) continue;
+            Long before=previousAppTicks.get(uid);
+            float cpu=Float.NaN;
+            if(before!=null && intervalMs>0L)
+                cpu=Math.max(0f,(entry.getValue()-before)/(10f*intervalMs));
+            String name=nameByUid.get(uid);
+            if(name==null || name.length()==0) {
+                String[] packages=packageManager.getPackagesForUid(uid);
+                name=packages!=null && packages.length>0?packages[0]:"uid "+uid;
+            }
+            long pssKb=pssByUid.containsKey(uid)?pssByUid.get(uid):0L;
+            if(pssKb>0L || (!Float.isNaN(cpu) && cpu>0f)) result.add(new AppUsage(name,cpu,pssKb));
+        }
+        // Platform-signed system apps share uid 1000. Split those by PID so KEMI,
+        // nlaitools and the other system processes are not merged into one row.
+        for(ActivityManager.RunningAppProcessInfo process:running) {
+            if(process.uid!=Process.SYSTEM_UID) continue;
+            long ticks=readProcessTicks(process.pid);
+            currentSystemProcessTicks.put(process.pid,ticks);
+            Long before=previousSystemProcessTicks.get(process.pid);
             float cpu=Float.NaN;
             if(before!=null && intervalMs>0L)
                 cpu=Math.max(0f,100000f*(ticks-before)/(CLOCK_TICKS_PER_SECOND*intervalMs));
-            String name=readProcessName(pid);
-            if(name.length()==0) name="pid "+pid;
-            long rssKb=readStatusKb(pid,"VmRSS:");
-            if(rssKb>0L || (!Float.isNaN(cpu) && cpu>0f)) result.add(new AppUsage(name,cpu,rssKb));
+            long pssKb=pssByPid.containsKey(process.pid)?pssByPid.get(process.pid):0L;
+            String name=nameByPid.get(process.pid);
+            if(name==null || name.length()==0) name="pid "+process.pid;
+            if(pssKb>0L || (!Float.isNaN(cpu) && cpu>0f)) result.add(new AppUsage(name,cpu,pssKb));
         }
         previousAppTicks.clear(); previousAppTicks.putAll(currentTicks);
+        previousSystemProcessTicks.clear(); previousSystemProcessTicks.putAll(currentSystemProcessTicks);
         previousAppSampleMs=now;
         Collections.sort(result,new Comparator<AppUsage>() {
             @Override public int compare(AppUsage a,AppUsage b) {
