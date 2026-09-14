@@ -17,7 +17,6 @@ import android.graphics.drawable.RippleDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
-import android.view.ViewTreeObserver;
 import android.widget.HorizontalScrollView;
 import android.widget.Button;
 import android.widget.CompoundButton;
@@ -35,7 +34,9 @@ import java.util.List;
 
 public final class SettingsActivity extends Activity {
     static final String ACTION_THEME_CHANGED = "com.kemi.dualwallpaper.THEME_CHANGED";
+    static final String ACTION_DEBUG_CHANGED = "com.kemi.dualwallpaper.DEBUG_CHANGED";
     static final String EXTRA_THEME = "theme";
+    static final String EXTRA_DEBUG_ENABLED = "debug_enabled";
     private static final String SERVICE_PACKAGE = "com.kemi.dualwallpaper.service";
     private static final String SERVICE_CLASS =
             "com.kemi.dualwallpaper.DualWallpaperService";
@@ -50,12 +51,8 @@ public final class SettingsActivity extends Activity {
     private final List<Bitmap> previewBitmaps = new ArrayList<>();
     private final LinearLayout[] cards = new LinearLayout[THEME_COUNT];
     private TextView currentTheme;
-    private TextView debugSummary;
     private ScrollView page;
-    private PerformanceSampler performanceSampler;
     private boolean debugEnabled;
-    private boolean debugSamplePosted;
-    private ViewTreeObserver.OnDrawListener debugDrawListener;
     private int selectedSet = DEFAULT_THEME;
 
     @Override protected void onCreate(Bundle state) {
@@ -87,17 +84,6 @@ public final class SettingsActivity extends Activity {
         LinearLayout headerLeft = new LinearLayout(this);
         headerLeft.setOrientation(LinearLayout.VERTICAL);
         headerLeft.addView(brand);
-        debugSummary = text("", 12, Color.WHITE, true);
-        debugSummary.setPadding(dp(10), dp(6), dp(10), dp(6));
-        debugSummary.setBackground(roundRect(Color.rgb(35, 38, 44), 10, 0, Color.TRANSPARENT));
-        debugSummary.setVisibility(debugEnabled ? View.VISIBLE : View.GONE);
-        debugSummary.setContentDescription(localText("性能详情", "Performance details"));
-        debugSummary.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View view) { showPerformanceDetails(); }
-        });
-        LinearLayout.LayoutParams debugParams = new LinearLayout.LayoutParams(-2, -2);
-        debugParams.topMargin = dp(6);
-        headerLeft.addView(debugSummary, debugParams);
         topBar.addView(headerLeft, new LinearLayout.LayoutParams(0, -2, 1));
 
         Button settings = headerButton(localText("设置", "Settings"));
@@ -177,8 +163,6 @@ public final class SettingsActivity extends Activity {
         root.addView(footer);
 
         setContentView(page);
-        installDrawIntegratedSampler();
-        if (debugEnabled) enableDebugDisplay();
         updateSelectionUi(selectedSet);
         final int initialOffset = Math.max(0, selectedSet - 2) * dp(218);
         carousel.post(new Runnable() {
@@ -210,100 +194,23 @@ public final class SettingsActivity extends Activity {
         toggle.setChecked(debugEnabled);
         content.addView(toggle, new LinearLayout.LayoutParams(-1, dp(56)));
         TextView note = text(localText(
-                "默认关闭。开启后仅随界面现有绘制采样，不启动定时刷新。",
-                "Off by default. Sampling follows existing UI draws without a refresh timer."),
+                "默认关闭。开启后，性能信息显示在桌面壁纸左上角；点击信息卡可展开详情。",
+                "Off by default. When enabled, performance data appears at the top-left of the desktop wallpaper. Tap the card for details."),
                 13, Color.rgb(110, 110, 115), false);
         content.addView(note);
         toggle.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override public void onCheckedChanged(CompoundButton button, boolean checked) {
                 debugEnabled = checked;
                 preferences.edit().putBoolean(DEBUG_ENABLED_KEY, checked).apply();
-                if (checked) enableDebugDisplay(); else disableDebugDisplay();
+                sendBroadcast(new Intent(ACTION_DEBUG_CHANGED)
+                        .setComponent(new ComponentName(SERVICE_PACKAGE, SERVICE_RECEIVER_CLASS))
+                        .putExtra(EXTRA_DEBUG_ENABLED, checked));
             }
         });
         new AlertDialog.Builder(this)
                 .setTitle(localText("设置", "Settings"))
                 .setView(content)
                 .setPositiveButton(localText("完成", "Done"), null)
-                .show();
-    }
-
-    private void installDrawIntegratedSampler() {
-        debugDrawListener = new ViewTreeObserver.OnDrawListener() {
-            @Override public void onDraw() {
-                if (!debugEnabled || debugSamplePosted) return;
-                debugSamplePosted = true;
-                debugSummary.post(new Runnable() {
-                    @Override public void run() {
-                        debugSamplePosted = false;
-                        if (!debugEnabled || performanceSampler == null) return;
-                        updateDebugSummary(performanceSampler.sampleFromExistingDraw());
-                    }
-                });
-            }
-        };
-        page.getViewTreeObserver().addOnDrawListener(debugDrawListener);
-    }
-
-    private void enableDebugDisplay() {
-        if (performanceSampler == null) performanceSampler = new PerformanceSampler(this);
-        debugSummary.setText(localText("正在采样…", "Sampling…"));
-        debugSummary.setVisibility(View.VISIBLE);
-        updateDebugSummary(performanceSampler.sampleNow());
-    }
-
-    private void disableDebugDisplay() {
-        performanceSampler = null;
-        debugSummary.setText("");
-        debugSummary.setVisibility(View.GONE);
-    }
-
-    private void updateDebugSummary(PerformanceSampler.Sample sample) {
-        if (sample == null) return;
-        long usedKb = Math.max(0L, sample.totalMemoryKb - sample.availableMemoryKb);
-        StringBuilder value = new StringBuilder();
-        value.append("CPU ").append(PerformanceSampler.percent(sample.totalCpuPercent))
-                .append("   MEM ").append(PerformanceSampler.gib(usedKb))
-                .append("/").append(PerformanceSampler.gib(sample.totalMemoryKb)).append('\n');
-        for (int i = 0; i < sample.coreCpuPercent.length; i++) {
-            if (i == 4) value.append('\n');
-            else if (i > 0) value.append("   ");
-            value.append(i).append(' ').append(PerformanceSampler.percent(sample.coreCpuPercent[i]));
-        }
-        String next = value.toString();
-        if (!next.contentEquals(debugSummary.getText())) debugSummary.setText(next);
-    }
-
-    private void showPerformanceDetails() {
-        if (!debugEnabled || performanceSampler == null) return;
-        PerformanceSampler.Sample sample = performanceSampler.sampleNow();
-        updateDebugSummary(sample);
-        long usedKb = Math.max(0L, sample.totalMemoryKb - sample.availableMemoryKb);
-        StringBuilder details = new StringBuilder();
-        details.append(localText("系统 CPU：", "System CPU: "))
-                .append(PerformanceSampler.percent(sample.totalCpuPercent)).append('\n');
-        details.append(localText("界面进程 CPU：", "UI process CPU: "))
-                .append(PerformanceSampler.percent(sample.appCpuPercent)).append("\n\n");
-        for (int i = 0; i < sample.coreCpuPercent.length; i++) {
-            details.append("CPU").append(i).append("  ")
-                    .append(PerformanceSampler.percent(sample.coreCpuPercent[i]));
-            details.append(i % 2 == 0 ? "        " : "\n");
-        }
-        details.append('\n').append(localText("系统内存：", "System memory: "))
-                .append(PerformanceSampler.gib(usedKb)).append(" / ")
-                .append(PerformanceSampler.gib(sample.totalMemoryKb)).append('\n');
-        details.append(localText("可用内存：", "Available: "))
-                .append(PerformanceSampler.gib(sample.availableMemoryKb)).append('\n');
-        details.append(localText("应用 PSS：", "App PSS: ")).append(sample.appPssKb).append(" KB\n");
-        details.append(localText("应用 RSS：", "App RSS: ")).append(sample.appRssKb).append(" KB\n");
-        details.append("Java Heap: ").append(sample.javaHeapKb).append(" KB\n");
-        details.append("Native Heap: ").append(sample.nativeHeapKb).append(" KB\n\n");
-        details.append(localText("采样间隔：", "Sample interval: "))
-                .append(sample.sampleIntervalMs).append(" ms");
-        new AlertDialog.Builder(this)
-                .setTitle(localText("性能详情", "Performance details"))
-                .setMessage(details.toString())
-                .setPositiveButton(localText("关闭", "Close"), null)
                 .show();
     }
 
@@ -410,10 +317,6 @@ public final class SettingsActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
-        if (page != null && debugDrawListener != null && page.getViewTreeObserver().isAlive()) {
-            page.getViewTreeObserver().removeOnDrawListener(debugDrawListener);
-        }
-        performanceSampler = null;
         for (Bitmap bitmap : previewBitmaps) {
             if (bitmap != null && !bitmap.isRecycled()) bitmap.recycle();
         }

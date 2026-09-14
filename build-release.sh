@@ -44,7 +44,6 @@ javac -source 8 -target 8 \
   -classpath "$ANDROID_JAR" \
   -d "$BUILD_DIR/ui/classes" \
   "$APP_DIR/src/com/kemi/dualwallpaper/SettingsActivity.java" \
-  "$APP_DIR/src/com/kemi/dualwallpaper/PerformanceSampler.java" \
   "$APP_DIR/src/com/kemi/dualwallpaper/ThemeCatalog.java"
 
 "$BUILD_TOOLS/d8" \
@@ -60,6 +59,7 @@ javac -source 8 -target 8 \
   "$APP_DIR/src/com/kemi/dualwallpaper/WallpaperRenderer.java" \
   "$APP_DIR/src/com/kemi/dualwallpaper/VideoFrameLayout.java" \
   "$APP_DIR/src/com/kemi/dualwallpaper/ThemeChangeReceiver.java" \
+  "$APP_DIR/src/com/kemi/dualwallpaper/PerformanceSampler.java" \
   "$APP_DIR/src/com/kemi/dualwallpaper/ThemeCatalog.java"
 
 "$BUILD_TOOLS/d8" \

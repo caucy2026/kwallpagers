@@ -1,9 +1,14 @@
 package com.kemi.dualwallpaper;
 
+import android.content.Context;
 import android.content.res.AssetFileDescriptor;
 import android.content.res.AssetManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.SurfaceTexture;
 import android.media.MediaPlayer;
 import android.opengl.*;
@@ -27,16 +32,17 @@ final class WallpaperRenderer {
     private final Hub hub;
     private final Target target;
 
-    WallpaperRenderer(AssetManager assets, Surface output, int displayId) {
+    WallpaperRenderer(Context appContext, AssetManager assets, Surface output, int displayId) {
         synchronized (WallpaperRenderer.class) {
-            if (shared == null) shared = new Hub(assets);
+            if (shared == null) shared = new Hub(appContext,assets);
             hub = shared;
         }
         target = new Target(output,displayId);
     }
-    void configure(int theme,int width,int height,int rotation,boolean visible) {
-        hub.handler.post(() -> hub.configure(target,theme,width,height,rotation,visible));
+    void configure(int theme,int width,int height,int rotation,boolean visible,boolean debugEnabled) {
+        hub.handler.post(() -> hub.configure(target,theme,width,height,rotation,visible,debugEnabled));
     }
+    void onTap(float x,float y) { hub.handler.post(() -> hub.onTap(target,x,y)); }
     void destroy() {
         CountDownLatch done = new CountDownLatch(1);
         hub.handler.post(() -> { try { hub.remove(target); } finally { done.countDown(); } });
@@ -49,7 +55,7 @@ final class WallpaperRenderer {
         final int displayId;
         EGLSurface window = EGL14.EGL_NO_SURFACE;
         int width,height,rotation,theme;
-        boolean visible,destroyed;
+        boolean visible,destroyed,debugEnabled;
         Target(Surface output,int displayId) { this.output=output; this.displayId=displayId; }
         boolean videoVisible() { return visible && ThemeCatalog.isVideo(theme) && !destroyed; }
         String poster() { return "set"+theme+(displayId==2?"_d2":"_d0")+".png"; }
@@ -58,13 +64,16 @@ final class WallpaperRenderer {
     private static final class Hub {
         final Handler handler;
         final AssetManager assets;
+        final PerformanceSampler sampler;
         final Set<Target> targets = new LinkedHashSet<>();
         EGLDisplay display = EGL14.EGL_NO_DISPLAY;
         EGLContext context = EGL14.EGL_NO_CONTEXT;
         EGLSurface offscreen = EGL14.EGL_NO_SURFACE;
         EGLConfig config;
         boolean initialized,hasFrame;
-        int imageProgram,videoProgram,videoTexture,playingTheme;
+        int imageProgram,videoProgram,videoTexture,playingTheme,overlayTexture;
+        boolean debugDetailed;
+        PerformanceSampler.Sample overlaySample;
         long frameId;
         MediaPlayer player;
         SurfaceTexture decoderTexture;
@@ -74,14 +83,15 @@ final class WallpaperRenderer {
         static final String FRAGMENT="precision mediump float; varying vec2 vTex; uniform sampler2D uTexture; void main(){gl_FragColor=texture2D(uTexture,vTex);}";
         static final String VIDEO_FRAGMENT="#extension GL_OES_EGL_image_external : require\nprecision mediump float; varying vec2 vTex; uniform samplerExternalOES uTexture; void main(){gl_FragColor=texture2D(uTexture,vTex);}";
 
-        Hub(AssetManager assets) {
+        Hub(Context appContext,AssetManager assets) {
             this.assets=assets;
+            sampler=new PerformanceSampler(appContext);
             HandlerThread thread=new HandlerThread("WallpaperSharedFrame"); thread.start();
             handler=new Handler(thread.getLooper());
         }
-        void configure(Target t,int theme,int width,int height,int rotation,boolean visible) {
+        void configure(Target t,int theme,int width,int height,int rotation,boolean visible,boolean debugEnabled) {
             if(t.destroyed || width<=0 || height<=0) return;
-            t.theme=theme; t.width=width; t.height=height; t.rotation=rotation; t.visible=visible;
+            t.theme=theme; t.width=width; t.height=height; t.rotation=rotation; t.visible=visible; t.debugEnabled=debugEnabled;
             targets.add(t);
             try {
                 if(!initialized) initialize();
@@ -93,6 +103,15 @@ final class WallpaperRenderer {
                 else drawPoster(t);
                 reconcileVideo();
             } catch(Exception e) { Log.e(TAG,"Configure D"+t.displayId,e); }
+        }
+        void onTap(Target t,float x,float y) {
+            int cardWidth=debugDetailed?820:700, cardHeight=debugDetailed?610:190;
+            if(!t.debugEnabled || x<20 || y<20 || x>20+cardWidth || y>20+cardHeight) return;
+            debugDetailed=!debugDetailed; overlaySample=null;
+            for(Target item:targets) if(item.visible && item.window!=EGL14.EGL_NO_SURFACE) {
+                if(item.videoVisible() && hasFrame) drawVideo(item,System.nanoTime()+33_333_333L);
+                else drawPoster(item);
+            }
         }
         void initialize() {
             display=EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY); int[] versions=new int[2];
@@ -121,7 +140,9 @@ final class WallpaperRenderer {
             t.window=EGL14.EGL_NO_SURFACE;
             reconcileVideo();
             if(targets.isEmpty()) {
-                stopVideo(); GLES20.glDeleteProgram(imageProgram); GLES20.glDeleteProgram(videoProgram);
+                stopVideo(); if(overlayTexture!=0) GLES20.glDeleteTextures(1,new int[]{overlayTexture},0);
+                overlayTexture=0; overlaySample=null;
+                GLES20.glDeleteProgram(imageProgram); GLES20.glDeleteProgram(videoProgram);
                 EGL14.eglMakeCurrent(display,EGL14.EGL_NO_SURFACE,EGL14.EGL_NO_SURFACE,EGL14.EGL_NO_CONTEXT);
                 EGL14.eglDestroySurface(display,offscreen); EGL14.eglDestroyContext(display,context);
                 EGL14.eglTerminate(display); initialized=false;
@@ -227,8 +248,64 @@ final class WallpaperRenderer {
             GLES20.glUniform1i(GLES20.glGetUniformLocation(program,"uTexture"),0);
             GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP,0,4);
             GLES20.glDisableVertexAttribArray(pos); GLES20.glDisableVertexAttribArray(tex);
+            if(t.debugEnabled) drawDebugOverlay(t);
             if(presentAt!=0) EGLExt.eglPresentationTimeANDROID(display,t.window,presentAt);
             if(!EGL14.eglSwapBuffers(display,t.window)) throw new IllegalStateException("eglSwapBuffers D"+t.displayId);
+        }
+        void drawDebugOverlay(Target t) {
+            PerformanceSampler.Sample sample=sampler.sampleFromExistingDraw();
+            if(sample!=overlaySample || overlayTexture==0) rebuildOverlay(sample);
+            int cardWidth=debugDetailed?820:700, cardHeight=debugDetailed?610:190;
+            float left=-1f+40f/t.width, right=left+2f*cardWidth/t.width;
+            float top=1f-40f/t.height, bottom=top-2f*cardHeight/t.height;
+            float[] vertices={left,bottom,right,bottom,left,top,right,top};
+            float[] uv={0,1,1,1,0,0,1,0};
+            float[] identity=new float[16]; Matrix.setIdentityM(identity,0);
+            GLES20.glEnable(GLES20.GL_BLEND);
+            GLES20.glBlendFunc(GLES20.GL_SRC_ALPHA,GLES20.GL_ONE_MINUS_SRC_ALPHA);
+            GLES20.glUseProgram(imageProgram);
+            int pos=GLES20.glGetAttribLocation(imageProgram,"aPosition"),tex=GLES20.glGetAttribLocation(imageProgram,"aTex");
+            GLES20.glEnableVertexAttribArray(pos); GLES20.glEnableVertexAttribArray(tex);
+            GLES20.glVertexAttribPointer(pos,2,GLES20.GL_FLOAT,false,0,floats(vertices));
+            GLES20.glVertexAttribPointer(tex,2,GLES20.GL_FLOAT,false,0,floats(uv));
+            GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(imageProgram,"uTexMatrix"),1,false,identity,0);
+            GLES20.glActiveTexture(GLES20.GL_TEXTURE0); GLES20.glBindTexture(GLES20.GL_TEXTURE_2D,overlayTexture);
+            GLES20.glUniform1i(GLES20.glGetUniformLocation(imageProgram,"uTexture"),0);
+            GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP,0,4);
+            GLES20.glDisableVertexAttribArray(pos); GLES20.glDisableVertexAttribArray(tex);
+            GLES20.glDisable(GLES20.GL_BLEND);
+        }
+        void rebuildOverlay(PerformanceSampler.Sample s) {
+            overlaySample=s;
+            int w=debugDetailed?820:700,h=debugDetailed?610:190;
+            Bitmap bitmap=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);
+            Canvas canvas=new Canvas(bitmap); Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
+            paint.setColor(0xD91A1D24); canvas.drawRoundRect(new RectF(0,0,w,h),24,24,paint);
+            paint.setColor(Color.WHITE); paint.setTypeface(android.graphics.Typeface.create("sans-serif-medium",0));
+            paint.setTextSize(34); float y=48;
+            long used=Math.max(0L,s.totalMemoryKb-s.availableMemoryKb);
+            canvas.drawText("CPU "+PerformanceSampler.percent(s.totalCpuPercent)+"   MEM "+PerformanceSampler.gib(used)+" / "+PerformanceSampler.gib(s.totalMemoryKb),26,y,paint);
+            paint.setTextSize(28); y+=48;
+            StringBuilder row=new StringBuilder();
+            for(int i=0;i<s.coreCpuPercent.length;i++) {
+                if(i==4) { canvas.drawText(row.toString(),26,y,paint); row.setLength(0); y+=42; }
+                if(row.length()>0) row.append("    ");
+                row.append(i).append(' ').append(PerformanceSampler.percent(s.coreCpuPercent[i]));
+            }
+            canvas.drawText(row.toString(),26,y,paint);
+            if(debugDetailed) {
+                y+=58; paint.setTextSize(30);
+                canvas.drawText("Wallpaper CPU  "+PerformanceSampler.percent(s.appCpuPercent),26,y,paint); y+=46;
+                canvas.drawText("Available memory  "+PerformanceSampler.gib(s.availableMemoryKb),26,y,paint); y+=46;
+                canvas.drawText("Wallpaper PSS  "+s.appPssKb+" KB",26,y,paint); y+=46;
+                canvas.drawText("Wallpaper RSS  "+s.appRssKb+" KB",26,y,paint); y+=46;
+                canvas.drawText("Java heap  "+s.javaHeapKb+" KB",26,y,paint); y+=46;
+                canvas.drawText("Native heap  "+s.nativeHeapKb+" KB",26,y,paint); y+=46;
+                canvas.drawText("Sample interval  "+s.sampleIntervalMs+" ms",26,y,paint);
+            }
+            if(overlayTexture!=0) GLES20.glDeleteTextures(1,new int[]{overlayTexture},0);
+            overlayTexture=texture(GLES20.GL_TEXTURE_2D);
+            GLUtils.texImage2D(GLES20.GL_TEXTURE_2D,0,bitmap,0); bitmap.recycle();
         }
         static int shader(int type,String source) {
             int s=GLES20.glCreateShader(type); GLES20.glShaderSource(s,source); GLES20.glCompileShader(s);

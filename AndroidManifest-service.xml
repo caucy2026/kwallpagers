@@ -35,6 +35,7 @@
             android:permission="com.kemi.dualwallpaper.permission.CHANGE_THEME">
             <intent-filter>
                 <action android:name="com.kemi.dualwallpaper.THEME_CHANGED" />
+                <action android:name="com.kemi.dualwallpaper.DEBUG_CHANGED" />
             </intent-filter>
         </receiver>
     </application>
