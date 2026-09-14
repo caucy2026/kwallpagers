@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="app_name">듀얼 화면 보호기</string>
+  <string name="app_name">KEMI屏保</string>
   <string name="douyin_title">스포츠 인물 영상 · Douyin AI</string>
   <string name="pending">동영상을 아직 가져오지 않았습니다</string>
   <string name="enable">화면 보호기 사용</string>

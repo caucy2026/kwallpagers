@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from pathlib import Path
-import json,sys,struct,xml.etree.ElementTree as E
+import json,sys,struct,os,shutil,subprocess,xml.etree.ElementTree as E
 p=Path(__file__).resolve().parents[1]
 locales=json.loads((p/'docs/LOCALES.json').read_text())
 reference=None
@@ -18,7 +18,15 @@ for stem in ('silver','douyin','spring'):
     assert all(present),f'Incomplete content: {stem}'
     for path in paths[1:3]:
         b=path.read_bytes(); assert b[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',b[16:24])==(1920,1280)
-assert 'silver' not in missing,'Required copied wallpaper missing'
+assert 'silver' not in missing,'Required silver content missing'
+ffprobe=os.environ.get('FFPROBE') or shutil.which('ffprobe') or '/Users/newlink/miniforge3/bin/ffprobe'
+for stem in ('silver','douyin','spring'):
+    if stem in missing: continue
+    media=json.loads(subprocess.check_output([ffprobe,'-v','error','-show_streams','-show_format','-of','json',str(p/'assets'/f'{stem}_video.mp4')],text=True))
+    assert len(media['streams'])==1 and media['streams'][0]['codec_type']=='video',f'{stem}: unexpected audio or stream'
+    seconds=float(media['format']['duration'])
+    assert 0 < seconds <= 12.0, f'{stem}: {seconds}s exceeds 12-second loop limit'
+    print(f'PASS: {stem} silent loop {seconds:.3f}s <= 12s')
 if missing and not (len(sys.argv)>1 and sys.argv[1]=='1'):
     raise SystemExit('Release blocked: missing content '+', '.join(missing)+'. ALLOW_INCOMPLETE=1 only creates a clearly marked draft.')
 print('PASS: 54 screen-saver locales; independent assets. Missing:',missing)

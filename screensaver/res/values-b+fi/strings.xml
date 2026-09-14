@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="app_name">Kahden näytön näytönsäästäjä</string>
+  <string name="app_name">KEMI屏保</string>
   <string name="douyin_title">Urheilumuotokuva · Douyin AI</string>
   <string name="pending">Videota ei ole vielä tuotu</string>
   <string name="enable">Ota näytönsäästäjä käyttöön</string>

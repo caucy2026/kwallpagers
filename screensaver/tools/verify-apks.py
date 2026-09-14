@@ -6,7 +6,7 @@ version=dict(line.split('=',1) for line in (p/'version.properties').read_text().
 tools=Path(os.environ['ANDROID_SDK_ROOT'])/'build-tools'/os.environ.get('BUILD_TOOLS_VERSION','35.0.0')
 expected='c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8'
 reports=[]
-for label,package,kind in [('双屏动态屏保','com.kemi.dualscreensaver','ui'),('双屏动态屏保服务','com.kemi.dualscreensaver.service','service')]:
+for label,package,kind in [('KEMI屏保','com.kemi.dualscreensaver','ui'),('KEMI屏保服务','com.kemi.dualscreensaver.service','service')]:
     apk=p/'release'/f"{label}-v{version['SCREENSAVER_VERSION_NAME']}-{suffix}.apk"
     signed=not suffix.endswith('-unsigned')
     if signed:

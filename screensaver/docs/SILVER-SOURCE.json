@@ -22,5 +22,7 @@
     2560,
     1920
   ],
-  "new_sha256": "9cd9b1af1ad8dec9006b2611d110cef4a474db2fe167f27eabcf444a1e097545"
+  "prior_1_0_2_sha256": "9cd9b1af1ad8dec9006b2611d110cef4a474db2fe167f27eabcf444a1e097545",
+  "new_sha256": "b7174b02ee45130799f9974b46e0454855f39673920d81fb2ffb5595db5c5500",
+  "derivation_1_0_3": "Original set32 frames 501..572, 9-frame crossfade, output 63 frames / 2.1s; original wallpaper unchanged"
 }

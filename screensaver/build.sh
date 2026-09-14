@@ -39,10 +39,10 @@ for kind in ui service; do
   mkdir -p "$STAGE/$kind/classes" "$STAGE/$kind/dex"
   if [[ "$kind" == ui ]]; then
     SOURCES=("$SRC/SettingsActivity.java" "$SRC/ScreensaverCatalog.java")
-    MANIFEST="$APP_DIR/AndroidManifest.xml"; NAME=双屏动态屏保
+    MANIFEST="$APP_DIR/AndroidManifest.xml"; NAME=KEMI屏保
   else
     SOURCES=("$SRC/PlaybackSequence.java" "$SRC/ScreensaverDreamService.java" "$SRC/ScreensaverRenderer.java" "$SRC/ScreensaverCatalog.java" "$SRC/WallpaperLayout.java" "$SRC/VideoFrameLayout.java")
-    MANIFEST="$APP_DIR/AndroidManifest-service.xml"; NAME=双屏动态屏保服务
+    MANIFEST="$APP_DIR/AndroidManifest-service.xml"; NAME=KEMI屏保服务
   fi
   javac -source 8 -target 8 -classpath "$ANDROID_JAR" -d "$STAGE/$kind/classes" "${SOURCES[@]}"
   CLASSES=(); while IFS= read -r file; do CLASSES+=("$file"); done < <(find "$STAGE/$kind/classes" -name '*.class')
