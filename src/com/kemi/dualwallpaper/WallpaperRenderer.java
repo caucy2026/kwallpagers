@@ -99,17 +99,17 @@ final class WallpaperRenderer {
                     t.window=EGL14.eglCreateWindowSurface(display,config,t.output,new int[]{EGL14.EGL_NONE},0);
                     if(t.window==EGL14.EGL_NO_SURFACE) throw new IllegalStateException("eglCreateWindowSurface");
                 }
-                if(t.videoVisible() && t.theme==playingTheme && hasFrame) drawVideo(t,System.nanoTime()+33_333_333L);
+                if(t.videoVisible() && t.theme==playingTheme && hasFrame) drawVideo(t,System.nanoTime()+41_666_667L);
                 else drawPoster(t);
                 reconcileVideo();
             } catch(Exception e) { Log.e(TAG,"Configure D"+t.displayId,e); }
         }
         void onTap(Target t,float x,float y) {
-            int cardWidth=debugDetailed?820:700, cardHeight=debugDetailed?650:250;
-            if(!t.debugEnabled || x<20 || y<20 || x>20+cardWidth || y>20+cardHeight) return;
+            int cardWidth=debugDetailed?700:520, cardHeight=debugDetailed?650:270;
+            if(!t.debugEnabled || t.displayId!=2 || x<20 || y<20 || x>20+cardWidth || y>20+cardHeight) return;
             debugDetailed=!debugDetailed; overlaySample=null;
             for(Target item:targets) if(item.visible && item.window!=EGL14.EGL_NO_SURFACE) {
-                if(item.videoVisible() && hasFrame) drawVideo(item,System.nanoTime()+33_333_333L);
+                if(item.videoVisible() && hasFrame) drawVideo(item,System.nanoTime()+41_666_667L);
                 else drawPoster(item);
             }
         }
@@ -146,6 +146,8 @@ final class WallpaperRenderer {
                 EGL14.eglMakeCurrent(display,EGL14.EGL_NO_SURFACE,EGL14.EGL_NO_SURFACE,EGL14.EGL_NO_CONTEXT);
                 EGL14.eglDestroySurface(display,offscreen); EGL14.eglDestroyContext(display,context);
                 EGL14.eglTerminate(display); initialized=false;
+                synchronized(WallpaperRenderer.class) { if(shared==this) shared=null; }
+                handler.getLooper().quitSafely();
             }
         }
         void reconcileVideo() {
@@ -173,7 +175,7 @@ final class WallpaperRenderer {
                     st.updateTexImage(); st.getTransformMatrix(textureMatrix);
                     hasFrame=true; frameId++;
                     long timestamp=st.getTimestamp();
-                    long presentAt=System.nanoTime()+33_333_333L;
+                    long presentAt=System.nanoTime()+41_666_667L;
                     StringBuilder rendered=new StringBuilder();
                     for(Target t:targets) if(t.videoVisible() && t.theme==playingTheme) {
                         drawVideo(t,presentAt); rendered.append('D').append(t.displayId).append(' ');
@@ -248,14 +250,14 @@ final class WallpaperRenderer {
             GLES20.glUniform1i(GLES20.glGetUniformLocation(program,"uTexture"),0);
             GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP,0,4);
             GLES20.glDisableVertexAttribArray(pos); GLES20.glDisableVertexAttribArray(tex);
-            if(t.debugEnabled) drawDebugOverlay(t);
+            if(t.debugEnabled && t.displayId==2) drawDebugOverlay(t);
             if(presentAt!=0) EGLExt.eglPresentationTimeANDROID(display,t.window,presentAt);
             if(!EGL14.eglSwapBuffers(display,t.window)) throw new IllegalStateException("eglSwapBuffers D"+t.displayId);
         }
         void drawDebugOverlay(Target t) {
             PerformanceSampler.Sample sample=sampler.sampleFromExistingDraw();
             if(sample!=overlaySample || overlayTexture==0) rebuildOverlay(sample);
-            int cardWidth=debugDetailed?820:700, cardHeight=debugDetailed?650:250;
+            int cardWidth=debugDetailed?700:520, cardHeight=debugDetailed?650:270;
             float left=-1f+40f/t.width, right=left+2f*cardWidth/t.width;
             float top=1f-40f/t.height, bottom=top-2f*cardHeight/t.height;
             float[] vertices={left,bottom,right,bottom,left,top,right,top};
@@ -277,23 +279,23 @@ final class WallpaperRenderer {
         }
         void rebuildOverlay(PerformanceSampler.Sample s) {
             overlaySample=s;
-            int w=debugDetailed?820:700,h=debugDetailed?650:250;
+            int w=debugDetailed?700:520,h=debugDetailed?650:270;
             Bitmap bitmap=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);
             Canvas canvas=new Canvas(bitmap); Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
             paint.setColor(0xD91A1D24); canvas.drawRoundRect(new RectF(0,0,w,h),24,24,paint);
-            paint.setColor(Color.WHITE); paint.setTypeface(android.graphics.Typeface.create("sans-serif-medium",0));
-            paint.setTextSize(32); float y=44;
+            paint.setColor(0xB8FFFFFF); paint.setTypeface(android.graphics.Typeface.create("sans-serif",android.graphics.Typeface.NORMAL));
+            paint.setTextSize(28); float y=40;
             long used=Math.max(0L,s.totalMemoryKb-s.availableMemoryKb);
             canvas.drawText("CPU  "+PerformanceSampler.percent(s.totalCpuPercent),26,y,paint);
-            paint.setTextSize(23); y+=42;
+            paint.setTextSize(21); y+=38;
             StringBuilder row=new StringBuilder();
             for(int i=0;i<s.coreCpuPercent.length;i++) {
-                if(i==4) { canvas.drawText(row.toString(),26,y,paint); row.setLength(0); y+=36; }
-                if(row.length()>0) row.append("   ");
+                if(i>0 && i%2==0) { canvas.drawText(row.toString(),26,y,paint); row.setLength(0); y+=32; }
+                if(row.length()>0) row.append("      ");
                 row.append("CPU").append(i).append(' ').append(PerformanceSampler.percent(s.coreCpuPercent[i]));
             }
             canvas.drawText(row.toString(),26,y,paint);
-            y+=42; paint.setTextSize(25);
+            y+=40; paint.setTextSize(23);
             canvas.drawText("MEM  "+PerformanceSampler.gib(used)+" / "+PerformanceSampler.gib(s.totalMemoryKb),26,y,paint);
             if(debugDetailed) {
                 y+=58; paint.setTextSize(30);

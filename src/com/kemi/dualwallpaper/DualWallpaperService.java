@@ -31,11 +31,12 @@ public final class DualWallpaperService extends WallpaperService {
         private int theme=ThemeCatalog.DEFAULT_THEME, width, height;
         private boolean debugEnabled;
         @Override public void onCreate(SurfaceHolder holder) {
-            super.onCreate(holder); setOffsetNotificationsEnabled(false); setTouchEventsEnabled(true);
+            super.onCreate(holder); setOffsetNotificationsEnabled(false);
             preferences=getSharedPreferences("wallpaper",MODE_PRIVATE);
             preferences.registerOnSharedPreferenceChangeListener(this);
             theme=ThemeCatalog.normalize(preferences.getInt("selected_set",ThemeCatalog.DEFAULT_THEME));
             debugEnabled=preferences.getBoolean("performance_debug_enabled",false);
+            setTouchEventsEnabled(debugEnabled);
             ACTIVE_ENGINES.add(this);
         }
         @Override public void onSurfaceCreated(SurfaceHolder holder) {
@@ -60,7 +61,7 @@ public final class DualWallpaperService extends WallpaperService {
             preferences.unregisterOnSharedPreferenceChangeListener(this); ACTIVE_ENGINES.remove(this); super.onDestroy();
         }
         private void applyTheme(int value) { theme=ThemeCatalog.normalize(value); update(); }
-        private void applyDebug(boolean enabled) { debugEnabled=enabled; update(); }
+        private void applyDebug(boolean enabled) { debugEnabled=enabled; setTouchEventsEnabled(enabled); update(); }
         @Override public void onSharedPreferenceChanged(SharedPreferences p,String key) {
             if("selected_set".equals(key)) applyTheme(p.getInt(key,ThemeCatalog.DEFAULT_THEME));
             else if("performance_debug_enabled".equals(key)) applyDebug(p.getBoolean(key,false));
