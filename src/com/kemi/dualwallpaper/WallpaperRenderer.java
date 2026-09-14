@@ -73,6 +73,8 @@ final class WallpaperRenderer {
         boolean initialized,hasFrame;
         int imageProgram,videoProgram,videoTexture,playingTheme,overlayTexture;
         boolean debugDetailed;
+        int debugPage;
+        static final int APP_PAGE_SIZE=18;
         PerformanceSampler.Sample overlaySample;
         long frameId;
         MediaPlayer player;
@@ -105,9 +107,16 @@ final class WallpaperRenderer {
             } catch(Exception e) { Log.e(TAG,"Configure D"+t.displayId,e); }
         }
         void onTap(Target t,float x,float y) {
-            int cardWidth=debugDetailed?700:520, cardHeight=debugDetailed?650:270;
+            int cardWidth=400, cardHeight=debugDetailed?1100:270;
             if(!t.debugEnabled || t.displayId!=2 || x<20 || y<20 || x>20+cardWidth || y>20+cardHeight) return;
-            debugDetailed=!debugDetailed; overlaySample=null;
+            if(!debugDetailed) { debugDetailed=true; debugPage=0; }
+            else {
+                int count=overlaySample==null?0:overlaySample.apps.length;
+                int pages=Math.max(1,(count+APP_PAGE_SIZE-1)/APP_PAGE_SIZE);
+                debugPage++;
+                if(debugPage>=pages) { debugDetailed=false; debugPage=0; }
+            }
+            overlaySample=null;
             for(Target item:targets) if(item.visible && item.window!=EGL14.EGL_NO_SURFACE) {
                 if(item.videoVisible() && hasFrame) drawVideo(item,System.nanoTime()+41_666_667L);
                 else drawPoster(item);
@@ -255,9 +264,9 @@ final class WallpaperRenderer {
             if(!EGL14.eglSwapBuffers(display,t.window)) throw new IllegalStateException("eglSwapBuffers D"+t.displayId);
         }
         void drawDebugOverlay(Target t) {
-            PerformanceSampler.Sample sample=sampler.sampleFromExistingDraw();
+            PerformanceSampler.Sample sample=sampler.sampleFromExistingDraw(debugDetailed);
             if(sample!=overlaySample || overlayTexture==0) rebuildOverlay(sample);
-            int cardWidth=debugDetailed?700:520, cardHeight=debugDetailed?650:270;
+            int cardWidth=400, cardHeight=debugDetailed?1100:270;
             float left=-1f+40f/t.width, right=left+2f*cardWidth/t.width;
             float top=1f-40f/t.height, bottom=top-2f*cardHeight/t.height;
             float[] vertices={left,bottom,right,bottom,left,top,right,top};
@@ -279,37 +288,48 @@ final class WallpaperRenderer {
         }
         void rebuildOverlay(PerformanceSampler.Sample s) {
             overlaySample=s;
-            int w=debugDetailed?700:520,h=debugDetailed?650:270;
+            int w=400,h=debugDetailed?1100:270;
             Bitmap bitmap=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);
             Canvas canvas=new Canvas(bitmap); Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
             paint.setColor(0xD91A1D24); canvas.drawRoundRect(new RectF(0,0,w,h),24,24,paint);
-            paint.setColor(0xB8FFFFFF); paint.setTypeface(android.graphics.Typeface.create("sans-serif",android.graphics.Typeface.NORMAL));
-            paint.setTextSize(28); float y=40;
+            paint.setColor(0xA8FFFFFF); paint.setTypeface(android.graphics.Typeface.create("sans-serif-light",android.graphics.Typeface.NORMAL));
+            paint.setFakeBoldText(false); paint.setTextSize(27); float y=40;
             long used=Math.max(0L,s.totalMemoryKb-s.availableMemoryKb);
             canvas.drawText("CPU  "+PerformanceSampler.percent(s.totalCpuPercent),26,y,paint);
             paint.setTextSize(21); y+=38;
             StringBuilder row=new StringBuilder();
             for(int i=0;i<s.coreCpuPercent.length;i++) {
                 if(i>0 && i%2==0) { canvas.drawText(row.toString(),26,y,paint); row.setLength(0); y+=32; }
-                if(row.length()>0) row.append("      ");
+                if(row.length()>0) row.append("   ");
                 row.append("CPU").append(i).append(' ').append(PerformanceSampler.percent(s.coreCpuPercent[i]));
             }
             canvas.drawText(row.toString(),26,y,paint);
             y+=40; paint.setTextSize(23);
             canvas.drawText("MEM  "+PerformanceSampler.gib(used)+" / "+PerformanceSampler.gib(s.totalMemoryKb),26,y,paint);
             if(debugDetailed) {
-                y+=58; paint.setTextSize(30);
-                canvas.drawText("Wallpaper CPU  "+PerformanceSampler.percent(s.appCpuPercent),26,y,paint); y+=46;
-                canvas.drawText("Available memory  "+PerformanceSampler.gib(s.availableMemoryKb),26,y,paint); y+=46;
-                canvas.drawText("Wallpaper PSS  "+s.appPssKb+" KB",26,y,paint); y+=46;
-                canvas.drawText("Wallpaper RSS  "+s.appRssKb+" KB",26,y,paint); y+=46;
-                canvas.drawText("Java heap  "+s.javaHeapKb+" KB",26,y,paint); y+=46;
-                canvas.drawText("Native heap  "+s.nativeHeapKb+" KB",26,y,paint); y+=46;
-                canvas.drawText("Sample interval  "+s.sampleIntervalMs+" ms",26,y,paint);
+                int pages=Math.max(1,(s.apps.length+APP_PAGE_SIZE-1)/APP_PAGE_SIZE);
+                if(debugPage>=pages) debugPage=pages-1;
+                y+=45; paint.setTextSize(20); paint.setFakeBoldText(false);
+                canvas.drawText("APP CPU / RSS   "+(debugPage+1)+"/"+pages,26,y,paint);
+                paint.setTextSize(17);
+                int start=debugPage*APP_PAGE_SIZE,end=Math.min(start+APP_PAGE_SIZE,s.apps.length);
+                for(int i=start;i<end;i++) {
+                    PerformanceSampler.AppUsage app=s.apps[i]; y+=43;
+                    canvas.drawText(shortName(app.name)+"  "+PerformanceSampler.percent(app.cpuPercent)
+                            +"  "+PerformanceSampler.mib(app.rssKb),26,y,paint);
+                }
+                if(s.apps.length==0) { y+=43; canvas.drawText("Collecting app data...",26,y,paint); }
             }
             if(overlayTexture!=0) GLES20.glDeleteTextures(1,new int[]{overlayTexture},0);
             overlayTexture=texture(GLES20.GL_TEXTURE_2D);
             GLUtils.texImage2D(GLES20.GL_TEXTURE_2D,0,bitmap,0); bitmap.recycle();
+        }
+        static String shortName(String name) {
+            if(name==null) return "unknown";
+            if(name.length()<=23) return name;
+            int dot=name.lastIndexOf('.');
+            String tail=dot>=0?name.substring(dot+1):name;
+            return tail.length()<=23?tail:tail.substring(0,23);
         }
         static int shader(int type,String source) {
             int s=GLES20.glCreateShader(type); GLES20.glShaderSource(s,source); GLES20.glCompileShader(s);

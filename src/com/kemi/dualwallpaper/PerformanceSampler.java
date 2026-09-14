@@ -9,10 +9,24 @@ import android.os.SystemClock;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /** Event-driven /proc sampler. Call only from UI events or an existing draw pass. */
 final class PerformanceSampler {
+    static final class AppUsage {
+        final String name;
+        final float cpuPercent;
+        final long rssKb;
+        AppUsage(String name,float cpuPercent,long rssKb) {
+            this.name=name; this.cpuPercent=cpuPercent; this.rssKb=rssKb;
+        }
+    }
     static final class Sample {
         final long elapsedRealtimeMs;
         final float totalCpuPercent;
@@ -25,11 +39,12 @@ final class PerformanceSampler {
         final long appRssKb;
         final long javaHeapKb;
         final long nativeHeapKb;
+        final AppUsage[] apps;
 
         Sample(long elapsedRealtimeMs, float totalCpuPercent, float[] coreCpuPercent,
                float appCpuPercent, long sampleIntervalMs,
                long totalMemoryKb, long availableMemoryKb, int appPssKb, long appRssKb,
-               long javaHeapKb, long nativeHeapKb) {
+               long javaHeapKb, long nativeHeapKb, AppUsage[] apps) {
             this.elapsedRealtimeMs = elapsedRealtimeMs;
             this.totalCpuPercent = totalCpuPercent;
             this.coreCpuPercent = coreCpuPercent;
@@ -41,6 +56,7 @@ final class PerformanceSampler {
             this.appRssKb = appRssKb;
             this.javaHeapKb = javaHeapKb;
             this.nativeHeapKb = nativeHeapKb;
+            this.apps = apps;
         }
     }
 
@@ -50,31 +66,35 @@ final class PerformanceSampler {
     private CpuTimes previousCpuTimes;
     private long previousProcessTicks = -1L;
     private long previousSampleMs;
+    private final Map<Integer,Long> previousAppTicks = new HashMap<>();
     private Sample latest;
 
     PerformanceSampler(Context context) {
         activityManager = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
     }
 
-    Sample sampleFromExistingDraw() {
+    Sample sampleFromExistingDraw(boolean includeApps) {
         long now = SystemClock.elapsedRealtime();
-        if (latest != null && now - previousSampleMs < MIN_SAMPLE_INTERVAL_MS) return latest;
-        return sample(now);
+        if (latest != null && now - previousSampleMs < MIN_SAMPLE_INTERVAL_MS
+                && (!includeApps || latest.apps.length>0)) return latest;
+        return sample(now,includeApps);
     }
 
     Sample sampleNow() {
-        return sample(SystemClock.elapsedRealtime());
+        return sample(SystemClock.elapsedRealtime(),false);
     }
 
     Sample latest() { return latest; }
 
-    private Sample sample(long now) {
+    private Sample sample(long now,boolean includeApps) {
         CpuTimes current = readCpuTimes();
         float total = Float.NaN;
         float appCpu = Float.NaN;
         long interval = previousSampleMs == 0L ? 0L : now - previousSampleMs;
         float[] cores = new float[CPU_COUNT];
         for (int i = 0; i < cores.length; i++) cores[i] = Float.NaN;
+        long systemDelta = current != null && previousCpuTimes != null
+                ? current.total[0]-previousCpuTimes.total[0] : 0L;
         if (current != null && previousCpuTimes != null) {
             total = usage(previousCpuTimes.total[0], previousCpuTimes.total[1],
                     current.total[0], current.total[1]);
@@ -85,12 +105,13 @@ final class PerformanceSampler {
         }
         long processTicks = readProcessTicks();
         if (current != null && previousCpuTimes != null && previousProcessTicks >= 0L) {
-            long systemDelta = current.total[0] - previousCpuTimes.total[0];
             if (systemDelta > 0L) {
                 appCpu = 100f * CPU_COUNT * (processTicks - previousProcessTicks) / systemDelta;
                 appCpu = Math.max(0f, appCpu);
             }
         }
+        AppUsage[] apps=includeApps ? readAppUsage(systemDelta) : new AppUsage[0];
+        if(!includeApps) previousAppTicks.clear();
         if (current != null) previousCpuTimes = current;
         previousProcessTicks = processTicks;
 
@@ -104,7 +125,7 @@ final class PerformanceSampler {
         long javaHeap = (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / 1024L;
         long nativeHeap = Debug.getNativeHeapAllocatedSize() / 1024L;
         latest = new Sample(now, total, cores, appCpu, interval, systemMemory.totalMem / 1024L,
-                systemMemory.availMem / 1024L, pss, rss, javaHeap, nativeHeap);
+                systemMemory.availMem / 1024L, pss, rss, javaHeap, nativeHeap, apps);
         previousSampleMs = now;
         return latest;
     }
@@ -160,7 +181,11 @@ final class PerformanceSampler {
     }
 
     private static long readProcessTicks() {
-        try (BufferedReader reader = new BufferedReader(new FileReader("/proc/self/stat"))) {
+        return readProcessTicks(Process.myPid());
+    }
+
+    private static long readProcessTicks(int pid) {
+        try (BufferedReader reader = new BufferedReader(new FileReader("/proc/"+pid+"/stat"))) {
             String line = reader.readLine();
             int commandEnd = line == null ? -1 : line.lastIndexOf(") ");
             if (commandEnd < 0) return 0L;
@@ -169,6 +194,57 @@ final class PerformanceSampler {
         } catch (IOException | RuntimeException ignored) {
             return 0L;
         }
+    }
+
+    private AppUsage[] readAppUsage(long systemDelta) {
+        List<ActivityManager.RunningAppProcessInfo> running=activityManager.getRunningAppProcesses();
+        if(running==null) running=Collections.emptyList();
+        Map<String,MutableUsage> grouped=new HashMap<>();
+        Map<Integer,Long> currentTicks=new HashMap<>();
+        for(ActivityManager.RunningAppProcessInfo process:running) {
+            int pid=process.pid;
+            long ticks=readProcessTicks(pid); currentTicks.put(pid,ticks);
+            Long before=previousAppTicks.get(pid);
+            float cpu=Float.NaN;
+            if(before!=null && systemDelta>0L) cpu=Math.max(0f,100f*CPU_COUNT*(ticks-before)/systemDelta);
+            String name=process.processName==null ? "pid "+pid : process.processName;
+            int colon=name.indexOf(':'); if(colon>0) name=name.substring(0,colon);
+            MutableUsage value=grouped.get(name);
+            if(value==null) { value=new MutableUsage(name); grouped.put(name,value); }
+            if(!Float.isNaN(cpu)) value.cpu=(Float.isNaN(value.cpu)?0f:value.cpu)+cpu;
+            value.rssKb+=readStatusKb(pid,"VmRSS:");
+        }
+        previousAppTicks.clear(); previousAppTicks.putAll(currentTicks);
+        List<AppUsage> result=new ArrayList<>();
+        for(MutableUsage value:grouped.values()) result.add(new AppUsage(value.name,value.cpu,value.rssKb));
+        Collections.sort(result,new Comparator<AppUsage>() {
+            @Override public int compare(AppUsage a,AppUsage b) {
+                float ac=Float.isNaN(a.cpuPercent)?-1f:a.cpuPercent;
+                float bc=Float.isNaN(b.cpuPercent)?-1f:b.cpuPercent;
+                int cpu=Float.compare(bc,ac);
+                return cpu!=0?cpu:Long.compare(b.rssKb,a.rssKb);
+            }
+        });
+        return result.toArray(new AppUsage[0]);
+    }
+
+    private static long readStatusKb(int pid,String field) {
+        try (BufferedReader reader=new BufferedReader(new FileReader("/proc/"+pid+"/status"))) {
+            String line;
+            while((line=reader.readLine())!=null) {
+                if(!line.startsWith(field)) continue;
+                String digits=line.substring(field.length()).replaceAll("[^0-9]","");
+                return digits.isEmpty()?0L:Long.parseLong(digits);
+            }
+        } catch(IOException|RuntimeException ignored) { }
+        return 0L;
+    }
+
+    static String mib(long kb) { return String.format(Locale.US,"%.1fM",kb/1024f); }
+
+    private static final class MutableUsage {
+        final String name; float cpu=Float.NaN; long rssKb;
+        MutableUsage(String name) { this.name=name; }
     }
 
     static String percent(float value) {

@@ -8,6 +8,8 @@
         android:protectionLevel="signature" />
 
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <uses-permission android:name="android.permission.DUMP" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
 
     <uses-feature
         android:name="android.software.live_wallpaper"
