@@ -225,11 +225,15 @@ public final class SettingsActivity extends Activity {
         System.arraycopy(localizedTitles, 0, complete, 0, localizedTitles.length);
         String language = getResources().getConfiguration().locale.getLanguage();
         String country = getResources().getConfiguration().locale.getCountry();
-        if ("zh".equals(language)) {
-            complete[THEME_COUNT - 1] = ("TW".equals(country) || "HK".equals(country))
-                    ? "海藍人像 · 動態壁紙" : "海蓝人像 · 动态壁纸";
-        } else {
-            complete[THEME_COUNT - 1] = "Ocean Blue Portrait · Video";
+        for (int i = localizedTitles.length; i < THEME_COUNT; i++) {
+            if (i == 32 && "zh".equals(language)) {
+                complete[i] = ("TW".equals(country) || "HK".equals(country))
+                        ? "白衣人像 · 動態壁紙" : "白衣人像 · 动态壁纸";
+            } else if (i == 32) {
+                complete[i] = "White Portrait · Video";
+            } else {
+                complete[i] = ThemeCatalog.TITLES[i];
+            }
         }
         return complete;
     }

@@ -105,7 +105,7 @@ final class WallpaperRenderer {
             } catch(Exception e) { Log.e(TAG,"Configure D"+t.displayId,e); }
         }
         void onTap(Target t,float x,float y) {
-            int cardWidth=debugDetailed?820:700, cardHeight=debugDetailed?610:190;
+            int cardWidth=debugDetailed?820:700, cardHeight=debugDetailed?650:250;
             if(!t.debugEnabled || x<20 || y<20 || x>20+cardWidth || y>20+cardHeight) return;
             debugDetailed=!debugDetailed; overlaySample=null;
             for(Target item:targets) if(item.visible && item.window!=EGL14.EGL_NO_SURFACE) {
@@ -255,7 +255,7 @@ final class WallpaperRenderer {
         void drawDebugOverlay(Target t) {
             PerformanceSampler.Sample sample=sampler.sampleFromExistingDraw();
             if(sample!=overlaySample || overlayTexture==0) rebuildOverlay(sample);
-            int cardWidth=debugDetailed?820:700, cardHeight=debugDetailed?610:190;
+            int cardWidth=debugDetailed?820:700, cardHeight=debugDetailed?650:250;
             float left=-1f+40f/t.width, right=left+2f*cardWidth/t.width;
             float top=1f-40f/t.height, bottom=top-2f*cardHeight/t.height;
             float[] vertices={left,bottom,right,bottom,left,top,right,top};
@@ -277,22 +277,24 @@ final class WallpaperRenderer {
         }
         void rebuildOverlay(PerformanceSampler.Sample s) {
             overlaySample=s;
-            int w=debugDetailed?820:700,h=debugDetailed?610:190;
+            int w=debugDetailed?820:700,h=debugDetailed?650:250;
             Bitmap bitmap=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);
             Canvas canvas=new Canvas(bitmap); Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
             paint.setColor(0xD91A1D24); canvas.drawRoundRect(new RectF(0,0,w,h),24,24,paint);
             paint.setColor(Color.WHITE); paint.setTypeface(android.graphics.Typeface.create("sans-serif-medium",0));
-            paint.setTextSize(34); float y=48;
+            paint.setTextSize(32); float y=44;
             long used=Math.max(0L,s.totalMemoryKb-s.availableMemoryKb);
-            canvas.drawText("CPU "+PerformanceSampler.percent(s.totalCpuPercent)+"   MEM "+PerformanceSampler.gib(used)+" / "+PerformanceSampler.gib(s.totalMemoryKb),26,y,paint);
-            paint.setTextSize(28); y+=48;
+            canvas.drawText("CPU  "+PerformanceSampler.percent(s.totalCpuPercent),26,y,paint);
+            paint.setTextSize(23); y+=42;
             StringBuilder row=new StringBuilder();
             for(int i=0;i<s.coreCpuPercent.length;i++) {
-                if(i==4) { canvas.drawText(row.toString(),26,y,paint); row.setLength(0); y+=42; }
-                if(row.length()>0) row.append("    ");
-                row.append(i).append(' ').append(PerformanceSampler.percent(s.coreCpuPercent[i]));
+                if(i==4) { canvas.drawText(row.toString(),26,y,paint); row.setLength(0); y+=36; }
+                if(row.length()>0) row.append("   ");
+                row.append("CPU").append(i).append(' ').append(PerformanceSampler.percent(s.coreCpuPercent[i]));
             }
             canvas.drawText(row.toString(),26,y,paint);
+            y+=42; paint.setTextSize(25);
+            canvas.drawText("MEM  "+PerformanceSampler.gib(used)+" / "+PerformanceSampler.gib(s.totalMemoryKb),26,y,paint);
             if(debugDetailed) {
                 y+=58; paint.setTextSize(30);
                 canvas.drawText("Wallpaper CPU  "+PerformanceSampler.percent(s.appCpuPercent),26,y,paint); y+=46;
